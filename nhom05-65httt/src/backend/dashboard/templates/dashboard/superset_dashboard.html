@@ -1,0 +1,80 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}{{ page_title }} | Training Analytics{% endblock %}
+{% block page_title %}{{ page_title }}{% endblock %}
+{% block extra_css %}
+<style>
+    .superset-embed-panel { padding: 0; overflow: hidden; }
+    .superset-embed-status { padding: 20px; margin: 0; }
+    .superset-embed-container { min-height: 760px; height: calc(100vh - 230px); }
+    .superset-embed-container iframe { width: 100%; height: 100%; min-height: 760px; border: 0; }
+</style>
+{% endblock %}
+{% block content %}
+<section class="panel superset-embed-panel">
+    {% if dashboard_configured %}
+    <p id="superset-embed-status" class="superset-embed-status" role="status">Đang kết nối dashboard…</p>
+    <div
+        id="superset-dashboard"
+        class="superset-embed-container"
+        data-dashboard-id="{{ superset_embed_id }}"
+        data-superset-url="{{ superset_url }}"
+        data-token-url="{% url 'superset_guest_token' dashboard_key %}">
+    </div>
+    {% csrf_token %}
+    {% else %}
+    <p class="superset-embed-status" role="alert">
+        Dashboard chưa được cấu hình. Hãy thiết lập embed ID và thông tin kết nối Superset trong tệp .env.
+    </p>
+    {% endif %}
+</section>
+{% endblock %}
+{% block extra_js %}
+{% if dashboard_configured %}
+<script src="https://unpkg.com/@superset-ui/embedded-sdk@0.4.0"></script>
+<script>
+    (async () => {
+        const container = document.getElementById("superset-dashboard");
+        const status = document.getElementById("superset-embed-status");
+        const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+        async function fetchGuestToken() {
+            const response = await fetch(container.dataset.tokenUrl, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken,
+                },
+                body: "{}",
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.detail || data.error || "Không lấy được token Superset.");
+            }
+            return data.token;
+        }
+
+        try {
+            if (!window.supersetEmbeddedSdk) {
+                throw new Error("Không tải được Superset Embedded SDK.");
+            }
+            await window.supersetEmbeddedSdk.embedDashboard({
+                id: container.dataset.dashboardId,
+                supersetDomain: container.dataset.supersetUrl,
+                mountPoint: container,
+                fetchGuestToken,
+                dashboardUiConfig: {
+                    hideTitle: true,
+                    filters: { visible: false },
+                },
+                referrerPolicy: "strict-origin-when-cross-origin",
+            });
+            status.hidden = true;
+        } catch (error) {
+            status.setAttribute("role", "alert");
+            status.textContent = `Không thể tải dashboard: ${error.message}`;
+        }
+    })();
+</script>
+{% endif %}
+{% endblock %}

@@ -28,7 +28,7 @@ src/bi/
 
 ## 2. Hướng dẫn khởi chạy nhanh (Docker Compose)
 
-1. Tạo tệp đóng gói Dashboard bundle (tùy chọn nếu chưa có `.zip`):
+1. Tạo các tệp bundle datasource và dashboard (tùy chọn nếu chưa có `.zip`):
    ```powershell
    cd nhom05-65httt\src\bi
    python build_superset_bundle.py
@@ -39,7 +39,7 @@ src/bi/
    copy .env.example .env
    ```
 
-3. Khởi động toàn bộ hệ thống Data Warehouse & Apache Superset:
+3. Khởi động toàn bộ hệ thống Data Warehouse & Apache Superset. Script sẽ tạo role guest `EmbeddedViewer` chỉ đọc, sau đó import database/datasets trước rồi mới import dashboard:
    ```powershell
    docker compose up -d
    ```
@@ -47,6 +47,7 @@ src/bi/
 4. Truy cập Apache Superset tại trình duyệt:
    - **URL:** `http://localhost:8088`
    - **Tài khoản mặc định:** `admin` / `admin`
+   - PostgreSQL từ Windows host: `127.0.0.1:55432` (bên trong Docker vẫn dùng `postgres:5432`).
 
 5. (Khuyến nghị) Để nạp **toàn bộ** dữ liệu sạch từ `data/processed/` thay cho 500 dòng mẫu ban đầu, chạy ETL Python:
    ```powershell

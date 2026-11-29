@@ -1,27 +1,164 @@
 {% extends "dashboard/base_dashboard.html" %}
+{% load l10n %}
 {% block title %}Trang chủ | Training Analytics{% endblock %}
 {% block content %}
-<section class="welcome-card">
-    <div>
-        <span class="eyebrow">TỔNG QUAN HỆ THỐNG</span>
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <span class="eyebrow">TRUNG TÂM ĐIỀU HÀNH ĐÀO TẠO</span>
         <h2>Xin chào, {{ request.user.first_name|default:request.user.username }}</h2>
-        <p>Theo dõi hiệu quả đào tạo và đưa ra quyết định dựa trên dữ liệu.</p>
+        <p>Tổng quan kết quả học tập và các chỉ số đào tạo trọng yếu.</p>
+        <a class="home-hero-link" href="{% url 'learning' %}">
+            Khám phá báo cáo chi tiết <i class="fa-solid fa-arrow-right"></i>
+        </a>
     </div>
-    <i class="fa-solid fa-robot welcome-icon"></i>
+    <div class="home-hero-aside">
+        <span class="home-data-status"><i class="fa-solid fa-circle-check"></i> Dữ liệu PostgreSQL</span>
+        {% if latest_semester %}
+        <div class="home-latest-term">
+            <span>HỌC KỲ GẦN NHẤT</span>
+            <strong>{{ latest_semester.label }}</strong>
+            <small>{{ latest_semester.enrollments }} lượt học tập được ghi nhận</small>
+        </div>
+        {% endif %}
+    </div>
+    <i class="fa-solid fa-chart-pie home-hero-icon" aria-hidden="true"></i>
 </section>
-<section class="metric-grid">
-    <article class="metric-card"><div class="metric-icon blue"><i class="fa-solid fa-users"></i></div><div><span>Tổng học viên</span><strong>1.248</strong><small class="positive">+8,2% tháng này</small></div></article>
-    <article class="metric-card"><div class="metric-icon green"><i class="fa-solid fa-award"></i></div><div><span>Tỷ lệ hoàn thành</span><strong>86,4%</strong><small class="positive">+3,1% kỳ này</small></div></article>
-    <article class="metric-card"><div class="metric-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></div><div><span>Cần hỗ trợ</span><strong>74</strong><small>Học viên có nguy cơ</small></div></article>
-    <article class="metric-card"><div class="metric-icon violet"><i class="fa-solid fa-book-open"></i></div><div><span>Chương trình</span><strong>32</strong><small>Đang triển khai</small></div></article>
+
+<section class="home-section">
+    <div class="home-section-heading">
+        <div>
+            <span class="eyebrow">CHỈ SỐ TỔNG QUAN</span>
+            <h2>Bức tranh đào tạo</h2>
+        </div>
+        <span class="home-section-note">Theo dữ liệu kho học tập</span>
+    </div>
+    <div class="home-metric-grid">
+        <article class="home-metric-card">
+            <div class="home-metric-top">
+                <span class="home-metric-icon blue"><i class="fa-solid fa-user-graduate"></i></span>
+                <span class="home-metric-caption">HỌC VIÊN</span>
+            </div>
+            <strong class="home-metric-value">{{ total_students }}</strong>
+            <span class="home-metric-label">Học viên trong kho dữ liệu</span>
+            <div class="home-metric-foot"><i class="fa-solid fa-layer-group"></i> {{ total_enrollments }} lượt đăng ký học tập</div>
+        </article>
+        <article class="home-metric-card">
+            <div class="home-metric-top">
+                <span class="home-metric-icon green"><i class="fa-solid fa-award"></i></span>
+                <span class="home-metric-caption">KẾT QUẢ</span>
+            </div>
+            <strong class="home-metric-value">{{ completion_rate|floatformat:1 }}%</strong>
+            <span class="home-metric-label">Tỷ lệ hoàn thành toàn hệ thống</span>
+            <div class="home-metric-foot">
+                <i class="fa-solid fa-circle-check"></i> {{ completed_count }} lượt hoàn thành
+                {% if completion_change != None %}
+                <span class="home-change {% if completion_change < 0 %}negative{% endif %}">
+                    {% if completion_change > 0 %}+{% endif %}{{ completion_change|floatformat:1 }} điểm % so với kỳ trước
+                </span>
+                {% endif %}
+            </div>
+        </article>
+        <article class="home-metric-card">
+            <div class="home-metric-top">
+                <span class="home-metric-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <span class="home-metric-caption">CẦN QUAN TÂM</span>
+            </div>
+            <strong class="home-metric-value">{{ high_risk_students }}</strong>
+            <span class="home-metric-label">Học viên có nguy cơ cao</span>
+            <div class="home-metric-foot"><i class="fa-solid fa-chart-simple"></i> {{ high_risk_rate|floatformat:1 }}% tổng số học viên</div>
+        </article>
+        <article class="home-metric-card">
+            <div class="home-metric-top">
+                <span class="home-metric-icon violet"><i class="fa-solid fa-book-open"></i></span>
+                <span class="home-metric-caption">QUY MÔ ĐÀO TẠO</span>
+            </div>
+            <strong class="home-metric-value">{{ program_count }}</strong>
+            <span class="home-metric-label">Học phần có dữ liệu</span>
+            <div class="home-metric-foot"><i class="fa-solid fa-list-check"></i> Phân tích theo từng học phần</div>
+        </article>
+    </div>
 </section>
-<section class="dashboard-grid">
-    <article class="panel"><div class="panel-header"><div><span class="eyebrow">DỮ LIỆU 6 THÁNG</span><h3>Xu hướng hoàn thành khóa học</h3></div><button class="filter-button">Học kỳ <i class="fa-solid fa-chevron-down"></i></button></div><canvas id="completionChart"></canvas></article>
-    <article class="panel"><div class="panel-header"><div><span class="eyebrow">THEO NHÓM NGÀNH</span><h3>Tỉ lệ hoàn thành</h3></div></div><canvas id="sectorChart"></canvas></article>
+
+<section class="home-chart-grid">
+    <article class="home-panel">
+        <div class="home-panel-heading">
+            <div>
+                <span class="eyebrow">HIỆU QUẢ THEO THỜI GIAN</span>
+                <h3>Xu hướng hoàn thành</h3>
+                <p>Tỷ lệ hoàn thành qua các học kỳ</p>
+            </div>
+            <span class="home-panel-icon blue"><i class="fa-solid fa-arrow-trend-up"></i></span>
+        </div>
+        <div class="home-chart-wrap"><canvas id="completionChart" aria-label="Biểu đồ tỷ lệ hoàn thành theo học kỳ"></canvas></div>
+        {% if latest_semester %}
+        <div class="home-chart-footer">
+            <span>Kỳ gần nhất <strong>{{ latest_semester.completion_rate|floatformat:1 }}%</strong></span>
+            {% if best_module %}
+            <span>Học phần nổi bật <strong>{{ best_module.0 }}</strong></span>
+            {% endif %}
+        </div>
+        {% endif %}
+    </article>
+    <article class="home-panel">
+        <div class="home-panel-heading">
+            <div>
+                <span class="eyebrow">SO SÁNH HỌC PHẦN</span>
+                <h3>Lượt hoàn thành</h3>
+                <p>Số lượt hoàn thành theo từng học phần</p>
+            </div>
+            <span class="home-panel-icon violet"><i class="fa-solid fa-chart-column"></i></span>
+        </div>
+        <div class="home-chart-wrap"><canvas id="sectorChart" aria-label="Biểu đồ lượt hoàn thành theo học phần"></canvas></div>
+        <div class="home-chart-footer">
+            <span>Tổng lượt hoàn thành <strong>{{ completed_count }}</strong></span>
+            <span>{{ program_count }} học phần</span>
+        </div>
+    </article>
 </section>
-<section class="panel activity-panel"><div class="panel-header"><div><span class="eyebrow">DỮ LIỆU GẦN ĐÂY</span><h3>Hoạt động nổi bật</h3></div><a href="{% url 'learning' %}">Xem tất cả</a></div>
-<div class="activity-row"><span class="activity-icon blue"><i class="fa-solid fa-user-plus"></i></span><div><strong>125 học viên mới</strong><small>Đã đăng ký trong tuần qua</small></div><time>Hôm nay</time></div>
-<div class="activity-row"><span class="activity-icon amber"><i class="fa-solid fa-bell"></i></span><div><strong>18 học viên cần hỗ trợ</strong><small>Điểm tương tác giảm</small></div><time>2 giờ trước</time></div>
+
+<section class="home-panel home-table-panel">
+    <div class="home-panel-heading">
+        <div>
+            <span class="eyebrow">CHI TIẾT KẾT QUẢ</span>
+            <h3>Hiệu quả theo học phần</h3>
+            <p>Đối chiếu quy mô học tập và tỷ lệ hoàn thành</p>
+        </div>
+        <a class="home-report-link" href="{% url 'learning' %}">Mở báo cáo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+    <div class="home-table-scroll">
+        <table class="home-table">
+            <thead>
+                <tr>
+                    <th>Học phần</th>
+                    <th>Lượt đăng ký</th>
+                    <th>Lượt hoàn thành</th>
+                    <th>Tỷ lệ hoàn thành</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for module in module_performance %}
+                <tr>
+                    <td><span class="home-module-code">{{ module.code }}</span></td>
+                    <td>{{ module.enrollments }}</td>
+                    <td>{{ module.completed }}</td>
+                    <td>
+                        <div class="home-rate-cell">
+                            <span>{{ module.completion_rate|floatformat:1 }}%</span>
+                            <div class="home-progress" role="progressbar" aria-label="Tỷ lệ hoàn thành {{ module.code }}" aria-valuenow="{{ module.completion_rate|floatformat:0 }}" aria-valuemin="0" aria-valuemax="100">
+                                <span style="width: {{ module.completion_rate|unlocalize }}%"></span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td class="home-empty-row" colspan="4">Chưa có dữ liệu học phần.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </section>
+
+{{ completion_chart_data|json_script:"completion-chart-data" }}
+{{ course_completion_data|json_script:"course-completion-data" }}
 {% endblock %}
 {% block extra_js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>{% endblock %}

@@ -19,7 +19,13 @@ urlpatterns = [
     path("dashboard/chat-luong/", dashboard_views.quality, name="quality"),
     path("dashboard/nganh-nghe/", dashboard_views.careers, name="careers"),
     path("dashboard/skill-gap/", dashboard_views.skill_gap, name="skill_gap"),
+    path("dashboard/du-bao-nguy-co/", dashboard_views.ml_risk_analysis, name="ml_risk"),
     path("dashboard/de-xuat/", dashboard_views.recommendations, name="recommendations"),
+    path(
+        "api/bi/<str:dashboard_key>/guest-token/",
+        dashboard_views.api_superset_guest_token,
+        name="superset_guest_token",
+    ),
     path("api/ml/risk-predictions/", dashboard_views.api_risk_predictions, name="api_risk_predictions"),
     path("api/ml/risk-model-report/", dashboard_views.api_risk_model_report, name="api_risk_model_report"),
     path("django-admin/", admin.site.urls),

@@ -1,0 +1,67 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+{% block title %}Dự báo nguy cơ ML | Training Analytics{% endblock %}
+{% block page_title %}Dự báo nguy cơ ML{% endblock %}
+{% block content %}
+<div
+    id="ml-risk-dashboard"
+    data-predictions-url="{% url 'api_risk_predictions' %}">
+    <div id="ml-prediction-error" class="ml-alert" role="alert" hidden></div>
+    <div id="ml-loading-status" class="ml-loading" role="status">Đang tải kết quả dự báo…</div>
+
+    <section class="ml-panel ml-predictions-panel">
+        <div class="ml-panel-heading">
+            <div>
+                <span class="eyebrow">DANH SÁCH CẢNH BÁO</span>
+                <h3>Dự báo theo học viên</h3>
+                <p>Xác suất được sắp xếp từ cao xuống thấp; dữ liệu được lọc ngay trên trang.</p>
+            </div>
+        </div>
+        <div class="ml-filters">
+            <label>
+                <span>Mức độ rủi ro</span>
+                <select id="ml-level-filter">
+                    <option value="">Tất cả mức độ</option>
+                    <option value="High">Cao</option>
+                    <option value="Medium">Trung bình</option>
+                    <option value="Low">Thấp</option>
+                    <option value="Insufficient Data">Chưa đủ dữ liệu</option>
+                </select>
+            </label>
+            <label>
+                <span>Học phần</span>
+                <select id="ml-module-filter"><option value="">Tất cả học phần</option></select>
+            </label>
+            <label class="ml-search-field">
+                <span>Tìm mã học viên</span>
+                <input id="ml-student-search" type="search" placeholder="Nhập mã học viên">
+            </label>
+            <span id="ml-results-count" class="ml-results-count">Đang tải dự báo…</span>
+        </div>
+        <div class="ml-table-scroll">
+            <table class="ml-table ml-prediction-table">
+                <thead>
+                    <tr>
+                        <th>Mã học viên</th>
+                        <th>Học phần</th>
+                        <th>Học kỳ</th>
+                        <th>Mức rủi ro</th>
+                        <th>Xác suất không hoàn thành</th>
+                        <th>Ngày hoạt động</th>
+                        <th>Bài nộp</th>
+                        <th>Điểm trung bình</th>
+                        <th>Lượt tương tác</th>
+                    </tr>
+                </thead>
+                <tbody id="ml-prediction-rows"><tr><td colspan="9" class="ml-muted">Đang tải dự báo…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="ml-pagination">
+            <button id="ml-previous-page" class="ml-page-button" type="button" disabled><i class="fa-solid fa-chevron-left"></i> Trước</button>
+            <span id="ml-page-status" aria-live="polite">Trang —</span>
+            <button id="ml-next-page" class="ml-page-button" type="button" disabled>Tiếp <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/ml_risk.js' %}?v=5"></script>{% endblock %}

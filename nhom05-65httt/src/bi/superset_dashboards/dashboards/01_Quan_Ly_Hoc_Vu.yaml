@@ -20,6 +20,8 @@ position:
   ROW-KPI:
     type: ROW
     id: ROW-KPI
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-KPI-1
     - CHART-KPI-2
@@ -27,12 +29,16 @@ position:
   ROW-CHARTS:
     type: ROW
     id: ROW-CHARTS
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-FUNNEL
     - CHART-OUTCOMES
   ROW-TABLE:
     type: ROW
     id: ROW-TABLE
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-RISK-TABLE
   CHART-KPI-1:

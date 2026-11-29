@@ -202,3 +202,13 @@ WAGTAILDOCS_EXTENSIONS = ['csv', 'docx', 'key', 'odt', 'pdf', 'pptx', 'rtf', 'tx
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/dashboard/"
 LOGOUT_REDIRECT_URL = "/login/"
+
+SUPERSET_URL = os.getenv("SUPERSET_URL", "http://127.0.0.1:8088").rstrip("/")
+SUPERSET_API_URL = os.getenv("SUPERSET_API_URL", SUPERSET_URL).rstrip("/")
+SUPERSET_USERNAME = os.getenv("SUPERSET_USERNAME", "")
+SUPERSET_PASSWORD = os.getenv("SUPERSET_PASSWORD", "")
+SUPERSET_EMBEDDED_DASHBOARDS = {
+    "learning": os.getenv("SUPERSET_EMBED_LEARNING_ID", "").strip(),
+    "quality": os.getenv("SUPERSET_EMBED_QUALITY_ID", "").strip(),
+    "careers": os.getenv("SUPERSET_EMBED_CAREERS_ID", "").strip(),
+}

@@ -48,7 +48,23 @@ DB_NAME=training_analytics
 DB_USER=postgres
 DB_PASSWORD=<mat_khau_cua_ban>
 DB_HOST=127.0.0.1
-DB_PORT=5432
+DB_PORT=55432
 ```
 
 Sau đó chạy `python manage.py migrate`. Không commit `.env` hoặc thông tin mật khẩu.
+
+## Nhúng dashboard Apache Superset
+
+Các trang **Quản lý & phân tích học tập**, **Chất lượng đào tạo** và **Xu hướng ngành nghề** nhúng dashboard qua Superset Embedded SDK. Sau khi bật embed cho từng dashboard trong Superset, cho phép domain backend (mặc định `http://127.0.0.1:8000`) và điền các giá trị sau vào `src/backend/.env`:
+
+```text
+SUPERSET_URL=http://127.0.0.1:8088
+SUPERSET_API_URL=http://127.0.0.1:8088
+SUPERSET_USERNAME=<tài_khoản_có_quyền_can_grant_guest_token>
+SUPERSET_PASSWORD=<mật_khẩu>
+SUPERSET_EMBED_LEARNING_ID=<embed_id_dashboard_quản_lý_học_vụ>
+SUPERSET_EMBED_QUALITY_ID=<embed_id_dashboard_chất_lượng>
+SUPERSET_EMBED_CAREERS_ID=<embed_id_dashboard_xu_hướng_ngành_nghề>
+```
+
+`SUPERSET_API_URL` là địa chỉ backend Django dùng để gọi API; `SUPERSET_URL` là địa chỉ trình duyệt truy cập Superset. Không đưa thông tin tài khoản hoặc guest token vào mã frontend. Backend chỉ cấp guest token cho người dùng Django đã đăng nhập và giới hạn token vào dashboard tương ứng.
