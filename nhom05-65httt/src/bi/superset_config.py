@@ -6,6 +6,8 @@ Phụ trách: Nguyễn Quang Đức (Data Warehouse & BI)
 import os
 
 SECRET_KEY = os.getenv("SUPERSET_SECRET_KEY", "htkdtm-nhom05-superset-secret-key")
+GUEST_TOKEN_JWT_SECRET = os.getenv("GUEST_TOKEN_JWT_SECRET", SECRET_KEY)
+GUEST_ROLE_NAME = "EmbeddedViewer"
 
 # Sử dụng Redis cho Cache và Celery results
 REDIS_HOST = os.getenv("REDIS_HOST", "redis")
@@ -28,8 +30,8 @@ DATA_CACHE_CONFIG = {
 
 # Bật các Feature Flags phục vụ 3 Dashboard BI
 FEATURE_FLAGS = {
-    "DASHBOARD_NATIVE_FILTERS": True,
-    "DASHBOARD_CROSS_FILTERS": True,
+    "DASHBOARD_NATIVE_FILTERS": False,
+    "DASHBOARD_CROSS_FILTERS": False,
     "ENABLE_TEMPLATE_PROCESSING": True,
     "EMBEDDED_SUPERSET": True,
     "ALERT_REPORTS": False,

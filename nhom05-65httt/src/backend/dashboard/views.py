@@ -1,9 +1,54 @@
 import json
+import logging
 import os
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
+from django.db import connection
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
+
+logger = logging.getLogger(__name__)
+
+
+class SupersetAPIError(Exception):
+    pass
+
+
+def _post_superset_json(path, payload, bearer_token=None):
+    headers = {"Content-Type": "application/json"}
+    if bearer_token:
+        headers["Authorization"] = f"Bearer {bearer_token}"
+    request = Request(
+        f"{settings.SUPERSET_API_URL}{path}",
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with urlopen(request, timeout=10) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        raise SupersetAPIError(f"Superset returned HTTP {exc.code}.") from exc
+    except (URLError, TimeoutError) as exc:
+        raise SupersetAPIError("Superset is unavailable.") from exc
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise SupersetAPIError("Superset returned an invalid response.") from exc
+
+
+def _render_superset_dashboard(request, dashboard_key, page_title, active_menu):
+    embed_id = settings.SUPERSET_EMBEDDED_DASHBOARDS.get(dashboard_key, "")
+    return render(request, "dashboard/superset_dashboard.html", {
+        "active_menu": active_menu,
+        "page_title": page_title,
+        "dashboard_key": dashboard_key,
+        "superset_url": settings.SUPERSET_URL,
+        "superset_embed_id": embed_id,
+        "dashboard_configured": bool(embed_id),
+    })
 
 # Kết quả mô hình ML dự báo nguy cơ (Nguyễn Anh Quân) - sinh bởi src/ml/predict_risk.py
 _GROUP_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -19,34 +64,176 @@ def home_redirect(request):
 
 @login_required
 def dashboard(request):
-    return render(request, "dashboard/dashboard.html", {"active_menu": "dashboard"})
+    with connection.cursor() as cursor:
+        cursor.execute("""
+            SELECT total_enrollments, total_unique_students, completed_count,
+                   completion_rate_pct
+            FROM dw.v_bi_academic_kpi
+        """)
+        kpi_row = cursor.fetchone()
+        if kpi_row is None:
+            raise RuntimeError("The academic KPI view returned no rows.")
+        total_enrollments, total_students, completed_count, completion_rate = kpi_row
+
+        cursor.execute("""
+            SELECT COUNT(DISTINCT ds.id_student)
+            FROM dw.fact_ket_qua_hoc_tap f
+            JOIN dw.dim_student ds ON ds.student_sk = f.student_sk
+            WHERE f.risk_level = 'High'
+        """)
+        high_risk_students = cursor.fetchone()[0]
+
+        cursor.execute("""
+            SELECT d.semester_label,
+                   COUNT(*),
+                   COUNT(*) FILTER (WHERE f.is_completed = 1),
+                   ROUND(AVG(f.is_completed)::numeric * 100, 2)
+            FROM dw.fact_ket_qua_hoc_tap f
+            JOIN dw.dim_semester d ON d.semester_sk = f.semester_sk
+            GROUP BY d.academic_year, d.semester_term, d.semester_label
+            ORDER BY d.academic_year,
+                     CASE
+                         WHEN d.semester_term LIKE 'Spring%' THEN 1
+                         WHEN d.semester_term LIKE 'Fall%' THEN 2
+                         ELSE 3
+                     END
+        """)
+        completion_by_semester = cursor.fetchall()
+
+        cursor.execute("""
+            SELECT dc.code_module,
+                   COUNT(*),
+                   COUNT(*) FILTER (WHERE f.is_completed = 1),
+                   ROUND(AVG(f.is_completed)::numeric * 100, 2)
+            FROM dw.fact_ket_qua_hoc_tap f
+            JOIN dw.dim_course dc ON dc.course_sk = f.course_sk
+            WHERE dc.code_module IS NOT NULL
+            GROUP BY dc.code_module
+            ORDER BY dc.code_module
+        """)
+        completions_by_module = cursor.fetchall()
+
+    completion_change = None
+    latest_semester = None
+    if completion_by_semester:
+        latest = completion_by_semester[-1]
+        latest_semester = {
+            "label": latest[0],
+            "enrollments": latest[1],
+            "completed": latest[2],
+            "completion_rate": float(latest[3]),
+        }
+    if len(completion_by_semester) > 1:
+        completion_change = float(completion_by_semester[-1][3]) - float(
+            completion_by_semester[-2][3]
+        )
+
+    return render(request, "dashboard/dashboard.html", {
+        "active_menu": "dashboard",
+        "total_enrollments": total_enrollments,
+        "total_students": total_students,
+        "completed_count": completed_count,
+        "completion_rate": completion_rate,
+        "high_risk_students": high_risk_students,
+        "program_count": len(completions_by_module),
+        "high_risk_rate": (
+            high_risk_students / total_students * 100 if total_students else 0
+        ),
+        "completion_change": completion_change,
+        "latest_semester": latest_semester,
+        "best_module": (
+            max(completions_by_module, key=lambda row: row[3])
+            if completions_by_module else None
+        ),
+        "module_performance": [
+            {
+                "code": row[0],
+                "enrollments": row[1],
+                "completed": row[2],
+                "completion_rate": float(row[3]),
+            }
+            for row in completions_by_module
+        ],
+        "completion_chart_data": {
+            "labels": [row[0] for row in completion_by_semester],
+            "values": [float(row[3]) for row in completion_by_semester],
+        },
+        "course_completion_data": {
+            "labels": [row[0] for row in completions_by_module],
+            "values": [row[2] for row in completions_by_module],
+        },
+    })
 
 
 @login_required
 def learning(request):
-    return render(request, "dashboard/empty_page.html", {
-        "active_menu": "learning",
-        "page_title": "Quản lý và phân tích học tập",
-        "page_icon": "fa-solid fa-graduation-cap",
-    })
+    return _render_superset_dashboard(
+        request, "learning", "Quản lý và phân tích học tập", "learning"
+    )
 
 
 @login_required
 def quality(request):
-    return render(request, "dashboard/empty_page.html", {
-        "active_menu": "quality",
-        "page_title": "Phân tích chất lượng đào tạo",
-        "page_icon": "fa-solid fa-chart-pie",
-    })
+    return _render_superset_dashboard(
+        request, "quality", "Phân tích chất lượng đào tạo", "quality"
+    )
 
 
 @login_required
 def careers(request):
-    return render(request, "dashboard/empty_page.html", {
-        "active_menu": "careers",
-        "page_title": "Phân tích xu hướng ngành nghề",
-        "page_icon": "fa-solid fa-building-columns",
-    })
+    return _render_superset_dashboard(
+        request, "careers", "Phân tích xu hướng ngành nghề", "careers"
+    )
+
+
+@login_required
+@require_POST
+def api_superset_guest_token(request, dashboard_key):
+    embed_id = settings.SUPERSET_EMBEDDED_DASHBOARDS.get(dashboard_key)
+    if not embed_id:
+        return JsonResponse(
+            {"error": "Dashboard Superset chưa được cấu hình."},
+            status=503,
+        )
+    if not settings.SUPERSET_USERNAME or not settings.SUPERSET_PASSWORD:
+        return JsonResponse(
+            {"error": "Thiếu tài khoản kết nối Superset trong cấu hình backend."},
+            status=503,
+        )
+
+    try:
+        login_data = _post_superset_json("/api/v1/security/login", {
+            "username": settings.SUPERSET_USERNAME,
+            "password": settings.SUPERSET_PASSWORD,
+            "provider": "db",
+            "refresh": True,
+        })
+        access_token = login_data.get("access_token")
+        if not access_token:
+            raise SupersetAPIError("Superset login did not return an access token.")
+
+        guest_data = _post_superset_json("/api/v1/security/guest_token/", {
+            "user": {
+                "username": request.user.get_username(),
+                "first_name": request.user.first_name or request.user.get_username(),
+                "last_name": request.user.last_name or "",
+            },
+            "resources": [{"type": "dashboard", "id": embed_id}],
+            "rls": [],
+        }, bearer_token=access_token)
+        guest_token = guest_data.get("token")
+        if not guest_token:
+            raise SupersetAPIError("Superset did not return a guest token.")
+    except SupersetAPIError as exc:
+        logger.warning("Unable to issue Superset guest token: %s", exc)
+        return JsonResponse(
+            {"error": "Không thể kết nối dashboard Superset.", "detail": str(exc)},
+            status=502,
+        )
+
+    response = JsonResponse({"token": guest_token})
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 @login_required
@@ -55,6 +242,13 @@ def skill_gap(request):
         "active_menu": "skill_gap",
         "page_title": "Phân tích Skill Gap",
         "page_icon": "fa-solid fa-sliders",
+    })
+
+
+@login_required
+def ml_risk_analysis(request):
+    return render(request, "dashboard/ml_risk_analysis.html", {
+        "active_menu": "ml_risk",
     })
 
 

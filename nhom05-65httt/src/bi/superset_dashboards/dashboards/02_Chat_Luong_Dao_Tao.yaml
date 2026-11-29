@@ -20,18 +20,24 @@ position:
   ROW-TOP:
     type: ROW
     id: ROW-TOP
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-RATING
     - CHART-SENTIMENT
   ROW-MID:
     type: ROW
     id: ROW-MID
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-HEATMAP
     - CHART-PROVIDER
   ROW-BOT:
     type: ROW
     id: ROW-BOT
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-ISSUES
   CHART-RATING:

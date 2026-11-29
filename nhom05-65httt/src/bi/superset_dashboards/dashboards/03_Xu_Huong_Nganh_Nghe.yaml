@@ -20,18 +20,24 @@ position:
   ROW-1:
     type: ROW
     id: ROW-1
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-INDUSTRY
     - CHART-TIMESERIES
   ROW-2:
     type: ROW
     id: ROW-2
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-SKILLS
     - CHART-SALARY
   ROW-3:
     type: ROW
     id: ROW-3
+    meta:
+      background: BACKGROUND_TRANSPARENT
     children:
     - CHART-VN-GLOBAL
   CHART-INDUSTRY:

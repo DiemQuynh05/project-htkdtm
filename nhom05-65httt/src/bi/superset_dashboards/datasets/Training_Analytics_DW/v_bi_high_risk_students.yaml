@@ -3,7 +3,7 @@ main_dttm_col: null
 description: Danh sách học viên có nguy cơ không hoàn thành khóa học
 schema: dw
 filter_select_enabled: true
-uuid: 22222222-2222-2222-2222-222222221003
+uuid: 22222222-2222-2222-2222-222222221005
 metrics:
 - metric_name: count
   verbose_name: Số học viên

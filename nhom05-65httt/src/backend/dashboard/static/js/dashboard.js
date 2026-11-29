@@ -3,33 +3,79 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const completionCanvas = document.getElementById("completionChart");
     if (completionCanvas) {
+        const completionData = JSON.parse(
+            document.getElementById("completion-chart-data").textContent
+        );
         new Chart(completionCanvas, {
             type: "line",
             data: {
-                labels: ["T1", "T2", "T3", "T4", "T5", "T6"],
+                labels: completionData.labels,
                 datasets: [{
                     label: "Tỷ lệ hoàn thành",
-                    data: [78, 81, 80, 83, 84, 86],
-                    borderColor: "#2563eb",
-                    backgroundColor: "rgba(37,99,235,.08)",
+                    data: completionData.values,
+                    borderColor: "#356ae6",
+                    backgroundColor: "rgba(53,106,230,.10)",
                     fill: true,
-                    tension: .35,
-                    pointRadius: 3
+                    tension: .32,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: "#fff",
+                    pointBorderWidth: 2
                 }]
             },
-            options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false, min: 70, ticks: { callback: value => value + "%" } } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { intersect: false, mode: "index" },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: item => ` Hoàn thành: ${item.formattedValue}%` } }
+                },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        border: { display: false },
+                        grid: { color: "#eef1f6" },
+                        ticks: { stepSize: 20, callback: value => value + "%" }
+                    }
+                }
+            }
         });
     }
 
     const sectorCanvas = document.getElementById("sectorChart");
     if (sectorCanvas) {
+        const courseData = JSON.parse(
+            document.getElementById("course-completion-data").textContent
+        );
         new Chart(sectorCanvas, {
-            type: "doughnut",
+            type: "bar",
             data: {
-                labels: ["CNTT", "Kinh tế", "Ngoại ngữ", "Khác"],
-                datasets: [{ data: [42, 28, 18, 12], backgroundColor: ["#2563eb", "#60a5fa", "#93c5fd", "#dbeafe"], borderWidth: 0 }]
+                labels: courseData.labels,
+                datasets: [{
+                    label: "Lượt hoàn thành",
+                    data: courseData.values,
+                    backgroundColor: ["#356ae6", "#5d87ed", "#81a2f2", "#a3baf5", "#c3d1fa", "#7a62dc"],
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    barThickness: 18
+                }]
             },
-            options: { responsive: true, cutout: "68%", plugins: { legend: { position: "bottom", labels: { boxWidth: 10, usePointStyle: true } } } }
+            options: {
+                indexAxis: "y",
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: item => ` ${item.formattedValue} lượt hoàn thành` } }
+                },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: "#eef1f6" }, border: { display: false } },
+                    y: { grid: { display: false }, border: { display: false } }
+                }
+            }
         });
     }
 });
