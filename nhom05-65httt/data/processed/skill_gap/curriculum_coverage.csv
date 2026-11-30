@@ -1,0 +1,43 @@
+﻿skill,n_courses,n_programs,max_depth,courses,coverage_status
+AWS,0,0,0,,Chưa tìm thấy
+Analytical Thinking,1,1,1,Kỹ năng mềm,Cơ bản
+Apache Airflow,0,0,0,,Chưa tìm thấy
+Apache Spark,0,0,0,,Chưa tìm thấy
+Artificial Intelligence,0,0,0,,Chưa tìm thấy
+Azure,0,0,0,,Chưa tìm thấy
+Big Data,0,0,0,,Chưa tìm thấy
+Business Intelligence,1,1,2,Kho dữ liệu và kinh doanh thông minh,Vận dụng
+CI/CD,0,0,0,,Chưa tìm thấy
+Cloud Computing,1,1,2,Điện toán đám mây,Vận dụng
+Creative Thinking,0,0,0,,Chưa tìm thấy
+Cybersecurity,1,1,1,An toàn thông tin,Cơ bản
+Data Analysis,1,1,2,Phân tích dữ liệu với Python,Vận dụng
+Data Modeling,1,1,1,Kho dữ liệu và kinh doanh thông minh,Cơ bản
+Data Warehouse,1,1,2,Kho dữ liệu và kinh doanh thông minh,Vận dụng
+Deep Learning,1,1,3,Học sâu nâng cao,Chuyên sâu
+Digital Transformation,0,0,0,,Chưa tìm thấy
+Django,1,1,2,Phát triển ứng dụng web,Vận dụng
+Docker,0,0,0,,Chưa tìm thấy
+ETL Pipeline,1,1,1,Kho dữ liệu và kinh doanh thông minh,Cơ bản
+Excel,1,1,1,Tin học văn phòng,Cơ bản
+FastAPI,0,0,0,,Chưa tìm thấy
+GCP,0,0,0,,Chưa tìm thấy
+Generative AI & LLM,0,0,0,,Chưa tìm thấy
+Git,1,1,2,Công nghệ phần mềm,Vận dụng
+Hadoop,0,0,0,,Chưa tìm thấy
+IoT,0,0,0,,Chưa tìm thấy
+Kubernetes,0,0,0,,Chưa tìm thấy
+Machine Learning,1,1,2,Học máy,Vận dụng
+NLP,1,1,2,Xử lý ngôn ngữ tự nhiên,Vận dụng
+Pandas,1,1,2,Phân tích dữ liệu với Python,Vận dụng
+PostgreSQL,1,1,2,Hệ quản trị cơ sở dữ liệu,Vận dụng
+Power BI,1,1,2,Kho dữ liệu và kinh doanh thông minh,Vận dụng
+PyTorch,0,0,0,,Chưa tìm thấy
+Python,2,1,2,Nhập môn lập trình Python; Phân tích dữ liệu với Python,Vận dụng
+Resilience & Agility,0,0,0,,Chưa tìm thấy
+Robotics & Automation,0,0,0,,Chưa tìm thấy
+SQL,1,1,2,Cơ sở dữ liệu,Vận dụng
+Scikit-Learn,1,1,1,Học máy,Cơ bản
+Statistics,1,1,1,Xác suất thống kê,Cơ bản
+Tableau,0,0,0,,Chưa tìm thấy
+TensorFlow,1,1,1,Học sâu nâng cao,Cơ bản

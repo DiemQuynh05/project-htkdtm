@@ -1,0 +1,39 @@
+﻿skill,global_score,max_growth_rate_pct,n_related_items,related_items,related_sectors,wef_vietnam_relevance,global_direction,global_level,skill_group
+AWS,1.0,86.0,2,Cloud Computing Platforms; DevOps & Cloud Architect,Cloud & Infrastructure; IT Infrastructure,High,Increasing,High,Cloud & DevOps
+Azure,1.0,86.0,2,Cloud Computing Platforms; DevOps & Cloud Architect,Cloud & Infrastructure; IT Infrastructure,High,Increasing,High,Cloud & DevOps
+GCP,1.0,86.0,2,Cloud Computing Platforms; DevOps & Cloud Architect,Cloud & Infrastructure; IT Infrastructure,High,Increasing,High,Cloud & DevOps
+Cloud Computing,1.0,86.0,2,Cloud Computing Platforms; DevOps & Cloud Architect,Cloud & Infrastructure; IT Infrastructure,High,Increasing,High,Cloud & DevOps
+Big Data,0.975,82.0,3,"AI, Machine Learning & Big Data Literacy; Big Data Analytics & BI Platforms; Big Data Specialist",Data Engineering; Enterprise Analytics; Technology,High,Increasing,High,Data Engineering & Big Data
+Business Intelligence,0.975,82.0,2,Big Data Analytics & BI Platforms; Business Intelligence Specialist,Enterprise Analytics,High,Increasing,High,Database & BI
+Data Warehouse,0.975,82.0,2,Big Data Analytics & BI Platforms; Big Data Specialist,Data Engineering; Enterprise Analytics,High,Increasing,High,Database & BI
+Data Modeling,0.975,82.0,2,Big Data Analytics & BI Platforms; Business Intelligence Specialist,Enterprise Analytics,High,Increasing,High,Database & BI
+Tableau,0.975,82.0,2,Big Data Analytics & BI Platforms; Business Intelligence Specialist,Enterprise Analytics,High,Increasing,High,Database & BI
+Power BI,0.975,82.0,2,Big Data Analytics & BI Platforms; Business Intelligence Specialist,Enterprise Analytics,High,Increasing,High,Database & BI
+Deep Learning,0.95,75.0,2,AI and Machine Learning Specialist; Generative AI & LLMs,Artificial Intelligence; Information Technology,High,Increasing,High,AI & Data Science
+NLP,0.95,75.0,1,Generative AI & LLMs,Artificial Intelligence,High,Increasing,High,AI & Data Science
+Generative AI & LLM,0.95,75.0,1,Generative AI & LLMs,Artificial Intelligence,High,Increasing,High,AI & Data Science
+Artificial Intelligence,0.875,52.0,2,"AI and Machine Learning Specialist; AI, Machine Learning & Big Data Literacy",Information Technology; Technology,High,Increasing,High,AI & Data Science
+Machine Learning,0.875,52.0,3,"AI and Machine Learning Specialist; AI, Machine Learning & Big Data Literacy; Data Analyst and Scientist",Data & AI; Information Technology; Technology,High,Increasing,High,AI & Data Science
+Analytical Thinking,0.85,45.0,1,Analytical Thinking & Problem Solving,Cross-Industry,High,Increasing,High,Core Skills
+Creative Thinking,0.825,40.5,1,Creative Thinking & Innovation,Cross-Industry,High,Increasing,High,Core Skills
+Scikit-Learn,0.8,38.5,1,AI and Machine Learning Specialist,Information Technology,High,Increasing,High,AI & Data Science
+IoT,0.8,68.0,1,Internet of Things (IoT) & Connected Devices,Smart Devices & Hardware,High,Increasing,High,IoT & Automation
+PyTorch,0.8,38.5,1,AI and Machine Learning Specialist,Information Technology,High,Increasing,High,AI & Data Science
+TensorFlow,0.8,38.5,1,AI and Machine Learning Specialist,Information Technology,High,Increasing,High,AI & Data Science
+SQL,0.725,34.2,2,Business Intelligence Specialist; Data Analyst and Scientist,Data & AI; Enterprise Analytics,High,Increasing,High,Database & BI
+Data Analysis,0.725,34.2,1,Data Analyst and Scientist,Data & AI,High,Increasing,High,AI & Data Science
+Python,0.725,34.2,1,Data Analyst and Scientist,Data & AI,High,Increasing,High,Programming & Backend
+Pandas,0.725,34.2,1,Data Analyst and Scientist,Data & AI,High,Increasing,High,AI & Data Science
+Statistics,0.725,34.2,1,Data Analyst and Scientist,Data & AI,High,Increasing,High,AI & Data Science
+Cybersecurity,0.7,36.0,2,Cybersecurity and Systems Thinking; Information Security Analyst (Cybersecurity),Security & Defense; Technology & Governance,High,Increasing,High,Security
+Robotics & Automation,0.65,55.0,2,Robotics & Autonomous Automation; Robotics Engineer,Automation; Manufacturing & Automation,Medium,Increasing,Medium,IoT & Automation
+Resilience & Agility,0.625,35.0,1,"Resilience, Flexibility and Agility",Personal Competency,High,Increasing,Medium,Core Skills
+Apache Spark,0.55,30.1,1,Big Data Specialist,Data Engineering,High,Increasing,Medium,Data Engineering & Big Data
+Apache Airflow,0.55,30.1,1,Big Data Specialist,Data Engineering,High,Increasing,Medium,Data Engineering & Big Data
+ETL Pipeline,0.55,30.1,1,Big Data Specialist,Data Engineering,High,Increasing,Medium,Data Engineering & Big Data
+Hadoop,0.55,30.1,1,Big Data Specialist,Data Engineering,High,Increasing,Medium,Data Engineering & Big Data
+CI/CD,0.475,27.4,1,DevOps & Cloud Architect,Cloud & Infrastructure,High,Increasing,Medium,Cloud & DevOps
+Docker,0.475,27.4,1,DevOps & Cloud Architect,Cloud & Infrastructure,High,Increasing,Medium,Cloud & DevOps
+Git,0.475,27.4,1,DevOps & Cloud Architect,Cloud & Infrastructure,High,Increasing,Medium,Cloud & DevOps
+Kubernetes,0.475,27.4,1,DevOps & Cloud Architect,Cloud & Infrastructure,High,Increasing,Medium,Cloud & DevOps
+Digital Transformation,0.45,26.3,1,Digital Transformation Specialist,Management Consulting,High,Increasing,Medium,Core Skills

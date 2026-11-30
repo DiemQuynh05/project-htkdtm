@@ -1,0 +1,31 @@
+﻿skill,frequency,share,skill_group,vn_trend,trend_slope,trend_rel_change,trend_p_value,vn_level,rank
+Python,534,0.3031,Programming & Backend,Stable,0.00595,-0.003,0.9702,High,1
+Machine Learning,451,0.256,AI & Data Science,Stable,0.004536,0.1053,0.2768,High,2
+Django,384,0.2179,Programming & Backend,Stable,0.005762,0.0808,0.4315,High,3
+Data Warehouse,371,0.2106,Database & BI,Stable,-0.000406,-0.0026,0.9793,High,4
+Data Analysis,350,0.1986,AI & Data Science,Stable,-0.016358,-0.1548,0.1104,High,5
+Data Modeling,339,0.1924,Database & BI,Stable,0.006869,0.1321,0.2512,High,6
+ETL Pipeline,338,0.1918,Data Engineering & Big Data,Stable,0.003174,0.0158,0.8855,High,7
+Docker,332,0.1884,Cloud & DevOps,Stable,0.000992,0.0099,0.9295,High,8
+SQL,331,0.1879,Database & BI,Stable,-0.012973,-0.1808,0.0774,High,9
+Apache Airflow,324,0.1839,Data Engineering & Big Data,Stable,0.001341,0.0039,0.9728,High,10
+Apache Spark,320,0.1816,Data Engineering & Big Data,Stable,-0.002874,-0.0499,0.6493,High,11
+Hadoop,320,0.1816,Data Engineering & Big Data,Stable,0.006357,0.1823,0.1487,High,11
+FastAPI,316,0.1793,Programming & Backend,Stable,0.001283,0.0045,0.9686,High,13
+AWS,309,0.1754,Cloud & DevOps,Stable,0.002405,0.0447,0.7015,High,14
+PostgreSQL,309,0.1754,Database & BI,Stable,0.005358,0.0992,0.4147,High,14
+Azure,308,0.1748,Cloud & DevOps,Stable,-0.000645,-0.0103,0.9305,High,16
+Pandas,302,0.1714,AI & Data Science,Stable,0.001436,0.031,0.7944,High,17
+Scikit-Learn,301,0.1708,AI & Data Science,Stable,-0.007283,-0.1556,0.1505,High,18
+Power BI,297,0.1686,Database & BI,Stable,0.001751,-0.0105,0.9288,High,19
+PyTorch,296,0.168,AI & Data Science,Stable,-0.003991,-0.035,0.7675,High,20
+Tableau,288,0.1635,Database & BI,Stable,-0.001619,-0.0519,0.6615,High,21
+GCP,285,0.1617,Cloud & DevOps,Stable,-9e-06,-0.0006,0.9964,High,22
+NLP,285,0.1617,AI & Data Science,Stable,0.003314,0.1454,0.2568,High,22
+TensorFlow,285,0.1617,AI & Data Science,Stable,0.009082,0.1053,0.3998,High,22
+Deep Learning,280,0.1589,AI & Data Science,Stable,0.007657,0.1892,0.1624,High,25
+Git,271,0.1538,Cloud & DevOps,Stable,-0.000258,0.0596,0.6459,High,26
+Excel,260,0.1476,Database & BI,Stable,-0.007667,-0.1169,0.3382,High,27
+Artificial Intelligence,259,0.147,AI & Data Science,Stable,0.003799,0.0943,0.4833,High,28
+Business Intelligence,165,0.0936,Database & BI,Stable,-0.00252,-0.1804,0.2248,Medium,29
+Big Data,80,0.0454,Data Engineering & Big Data,Stable,-0.001866,-0.1556,0.5035,Medium,30

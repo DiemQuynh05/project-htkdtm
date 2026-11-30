@@ -340,6 +340,63 @@ def load_risk_predictions_to_dw(conn):
     print(f"[+] DW fact_risk_prediction: {inserted}/{len(df)} dự báo ML")
 
 
+SKILL_GAP_COLUMNS = [
+    # (cột trong CSV, cột trong dw.fact_skill_gap)
+    ("skill", "skill_name"), ("skill_group", "skill_group"),
+    ("global_score", "global_score"), ("global_level", "global_level"),
+    ("global_direction", "global_direction"), ("max_growth_rate_pct", "max_growth_rate_pct"),
+    ("related_items", "related_items"),
+    ("frequency", "vn_frequency"), ("share", "vn_share"), ("vn_level", "vn_level"),
+    ("vn_trend", "vn_trend"), ("trend_rel_change", "trend_rel_change"),
+    ("n_courses", "n_courses"), ("n_programs", "n_programs"), ("max_depth", "max_depth"),
+    ("coverage_status", "coverage_status"),
+    ("case", "gap_case"), ("recommendation", "recommendation"), ("priority_score", "priority_score"),
+    ("confidence", "confidence"), ("confidence_reasons", "confidence_reasons"), ("scope_note", "scope_note"),
+]
+
+
+def skill_gap_rows(df: pd.DataFrame) -> list:
+    """Chuyển DataFrame skill_gap_analysis thành danh sách tuple để INSERT (NaN/inf -> NULL)."""
+    import math
+
+    missing = [c for c, _ in SKILL_GAP_COLUMNS if c not in df.columns]
+    if missing:
+        raise ValueError(f"skill_gap_analysis.csv thiếu cột: {missing}")
+    rows = []
+    for rec in df[[c for c, _ in SKILL_GAP_COLUMNS]].itertuples(index=False):
+        vals = []
+        for v in rec:
+            if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
+                vals.append(None)
+            elif hasattr(v, "item"):          # numpy scalar -> kiểu Python
+                vals.append(v.item())
+            else:
+                vals.append(v)
+        rows.append(tuple(vals))
+    return rows
+
+
+def load_skill_gap_to_dw(conn):
+    """Nạp kết quả phân tích khoảng trống đào tạo vào dw.fact_skill_gap."""
+    csv_path = os.path.join(PROCESSED_DIR, "skill_gap", "skill_gap_analysis.csv")
+    if not os.path.exists(csv_path):
+        print("[i] Chưa có skill_gap_analysis.csv -> bỏ qua (chạy src/skill_gap/run_skill_gap.py trước).")
+        return
+    rows = skill_gap_rows(pd.read_csv(csv_path, encoding="utf-8-sig"))
+    cols = ", ".join(c for _, c in SKILL_GAP_COLUMNS)
+    placeholders = ", ".join(["%s"] * len(SKILL_GAP_COLUMNS))
+    updates = ", ".join(f"{c} = EXCLUDED.{c}" for _, c in SKILL_GAP_COLUMNS if c != "skill_name")
+    cur = conn.cursor()
+    cur.executemany(
+        f"INSERT INTO dw.fact_skill_gap ({cols}) VALUES ({placeholders}) "
+        f"ON CONFLICT (skill_name) DO UPDATE SET {updates}, loaded_at = CURRENT_TIMESTAMP",
+        rows,
+    )
+    conn.commit()
+    cur.close()
+    print(f"[+] DW fact_skill_gap: {len(rows)} kỹ năng")
+
+
 def run_warehouse_etl():
     print("=== BẮT ĐẦU QUY TRÌNH ETL DATA WAREHOUSE (NGUYỄN QUANG ĐỨC) ===")
     try:
@@ -359,6 +416,8 @@ def run_warehouse_etl():
         execute_sql_file(conn, "dw_views_careers.sql")
         execute_sql_file(conn, "dw_ml_risk_predictions.sql")
         load_risk_predictions_to_dw(conn)
+        execute_sql_file(conn, "dw_skill_gap.sql")
+        load_skill_gap_to_dw(conn)
         print("=== HOÀN TẤT ETL DATA WAREHOUSE & BI VIEWS ===")
     finally:
         conn.close()

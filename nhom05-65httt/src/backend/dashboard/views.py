@@ -54,6 +54,8 @@ def _render_superset_dashboard(request, dashboard_key, page_title, active_menu):
 _GROUP_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 RISK_PREDICTIONS_CSV = os.path.join(_GROUP_DIR, "data", "processed", "ml", "student_risk_predictions.csv")
 RISK_MODEL_REPORT = os.path.join(_GROUP_DIR, "src", "ml", "reports", "model_evaluation.json")
+# Kết quả phân tích khoảng trống đào tạo - sinh bởi src/skill_gap/run_skill_gap.py
+SKILL_GAP_DIR = os.path.join(_GROUP_DIR, "data", "processed", "skill_gap")
 
 
 def home_redirect(request):
@@ -298,3 +300,36 @@ def api_risk_model_report(request):
         return JsonResponse({"error": "Chưa có báo cáo. Chạy src/ml/train_risk_model.py."}, status=404)
     with open(RISK_MODEL_REPORT, encoding="utf-8") as f:
         return JsonResponse(json.load(f), json_dumps_params={"ensure_ascii": False})
+
+
+@login_required
+def api_skill_gap(request):
+    """API JSON: kết quả phân tích khoảng trống đào tạo.
+
+    Tham số GET (tùy chọn): case=<tên trường hợp>, group=<nhóm kỹ năng>, confidence=High|Medium|Low,
+                            limit=50
+    """
+    import pandas as pd
+
+    csv_path = os.path.join(SKILL_GAP_DIR, "skill_gap_analysis.csv")
+    summary_path = os.path.join(SKILL_GAP_DIR, "skill_gap_summary.json")
+    if not os.path.exists(csv_path):
+        return JsonResponse({"error": "Chưa có kết quả. Chạy src/skill_gap/run_skill_gap.py."}, status=404)
+
+    df = pd.read_csv(csv_path, encoding="utf-8-sig")
+    for param, col in [("case", "case"), ("group", "skill_group"), ("confidence", "confidence")]:
+        value = request.GET.get(param)
+        if value:
+            df = df[df[col] == value]
+    try:
+        limit = max(1, min(int(request.GET.get("limit", 50)), 500))
+    except ValueError:
+        limit = 50
+
+    summary = {}
+    if os.path.exists(summary_path):
+        with open(summary_path, encoding="utf-8") as f:
+            summary = json.load(f)
+    records = json.loads(df.head(limit).to_json(orient="records", force_ascii=False))
+    return JsonResponse({"total": int(len(df)), "summary": summary, "results": records},
+                        json_dumps_params={"ensure_ascii": False})

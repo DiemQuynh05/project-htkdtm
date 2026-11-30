@@ -1,0 +1,221 @@
+{
+  "generated_at": "2026-11-30T12:28:30",
+  "inputs": {
+    "wef": "data\\processed\\wef\\wef_trends_cleaned.csv",
+    "vietjobs": "data\\processed\\vietjobs\\vietjobs_cleaned.csv",
+    "curriculum": "data\\reference\\curriculum\\curriculum_sample.csv"
+  },
+  "survey_scope": {
+    "wef_items": 25,
+    "wef_items_mapped_to_skills": 18,
+    "n_jobs": 1762,
+    "job_months": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05"
+    ],
+    "jobs_with_at_least_one_skill": 1762,
+    "curriculum": {
+      "n_programs": 1,
+      "n_courses": 18,
+      "institutions": [
+        "Chương trình MẪU - minh họa"
+      ],
+      "is_sample_data": true
+    }
+  },
+  "config": {
+    "demand_level_score": {
+      "very high": 1.0,
+      "high": 0.75,
+      "moderate": 0.5,
+      "medium": 0.5,
+      "low": 0.25,
+      "declining": 0.0
+    },
+    "global_high": 0.7,
+    "global_medium": 0.45,
+    "vn_high_share": 0.1,
+    "vn_medium_share": 0.03,
+    "min_support": 10,
+    "strong_support": 50,
+    "min_months_trend": 3,
+    "trend_rel_change": 0.1,
+    "trend_alpha": 0.05,
+    "min_courses_survey": 20,
+    "w_global": 0.35,
+    "w_vn": 0.35,
+    "w_trend": 0.15,
+    "w_gap": 0.15
+  },
+  "global_emerging_fields": [
+    "Cloud Computing Platforms",
+    "Big Data Analytics & BI Platforms",
+    "Generative AI & LLMs",
+    "Internet of Things (IoT) & Connected Devices",
+    "AI and Machine Learning Specialist",
+    "Data Analyst and Scientist",
+    "Information Security Analyst (Cybersecurity)",
+    "Robotics & Autonomous Automation",
+    "Big Data Specialist",
+    "Renewable Energy Engineer",
+    "Fintech Engineer",
+    "DevOps & Cloud Architect",
+    "Digital Transformation Specialist",
+    "Business Intelligence Specialist",
+    "Robotics Engineer"
+  ],
+  "global_declining_fields": [
+    "Administrative and Executive Secretary",
+    "Accounting and Bookkeeping Clerk",
+    "Bank Teller and Related Clerks",
+    "Data Entry Clerk",
+    "Postal Service Clerk"
+  ],
+  "vn_top_skills": [
+    {
+      "skill": "Python",
+      "frequency": 534,
+      "share": 0.3031,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Machine Learning",
+      "frequency": 451,
+      "share": 0.256,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Django",
+      "frequency": 384,
+      "share": 0.2179,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Data Warehouse",
+      "frequency": 371,
+      "share": 0.2106,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Data Analysis",
+      "frequency": 350,
+      "share": 0.1986,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Data Modeling",
+      "frequency": 339,
+      "share": 0.1924,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "ETL Pipeline",
+      "frequency": 338,
+      "share": 0.1918,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Docker",
+      "frequency": 332,
+      "share": 0.1884,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "SQL",
+      "frequency": 331,
+      "share": 0.1879,
+      "vn_trend": "Stable"
+    },
+    {
+      "skill": "Apache Airflow",
+      "frequency": 324,
+      "share": 0.1839,
+      "vn_trend": "Stable"
+    }
+  ],
+  "case_counts": {
+    "Khoảng trống đào tạo đáng chú ý": 6,
+    "Lĩnh vực có tiềm năng phát triển": 0,
+    "Thiếu hụt về chiều sâu đào tạo": 21,
+    "Đào tạo đã đáp ứng tương đối": 1,
+    "Chưa đủ cơ sở đề xuất": 14
+  },
+  "recommendations": [
+    {
+      "skill": "AWS",
+      "case": "Khoảng trống đào tạo đáng chú ý",
+      "recommendation": "Ưu tiên nghiên cứu chương trình mới",
+      "priority_score": 0.7775,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Azure",
+      "case": "Khoảng trống đào tạo đáng chú ý",
+      "recommendation": "Ưu tiên nghiên cứu chương trình mới",
+      "priority_score": 0.7768,
+      "confidence": "Low"
+    },
+    {
+      "skill": "GCP",
+      "case": "Khoảng trống đào tạo đáng chú ý",
+      "recommendation": "Ưu tiên nghiên cứu chương trình mới",
+      "priority_score": 0.7617,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Tableau",
+      "case": "Khoảng trống đào tạo đáng chú ý",
+      "recommendation": "Ưu tiên nghiên cứu chương trình mới",
+      "priority_score": 0.755,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Artificial Intelligence",
+      "case": "Khoảng trống đào tạo đáng chú ý",
+      "recommendation": "Ưu tiên nghiên cứu chương trình mới",
+      "priority_score": 0.701,
+      "confidence": "Low"
+    },
+    {
+      "skill": "PyTorch",
+      "case": "Khoảng trống đào tạo đáng chú ý",
+      "recommendation": "Ưu tiên nghiên cứu chương trình mới",
+      "priority_score": 0.699,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Data Modeling",
+      "case": "Thiếu hụt về chiều sâu đào tạo",
+      "recommendation": "Đề xuất học phần / chương trình chuyên sâu",
+      "priority_score": 0.7384,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Python",
+      "case": "Thiếu hụt về chiều sâu đào tạo",
+      "recommendation": "Đề xuất học phần / chương trình chuyên sâu",
+      "priority_score": 0.7288,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Machine Learning",
+      "case": "Thiếu hụt về chiều sâu đào tạo",
+      "recommendation": "Đề xuất học phần / chương trình chuyên sâu",
+      "priority_score": 0.7269,
+      "confidence": "Low"
+    },
+    {
+      "skill": "Data Warehouse",
+      "case": "Thiếu hụt về chiều sâu đào tạo",
+      "recommendation": "Đề xuất học phần / chương trình chuyên sâu",
+      "priority_score": 0.7094,
+      "confidence": "Low"
+    }
+  ],
+  "warnings": [
+    "Dữ liệu chương trình đào tạo là dữ liệu MẪU; mọi kết luận ở bước 4.3-4.4 chỉ mang tính minh họa."
+  ]
+}

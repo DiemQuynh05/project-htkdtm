@@ -1,0 +1,151 @@
+﻿industry,skill,frequency,share_in_industry
+Công nghệ thông tin / Phần mềm,AWS,64,0.1788
+Công nghệ thông tin / Phần mềm,Apache Airflow,74,0.2067
+Công nghệ thông tin / Phần mềm,Apache Spark,64,0.1788
+Công nghệ thông tin / Phần mềm,Artificial Intelligence,62,0.1732
+Công nghệ thông tin / Phần mềm,Azure,60,0.1676
+Công nghệ thông tin / Phần mềm,Big Data,19,0.0531
+Công nghệ thông tin / Phần mềm,Business Intelligence,39,0.1089
+Công nghệ thông tin / Phần mềm,Data Analysis,73,0.2039
+Công nghệ thông tin / Phần mềm,Data Modeling,61,0.1704
+Công nghệ thông tin / Phần mềm,Data Warehouse,87,0.243
+Công nghệ thông tin / Phần mềm,Deep Learning,57,0.1592
+Công nghệ thông tin / Phần mềm,Django,71,0.1983
+Công nghệ thông tin / Phần mềm,Docker,76,0.2123
+Công nghệ thông tin / Phần mềm,ETL Pipeline,67,0.1872
+Công nghệ thông tin / Phần mềm,Excel,60,0.1676
+Công nghệ thông tin / Phần mềm,FastAPI,61,0.1704
+Công nghệ thông tin / Phần mềm,GCP,65,0.1816
+Công nghệ thông tin / Phần mềm,Git,54,0.1508
+Công nghệ thông tin / Phần mềm,Hadoop,62,0.1732
+Công nghệ thông tin / Phần mềm,Machine Learning,86,0.2402
+Công nghệ thông tin / Phần mềm,NLP,56,0.1564
+Công nghệ thông tin / Phần mềm,Pandas,55,0.1536
+Công nghệ thông tin / Phần mềm,PostgreSQL,72,0.2011
+Công nghệ thông tin / Phần mềm,Power BI,64,0.1788
+Công nghệ thông tin / Phần mềm,PyTorch,60,0.1676
+Công nghệ thông tin / Phần mềm,Python,100,0.2793
+Công nghệ thông tin / Phần mềm,SQL,73,0.2039
+Công nghệ thông tin / Phần mềm,Scikit-Learn,69,0.1927
+Công nghệ thông tin / Phần mềm,Tableau,57,0.1592
+Công nghệ thông tin / Phần mềm,TensorFlow,54,0.1508
+Dịch vụ Dữ liệu & AI,AWS,60,0.1671
+Dịch vụ Dữ liệu & AI,Apache Airflow,79,0.2201
+Dịch vụ Dữ liệu & AI,Apache Spark,68,0.1894
+Dịch vụ Dữ liệu & AI,Artificial Intelligence,53,0.1476
+Dịch vụ Dữ liệu & AI,Azure,70,0.195
+Dịch vụ Dữ liệu & AI,Big Data,18,0.0501
+Dịch vụ Dữ liệu & AI,Business Intelligence,37,0.1031
+Dịch vụ Dữ liệu & AI,Data Analysis,59,0.1643
+Dịch vụ Dữ liệu & AI,Data Modeling,92,0.2563
+Dịch vụ Dữ liệu & AI,Data Warehouse,74,0.2061
+Dịch vụ Dữ liệu & AI,Deep Learning,59,0.1643
+Dịch vụ Dữ liệu & AI,Django,95,0.2646
+Dịch vụ Dữ liệu & AI,Docker,58,0.1616
+Dịch vụ Dữ liệu & AI,ETL Pipeline,63,0.1755
+Dịch vụ Dữ liệu & AI,Excel,43,0.1198
+Dịch vụ Dữ liệu & AI,FastAPI,56,0.156
+Dịch vụ Dữ liệu & AI,GCP,49,0.1365
+Dịch vụ Dữ liệu & AI,Git,54,0.1504
+Dịch vụ Dữ liệu & AI,Hadoop,76,0.2117
+Dịch vụ Dữ liệu & AI,Machine Learning,89,0.2479
+Dịch vụ Dữ liệu & AI,NLP,53,0.1476
+Dịch vụ Dữ liệu & AI,Pandas,53,0.1476
+Dịch vụ Dữ liệu & AI,PostgreSQL,67,0.1866
+Dịch vụ Dữ liệu & AI,Power BI,62,0.1727
+Dịch vụ Dữ liệu & AI,PyTorch,64,0.1783
+Dịch vụ Dữ liệu & AI,Python,102,0.2841
+Dịch vụ Dữ liệu & AI,SQL,68,0.1894
+Dịch vụ Dữ liệu & AI,Scikit-Learn,58,0.1616
+Dịch vụ Dữ liệu & AI,Tableau,54,0.1504
+Dịch vụ Dữ liệu & AI,TensorFlow,55,0.1532
+Thương mại điện tử / Bán lẻ,AWS,59,0.1782
+Thương mại điện tử / Bán lẻ,Apache Airflow,63,0.1903
+Thương mại điện tử / Bán lẻ,Apache Spark,48,0.145
+Thương mại điện tử / Bán lẻ,Artificial Intelligence,48,0.145
+Thương mại điện tử / Bán lẻ,Azure,65,0.1964
+Thương mại điện tử / Bán lẻ,Big Data,17,0.0514
+Thương mại điện tử / Bán lẻ,Business Intelligence,28,0.0846
+Thương mại điện tử / Bán lẻ,Data Analysis,69,0.2085
+Thương mại điện tử / Bán lẻ,Data Modeling,63,0.1903
+Thương mại điện tử / Bán lẻ,Data Warehouse,69,0.2085
+Thương mại điện tử / Bán lẻ,Deep Learning,53,0.1601
+Thương mại điện tử / Bán lẻ,Django,77,0.2326
+Thương mại điện tử / Bán lẻ,Docker,65,0.1964
+Thương mại điện tử / Bán lẻ,ETL Pipeline,64,0.1934
+Thương mại điện tử / Bán lẻ,Excel,42,0.1269
+Thương mại điện tử / Bán lẻ,FastAPI,69,0.2085
+Thương mại điện tử / Bán lẻ,GCP,55,0.1662
+Thương mại điện tử / Bán lẻ,Git,45,0.136
+Thương mại điện tử / Bán lẻ,Hadoop,62,0.1873
+Thương mại điện tử / Bán lẻ,Machine Learning,87,0.2628
+Thương mại điện tử / Bán lẻ,NLP,63,0.1903
+Thương mại điện tử / Bán lẻ,Pandas,57,0.1722
+Thương mại điện tử / Bán lẻ,PostgreSQL,62,0.1873
+Thương mại điện tử / Bán lẻ,Power BI,46,0.139
+Thương mại điện tử / Bán lẻ,PyTorch,58,0.1752
+Thương mại điện tử / Bán lẻ,Python,116,0.3505
+Thương mại điện tử / Bán lẻ,SQL,57,0.1722
+Thương mại điện tử / Bán lẻ,Scikit-Learn,52,0.1571
+Thương mại điện tử / Bán lẻ,Tableau,56,0.1692
+Thương mại điện tử / Bán lẻ,TensorFlow,50,0.1511
+Tài chính / Ngân hàng / Fintech,AWS,59,0.1691
+Tài chính / Ngân hàng / Fintech,Apache Airflow,52,0.149
+Tài chính / Ngân hàng / Fintech,Apache Spark,65,0.1862
+Tài chính / Ngân hàng / Fintech,Artificial Intelligence,43,0.1232
+Tài chính / Ngân hàng / Fintech,Azure,56,0.1605
+Tài chính / Ngân hàng / Fintech,Big Data,14,0.0401
+Tài chính / Ngân hàng / Fintech,Business Intelligence,32,0.0917
+Tài chính / Ngân hàng / Fintech,Data Analysis,70,0.2006
+Tài chính / Ngân hàng / Fintech,Data Modeling,58,0.1662
+Tài chính / Ngân hàng / Fintech,Data Warehouse,63,0.1805
+Tài chính / Ngân hàng / Fintech,Deep Learning,59,0.1691
+Tài chính / Ngân hàng / Fintech,Django,73,0.2092
+Tài chính / Ngân hàng / Fintech,Docker,68,0.1948
+Tài chính / Ngân hàng / Fintech,ETL Pipeline,66,0.1891
+Tài chính / Ngân hàng / Fintech,Excel,64,0.1834
+Tài chính / Ngân hàng / Fintech,FastAPI,64,0.1834
+Tài chính / Ngân hàng / Fintech,GCP,58,0.1662
+Tài chính / Ngân hàng / Fintech,Git,62,0.1777
+Tài chính / Ngân hàng / Fintech,Hadoop,51,0.1461
+Tài chính / Ngân hàng / Fintech,Machine Learning,85,0.2436
+Tài chính / Ngân hàng / Fintech,NLP,49,0.1404
+Tài chính / Ngân hàng / Fintech,Pandas,75,0.2149
+Tài chính / Ngân hàng / Fintech,PostgreSQL,54,0.1547
+Tài chính / Ngân hàng / Fintech,Power BI,65,0.1862
+Tài chính / Ngân hàng / Fintech,PyTorch,51,0.1461
+Tài chính / Ngân hàng / Fintech,Python,116,0.3324
+Tài chính / Ngân hàng / Fintech,SQL,70,0.2006
+Tài chính / Ngân hàng / Fintech,Scikit-Learn,62,0.1777
+Tài chính / Ngân hàng / Fintech,Tableau,60,0.1719
+Tài chính / Ngân hàng / Fintech,TensorFlow,55,0.1576
+Viễn thông,AWS,67,0.1836
+Viễn thông,Apache Airflow,56,0.1534
+Viễn thông,Apache Spark,75,0.2055
+Viễn thông,Artificial Intelligence,53,0.1452
+Viễn thông,Azure,57,0.1562
+Viễn thông,Big Data,12,0.0329
+Viễn thông,Business Intelligence,29,0.0795
+Viễn thông,Data Analysis,79,0.2164
+Viễn thông,Data Modeling,65,0.1781
+Viễn thông,Data Warehouse,78,0.2137
+Viễn thông,Deep Learning,52,0.1425
+Viễn thông,Django,68,0.1863
+Viễn thông,Docker,65,0.1781
+Viễn thông,ETL Pipeline,78,0.2137
+Viễn thông,Excel,51,0.1397
+Viễn thông,FastAPI,66,0.1808
+Viễn thông,GCP,58,0.1589
+Viễn thông,Git,56,0.1534
+Viễn thông,Hadoop,69,0.189
+Viễn thông,Machine Learning,104,0.2849
+Viễn thông,NLP,64,0.1753
+Viễn thông,Pandas,62,0.1699
+Viễn thông,PostgreSQL,54,0.1479
+Viễn thông,Power BI,60,0.1644
+Viễn thông,PyTorch,63,0.1726
+Viễn thông,Python,100,0.274
+Viễn thông,SQL,63,0.1726
+Viễn thông,Scikit-Learn,60,0.1644
+Viễn thông,Tableau,61,0.1671
+Viễn thông,TensorFlow,71,0.1945

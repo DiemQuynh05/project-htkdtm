@@ -1,0 +1,24 @@
+﻿program_id,program_name,institution,course_code,course_name,skill,depth,depth_source,evidence
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU101,Nhập môn lập trình Python,Python,1,khai báo,"tên học phần, chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU103,Cơ sở dữ liệu,SQL,2,khai báo,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU104,Hệ quản trị cơ sở dữ liệu,PostgreSQL,2,khai báo,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU105,Xác suất thống kê,Statistics,1,khai báo,"tên học phần, chuẩn đầu ra"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU201,Phân tích dữ liệu với Python,Python,2,suy luận từ từ khóa,tên học phần
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU201,Phân tích dữ liệu với Python,Data Analysis,2,suy luận từ từ khóa,"tên học phần, chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU201,Phân tích dữ liệu với Python,Pandas,2,suy luận từ từ khóa,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU202,Kho dữ liệu và kinh doanh thông minh,Data Warehouse,2,khai báo,"tên học phần, chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU202,Kho dữ liệu và kinh doanh thông minh,Power BI,2,khai báo,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU202,Kho dữ liệu và kinh doanh thông minh,Data Modeling,1,khai báo,mô tả
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU202,Kho dữ liệu và kinh doanh thông minh,Business Intelligence,2,khai báo,tên học phần
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU202,Kho dữ liệu và kinh doanh thông minh,ETL Pipeline,1,khai báo,mô tả
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU203,Học máy,Scikit-Learn,1,khai báo,mô tả
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU203,Học máy,Machine Learning,2,khai báo,"tên học phần, chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU204,Phát triển ứng dụng web,Django,2,khai báo,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU206,An toàn thông tin,Cybersecurity,1,khai báo,"tên học phần, chuẩn đầu ra"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU207,Công nghệ phần mềm,Git,2,suy luận từ từ khóa,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU301,Học sâu nâng cao,TensorFlow,1,khai báo,mô tả
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU301,Học sâu nâng cao,Deep Learning,3,khai báo,"tên học phần, chuẩn đầu ra"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU302,Điện toán đám mây,Cloud Computing,2,suy luận từ từ khóa,"tên học phần, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU304,Tin học văn phòng,Excel,1,khai báo,"chuẩn đầu ra, mô tả"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU305,Xử lý ngôn ngữ tự nhiên,NLP,2,khai báo,"tên học phần, chuẩn đầu ra"
+HTTT_MAU,Hệ thống thông tin (MẪU),Chương trình MẪU - minh họa,MAU306,Kỹ năng mềm,Analytical Thinking,1,khai báo,"chuẩn đầu ra, mô tả"
