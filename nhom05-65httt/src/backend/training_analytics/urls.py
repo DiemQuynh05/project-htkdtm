@@ -29,6 +29,16 @@ urlpatterns = [
     path("api/ml/risk-predictions/", dashboard_views.api_risk_predictions, name="api_risk_predictions"),
     path("api/ml/risk-model-report/", dashboard_views.api_risk_model_report, name="api_risk_model_report"),
     path("api/skill-gap/", dashboard_views.api_skill_gap, name="api_skill_gap"),
+    path(
+        "api/training-recommendations/",
+        dashboard_views.api_training_recommendations,
+        name="api_training_recommendations",
+    ),
+    path(
+        "api/training-recommendations/<slug:program_key>/review/",
+        dashboard_views.api_training_program_review,
+        name="api_training_program_review",
+    ),
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),

@@ -1,0 +1,131 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+{% block title %}Đề xuất đào tạo | Training Analytics{% endblock %}
+{% block page_title %}Đề xuất chương trình đào tạo{% endblock %}
+{% block content %}
+<div
+    id="training-recommendations"
+    data-api-url="{% url 'api_training_recommendations' %}"
+    data-review-url-template="{% url 'api_training_program_review' 'program-key' %}">
+    <section class="tr-hero">
+        <div class="tr-hero-copy">
+            <span class="tr-eyebrow">PHÂN TÍCH NHU CẦU · KHOẢNG TRỐNG · ĐỊNH HƯỚNG ĐÀO TẠO</span>
+            <h2>Đề xuất chương trình từ dữ liệu thị trường</h2>
+            <p>Đối chiếu xu hướng kỹ năng toàn cầu, nhu cầu tuyển dụng Việt Nam và phạm vi chương trình đào tạo được khảo sát.</p>
+        </div>
+        <div class="tr-hero-aside">
+            <span class="tr-draft-badge"><i class="fa-solid fa-lightbulb"></i> Đề án dự thảo · chờ thẩm định</span>
+            <span id="tr-updated-at" class="tr-updated-at">Đang tải dữ liệu phân tích…</span>
+            <button id="tr-refresh" class="tr-refresh-button" type="button"><i class="fa-solid fa-rotate"></i> Làm mới dữ liệu</button>
+        </div>
+        <i class="fa-solid fa-graduation-cap tr-hero-decoration" aria-hidden="true"></i>
+    </section>
+
+    <div id="tr-error" class="tr-alert" role="alert" hidden></div>
+    <div id="tr-loading" class="tr-loading" role="status"><span class="tr-spinner" aria-hidden="true"></span> Đang tổng hợp dữ liệu và đề án…</div>
+
+    <section id="tr-content" hidden>
+        <section class="tr-overview-section">
+            <div class="tr-section-heading">
+                <div><span class="tr-eyebrow">TỔNG QUAN PHÂN TÍCH</span><h3>Bức tranh dữ liệu đầu vào</h3></div>
+                <span id="tr-overview-period" class="tr-section-meta"></span>
+            </div>
+            <div class="tr-metrics">
+                <article class="tr-metric"><div class="tr-metric-top"><span>Tin tuyển dụng</span><span class="tr-metric-icon blue"><i class="fa-solid fa-briefcase"></i></span></div><strong id="tr-job-count">—</strong><small>VietJobs đã phân tích</small></article>
+                <article class="tr-metric"><div class="tr-metric-top"><span>Kỹ năng nhận diện</span><span class="tr-metric-icon violet"><i class="fa-solid fa-wand-magic-sparkles"></i></span></div><strong id="tr-skill-count">—</strong><small id="tr-skill-count-note">Tập kỹ năng sau chuẩn hóa</small></article>
+                <article class="tr-metric"><div class="tr-metric-top"><span>Chương trình khảo sát</span><span class="tr-metric-icon green"><i class="fa-solid fa-building-columns"></i></span></div><strong id="tr-program-survey-count">—</strong><small>Cơ sở / chương trình trong phạm vi dữ liệu</small></article>
+                <article class="tr-metric"><div class="tr-metric-top"><span>Học phần đối chiếu</span><span class="tr-metric-icon blue"><i class="fa-solid fa-book-open"></i></span></div><strong id="tr-course-count">—</strong><small>Nguồn đề cương được cung cấp</small></article>
+                <article class="tr-metric"><div class="tr-metric-top"><span>Kỹ năng có khoảng trống</span><span class="tr-metric-icon amber"><i class="fa-solid fa-bullseye"></i></span></div><strong id="tr-gap-count">—</strong><small>Khoảng trống, tiềm năng hoặc thiếu chiều sâu</small></article>
+                <article class="tr-metric"><div class="tr-metric-top"><span>Đề án đề xuất</span><span class="tr-metric-icon violet"><i class="fa-solid fa-lightbulb"></i></span></div><strong id="tr-proposal-count">—</strong><small>Nhóm đào tạo có căn cứ kỹ năng</small></article>
+            </div>
+        </section>
+
+        <section class="tr-analytics-section">
+            <div class="tr-section-heading">
+                <div><span class="tr-eyebrow">XU HƯỚNG VÀ KHOẢNG TRỐNG KỸ NĂNG</span><h3>Nhu cầu thị trường và mức độ bao phủ</h3></div>
+                <span class="tr-section-meta">Dữ liệu theo kỹ năng chuẩn hóa</span>
+            </div>
+            <div class="tr-chart-grid">
+                <article class="tr-panel tr-chart-panel">
+                    <div class="tr-panel-heading"><span class="tr-panel-icon blue"><i class="fa-solid fa-arrow-trend-up"></i></span><div><span class="tr-eyebrow">TOÀN CẦU · WEF</span><h3>Top 10 kỹ năng theo xu hướng</h3></div></div>
+                    <p class="tr-chart-subtitle">Điểm quan trọng tổng hợp (0–100); nhãn xu hướng và tăng trưởng theo báo cáo đầu vào.</p>
+                    <div id="tr-global-chart" class="tr-horizontal-chart" role="img" aria-label="Top 10 kỹ năng có xu hướng toàn cầu"></div>
+                    <div class="tr-chart-legend"><span><i class="tr-legend-dot blue"></i>Điểm xu hướng</span><span>Đơn vị: điểm / 100 · Nguồn: WEF</span></div>
+                </article>
+                <article class="tr-panel tr-chart-panel">
+                    <div class="tr-panel-heading"><span class="tr-panel-icon green"><i class="fa-solid fa-briefcase"></i></span><div><span class="tr-eyebrow">VIỆT NAM · VIETJOBS</span><h3>Top 10 kỹ năng tuyển dụng</h3></div></div>
+                    <p class="tr-chart-subtitle">Số tin tuyển dụng có nhắc đến kỹ năng; mỗi tin chỉ tính tối đa một lần cho mỗi kỹ năng.</p>
+                    <div id="tr-vietnam-chart" class="tr-horizontal-chart" role="img" aria-label="Top 10 kỹ năng được tuyển dụng nhiều nhất"></div>
+                    <div class="tr-chart-legend"><span><i class="tr-legend-dot green"></i>Số tin tuyển dụng</span><span id="tr-vietnam-chart-source">Đơn vị: tin · Nguồn: VietJobs</span></div>
+                </article>
+                <article class="tr-panel tr-chart-panel">
+                    <div class="tr-panel-heading"><span class="tr-panel-icon violet"><i class="fa-solid fa-layer-group"></i></span><div><span class="tr-eyebrow">ĐỀ CƯƠNG KHẢO SÁT</span><h3>Mức độ xuất hiện trong học phần</h3></div></div>
+                    <p class="tr-chart-subtitle">Số học phần có đề cập kỹ năng và mức chuyên sâu cao nhất được nhận diện.</p>
+                    <div id="tr-coverage-chart" class="tr-coverage-chart" role="img" aria-label="Mức độ bao phủ kỹ năng trong chương trình khảo sát"></div>
+                    <div id="tr-depth-distribution" class="tr-depth-distribution"></div>
+                    <div class="tr-chart-legend"><span><i class="tr-legend-dot violet"></i>Số học phần theo kỹ năng</span><span>Đơn vị: học phần · Nguồn: đề cương được cung cấp</span></div>
+                </article>
+                <article class="tr-panel tr-chart-panel">
+                    <div class="tr-panel-heading"><span class="tr-panel-icon amber"><i class="fa-solid fa-scale-balanced"></i></span><div><span class="tr-eyebrow">SO SÁNH NHU CẦU / ĐÀO TẠO</span><h3>Tuyển dụng so với bao phủ học phần</h3></div></div>
+                    <p class="tr-chart-subtitle">So sánh tỷ lệ tin có kỹ năng với tỷ lệ học phần khảo sát có đề cập kỹ năng.</p>
+                    <div id="tr-demand-coverage-chart" class="tr-comparison-chart" role="img" aria-label="So sánh tỷ lệ tuyển dụng và tỷ lệ học phần theo kỹ năng"></div>
+                    <div class="tr-chart-legend"><span><i class="tr-legend-dot green"></i>% tin tuyển dụng</span><span><i class="tr-legend-dot violet"></i>% học phần khảo sát</span><span>Mỗi tỷ lệ dùng mẫu số riêng</span></div>
+                </article>
+            </div>
+            <article class="tr-panel tr-gap-panel">
+                <div class="tr-panel-heading"><span class="tr-panel-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span><div><span class="tr-eyebrow">CẦN RÀ SOÁT ƯU TIÊN</span><h3>Kỹ năng nhu cầu cao, mức bao phủ còn thấp</h3></div><span id="tr-gap-list-count" class="tr-count-pill">—</span></div>
+                <p class="tr-chart-subtitle">Chọn từ kỹ năng đạt ngưỡng nhu cầu cao theo cấu hình Skill Gap và chưa đạt mức chuyên sâu (độ sâu dưới 3).</p>
+                <div class="tr-table-scroll"><table class="tr-data-table"><thead><tr><th>Kỹ năng</th><th>Lĩnh vực</th><th>Tin tuyển dụng</th><th>Tỷ lệ tin</th><th>Độ bao phủ</th><th>Nhận định dữ liệu</th><th>Tin cậy</th></tr></thead><tbody id="tr-gap-table"></tbody></table></div>
+            </article>
+        </section>
+
+        <section class="tr-method-panel">
+            <div class="tr-method-intro">
+                <span class="tr-eyebrow">ĐIỂM ƯU TIÊN ĐỀ ÁN · THAM KHẢO</span>
+                <h3>Công thức 5 tiêu chí theo tài liệu</h3>
+                <p>Điểm đề án được chuẩn hóa trên các thành phần có dữ liệu; tiêu chí khả thi chưa có dữ liệu nên không được tự gán.</p>
+            </div>
+            <div id="tr-formula" class="tr-formula"></div>
+            <div class="tr-method-foot"><i class="fa-solid fa-circle-info"></i><span id="tr-score-note"></span></div>
+            <div id="tr-content-origin" class="tr-content-origin"></div>
+            <div id="tr-method-details" class="tr-method-details"></div>
+        </section>
+
+        <section class="tr-program-section">
+            <div class="tr-section-heading tr-proposal-heading">
+                <div><span class="tr-eyebrow">ĐỀ ÁN CHƯƠNG TRÌNH ĐÀO TẠO</span><h3>Danh sách đề xuất</h3><p>Mỗi đề án gồm căn cứ dữ liệu, mục tiêu, chuẩn đầu ra, học phần theo giai đoạn và điều kiện cần thẩm định.</p></div>
+                <span id="tr-proposal-total" class="tr-section-meta"></span>
+            </div>
+            <div class="tr-program-filters">
+                <label class="tr-search-filter"><span>Tìm chương trình</span><span class="tr-search-wrap"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="tr-search" type="search" placeholder="Tên chương trình hoặc kỹ năng"></span></label>
+                <label><span>Lĩnh vực</span><select id="tr-field-filter"><option value="">Tất cả lĩnh vực</option></select></label>
+                <label><span>Mức ưu tiên</span><select id="tr-priority-filter"><option value="">Tất cả mức độ</option><option value="Cao">Cao</option><option value="Trung bình">Trung bình</option><option value="Thấp">Thấp</option><option value="Chưa đủ dữ liệu">Chưa đủ dữ liệu</option></select></label>
+                <label><span>Sắp xếp</span><select id="tr-sort"><option value="priority">Điểm ưu tiên cao đến thấp</option><option value="gaps">Nhiều kỹ năng khoảng trống</option><option value="name">Tên chương trình A–Z</option></select></label>
+                <button id="tr-reset-filters" class="tr-reset-button" type="button"><i class="fa-solid fa-arrow-rotate-left"></i> Xóa lọc</button>
+            </div>
+            <div id="tr-program-list" class="tr-program-grid"></div>
+            <div id="tr-empty" class="tr-empty" hidden><i class="fa-regular fa-folder-open"></i><strong>Không tìm thấy đề án phù hợp</strong><span>Thử thay đổi từ khóa hoặc bộ lọc.</span></div>
+        </section>
+
+        <section class="tr-bottom-grid">
+            <article class="tr-panel">
+                <div class="tr-panel-heading"><span class="tr-panel-icon blue"><i class="fa-solid fa-list-check"></i></span><div><span class="tr-eyebrow">QUY TRÌNH</span><h3>Từ phân tích đến phê duyệt</h3></div></div>
+                <ol class="tr-steps">
+                    <li><span>01</span><div><strong>Thu thập và chuẩn hóa</strong><small>WEF, tin tuyển dụng Việt Nam và đề cương chương trình đầu vào.</small></div></li>
+                    <li><span>02</span><div><strong>Đối chiếu khoảng trống</strong><small>Kết hợp tần suất nhu cầu, xu hướng và độ sâu kỹ năng trong học phần.</small></div></li>
+                    <li><span>03</span><div><strong>Xây dựng đề án dự thảo</strong><small>Nhóm kỹ năng thành lộ trình học phần, chuẩn đầu ra và điều kiện triển khai.</small></div></li>
+                    <li><span>04</span><div><strong>Quản lý thẩm định</strong><small>Lưu trạng thái, người cập nhật và ghi chú quyết định cho từng đề án.</small></div></li>
+                </ol>
+            </article>
+            <article class="tr-panel tr-scope-panel">
+                <div class="tr-panel-heading"><span class="tr-panel-icon violet"><i class="fa-solid fa-database"></i></span><div><span class="tr-eyebrow">NGUỒN, PHẠM VI & ĐỘ TIN CẬY</span><h3>Căn cứ và giới hạn dữ liệu</h3></div></div>
+                <div class="tr-source-summary" id="tr-source-summary"></div>
+                <div class="tr-confidence-summary"><strong>Mức tin cậy các kết luận Skill Gap</strong><div id="tr-confidence-counts"></div></div>
+                <ul id="tr-limitations" class="tr-limitations"></ul>
+            </article>
+        </section>
+    </section>
+</div>
+{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/recommendations.css' %}?v=3">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/recommendations.js' %}?v=3"></script>{% endblock %}

@@ -9,8 +9,11 @@ from django.contrib.auth.decorators import login_required
 from django.db import connection
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_POST
+from django.utils import timezone
+from django.views.decorators.http import require_GET, require_POST
 
+from .models import TrainingProgramReview
+from .training_recommendations import build_training_recommendations
 logger = logging.getLogger(__name__)
 
 
@@ -240,10 +243,9 @@ def api_superset_guest_token(request, dashboard_key):
 
 @login_required
 def skill_gap(request):
-    return render(request, "dashboard/empty_page.html", {
+    return render(request, "dashboard/skill_gap.html", {
         "active_menu": "skill_gap",
         "page_title": "Phân tích Skill Gap",
-        "page_icon": "fa-solid fa-sliders",
     })
 
 
@@ -256,11 +258,104 @@ def ml_risk_analysis(request):
 
 @login_required
 def recommendations(request):
-    return render(request, "dashboard/empty_page.html", {
+    return render(request, "dashboard/recommendations.html", {
         "active_menu": "recommendations",
         "page_title": "Đề xuất chương trình đào tạo",
-        "page_icon": "fa-solid fa-lightbulb",
     })
+
+
+@login_required
+@require_GET
+def api_training_recommendations(request):
+    try:
+        payload = build_training_recommendations(SKILL_GAP_DIR)
+    except FileNotFoundError as exc:
+        return JsonResponse({"error": str(exc)}, status=404)
+    except (ValueError, json.JSONDecodeError) as exc:
+        logger.error("Training recommendation inputs are invalid: %s", exc)
+        return JsonResponse(
+            {"error": "Dữ liệu Skill Gap không hợp lệ.", "detail": str(exc)},
+            status=422,
+        )
+
+    reviews = {
+        review.program_key: review
+        for review in TrainingProgramReview.objects.filter(
+            program_key__in=[program["id"] for program in payload["programs"]]
+        ).select_related("updated_by")
+    }
+    for program in payload["programs"]:
+        review = reviews.get(program["id"])
+        program["review"] = {
+            "status": review.status if review else TrainingProgramReview.Status.PENDING,
+            "status_label": review.get_status_display() if review else "Chưa thẩm định",
+            "note": review.review_note if review else "",
+            "updated_at": review.updated_at.isoformat() if review else None,
+            "updated_by": (
+                review.updated_by.get_full_name() or review.updated_by.get_username()
+                if review and review.updated_by else None
+            ),
+        }
+    return JsonResponse(payload, json_dumps_params={"ensure_ascii": False})
+
+
+@login_required
+@require_POST
+def api_training_program_review(request, program_key):
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return JsonResponse({"error": "Nội dung gửi lên phải là JSON hợp lệ."}, status=400)
+    if not isinstance(payload, dict):
+        return JsonResponse({"error": "Dữ liệu thẩm định phải là một đối tượng JSON."}, status=400)
+
+    status = payload.get("status")
+    valid_statuses = dict(TrainingProgramReview.Status.choices)
+    if status not in valid_statuses:
+        return JsonResponse(
+            {"error": "Trạng thái thẩm định không hợp lệ.", "valid_statuses": valid_statuses},
+            status=400,
+        )
+    note = payload.get("note", "")
+    if not isinstance(note, str) or len(note) > 5000:
+        return JsonResponse(
+            {"error": "Ghi chú phải là văn bản không quá 5000 ký tự."},
+            status=400,
+        )
+
+    try:
+        program_ids = {
+            program["id"]
+            for program in build_training_recommendations(SKILL_GAP_DIR)["programs"]
+        }
+    except FileNotFoundError as exc:
+        return JsonResponse({"error": str(exc)}, status=404)
+    except (ValueError, json.JSONDecodeError) as exc:
+        logger.error("Training recommendation inputs are invalid: %s", exc)
+        return JsonResponse(
+            {"error": "Dữ liệu Skill Gap không hợp lệ.", "detail": str(exc)},
+            status=422,
+        )
+    if program_key not in program_ids:
+        return JsonResponse({"error": "Không tìm thấy đề xuất chương trình này."}, status=404)
+
+    review, _ = TrainingProgramReview.objects.update_or_create(
+        program_key=program_key,
+        defaults={
+            "status": status,
+            "review_note": note.strip(),
+            "updated_by": request.user,
+            "updated_at": timezone.now(),
+        },
+    )
+    return JsonResponse({
+        "program_key": review.program_key,
+        "status": review.status,
+        "status_label": review.get_status_display(),
+        "note": review.review_note,
+        "updated_at": review.updated_at.isoformat(),
+        "updated_by": request.user.get_full_name() or request.user.get_username(),
+    }, json_dumps_params={"ensure_ascii": False})
 
 
 @login_required
