@@ -240,10 +240,9 @@ def api_superset_guest_token(request, dashboard_key):
 
 @login_required
 def skill_gap(request):
-    return render(request, "dashboard/empty_page.html", {
+    return render(request, "dashboard/skill_gap.html", {
         "active_menu": "skill_gap",
         "page_title": "Phân tích Skill Gap",
-        "page_icon": "fa-solid fa-sliders",
     })
 
 

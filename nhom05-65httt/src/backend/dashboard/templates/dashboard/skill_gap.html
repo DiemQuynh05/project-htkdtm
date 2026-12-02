@@ -1,0 +1,103 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+{% block title %}Phân tích Skill Gap | Training Analytics{% endblock %}
+{% block page_title %}Phân tích Skill Gap{% endblock %}
+{% block content %}
+<div id="skill-gap-dashboard" data-api-url="{% url 'api_skill_gap' %}">
+    <section class="sg-hero">
+        <div class="sg-hero-copy">
+            <span class="sg-eyebrow">PHÂN TÍCH NHU CẦU & CHƯƠNG TRÌNH ĐÀO TẠO</span>
+            <h2>Khoảng cách kỹ năng thị trường</h2>
+            <p>Đối chiếu nhu cầu tuyển dụng với mức độ bao phủ trong chương trình đào tạo để xác định ưu tiên cập nhật.</p>
+        </div>
+        <div class="sg-hero-action">
+            <span class="sg-data-badge"><i class="fa-solid fa-circle-check"></i> Dữ liệu phân tích</span>
+            <button id="sg-refresh" class="sg-refresh-button" type="button">
+                <i class="fa-solid fa-rotate"></i><span>Làm mới</span>
+            </button>
+        </div>
+        <i class="fa-solid fa-chart-simple sg-hero-decoration" aria-hidden="true"></i>
+    </section>
+
+    <div id="sg-error" class="sg-alert" role="alert" hidden></div>
+    <div id="sg-loading" class="sg-status" role="status">
+        <span class="sg-spinner" aria-hidden="true"></span> Đang tải kết quả phân tích…
+    </div>
+
+    <section id="sg-content" hidden>
+        <div class="sg-metrics">
+            <article class="sg-metric">
+                <div class="sg-metric-top"><span>Tổng kỹ năng phân tích</span><span class="sg-metric-icon blue"><i class="fa-solid fa-layer-group"></i></span></div>
+                <strong id="sg-total-skills">—</strong>
+                <small>Kỹ năng trong danh mục đối chiếu</small>
+            </article>
+            <article class="sg-metric">
+                <div class="sg-metric-top"><span>Khoảng trống ưu tiên</span><span class="sg-metric-icon amber"><i class="fa-solid fa-bullseye"></i></span></div>
+                <strong id="sg-gap-count">—</strong>
+                <small>Cần xem xét bổ sung hoặc chuyên sâu</small>
+            </article>
+            <article class="sg-metric">
+                <div class="sg-metric-top"><span>Nhu cầu cao</span><span class="sg-metric-icon violet"><i class="fa-solid fa-arrow-trend-up"></i></span></div>
+                <strong id="sg-high-demand">—</strong>
+                <small>Kỹ năng có nhu cầu toàn cầu cao</small>
+            </article>
+            <article class="sg-metric">
+                <div class="sg-metric-top"><span>Tin tuyển dụng</span><span class="sg-metric-icon green"><i class="fa-solid fa-briefcase"></i></span></div>
+                <strong id="sg-job-count">—</strong>
+                <small id="sg-job-period">Nguồn dữ liệu tuyển dụng Việt Nam</small>
+            </article>
+        </div>
+
+        <div class="sg-insight-grid">
+            <section class="sg-panel">
+                <div class="sg-panel-heading">
+                    <div><span class="sg-eyebrow">ƯU TIÊN ĐỀ XUẤT</span><h3>Kỹ năng cần quan tâm</h3></div>
+                    <span class="sg-heading-icon"><i class="fa-solid fa-chart-column"></i></span>
+                </div>
+                <p class="sg-panel-description">Xếp hạng theo điểm ưu tiên tổng hợp từ nhu cầu và độ bao phủ đào tạo.</p>
+                <div id="sg-priority-chart" class="sg-priority-chart"></div>
+            </section>
+            <section class="sg-panel">
+                <div class="sg-panel-heading">
+                    <div><span class="sg-eyebrow">PHÂN LOẠI PHÂN TÍCH</span><h3>Nhóm kết quả</h3></div>
+                    <span class="sg-heading-icon violet"><i class="fa-solid fa-shapes"></i></span>
+                </div>
+                <p class="sg-panel-description">Số kỹ năng theo tình trạng đối chiếu với chương trình.</p>
+                <div id="sg-case-breakdown" class="sg-case-breakdown"></div>
+            </section>
+        </div>
+
+        <section class="sg-panel sg-results-panel">
+            <div class="sg-panel-heading sg-results-heading">
+                <div><span class="sg-eyebrow">DANH MỤC CHI TIẾT</span><h3>Phân tích kỹ năng & khuyến nghị</h3><p class="sg-panel-description">Lọc theo nhóm kỹ năng, mức độ ưu tiên và độ tin cậy của kết quả.</p></div>
+                <span id="sg-results-count" class="sg-results-count">—</span>
+            </div>
+            <div class="sg-filters">
+                <label class="sg-search">
+                    <span>Tìm kỹ năng</span>
+                    <span class="sg-input-wrap"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="sg-search" type="search" placeholder="Ví dụ: Python, Cloud…"></span>
+                </label>
+                <label><span>Nhóm kỹ năng</span><select id="sg-group-filter"><option value="">Tất cả nhóm</option></select></label>
+                <label><span>Phân loại</span><select id="sg-case-filter"><option value="">Tất cả phân loại</option></select></label>
+                <label><span>Độ tin cậy</span><select id="sg-confidence-filter"><option value="">Tất cả mức độ</option></select></label>
+                <button id="sg-reset-filters" class="sg-reset-button" type="button"><i class="fa-solid fa-arrow-rotate-left"></i> Xóa lọc</button>
+            </div>
+            <div class="sg-table-scroll">
+                <table class="sg-table">
+                    <thead><tr>
+                        <th>Kỹ năng</th><th>Nhóm</th><th>Nhu cầu tại VN</th><th>Độ bao phủ đào tạo</th><th>Ưu tiên</th><th>Độ tin cậy</th><th>Khuyến nghị</th>
+                    </tr></thead>
+                    <tbody id="sg-table-rows"><tr><td class="sg-empty-cell" colspan="7">Đang tải dữ liệu…</td></tr></tbody>
+                </table>
+            </div>
+            <div class="sg-pagination">
+                <span id="sg-page-info" aria-live="polite">Trang —</span>
+                <div><button id="sg-prev-page" class="sg-page-button" type="button" disabled><i class="fa-solid fa-chevron-left"></i> Trước</button><button id="sg-next-page" class="sg-page-button" type="button" disabled>Tiếp <i class="fa-solid fa-chevron-right"></i></button></div>
+            </div>
+        </section>
+        <p id="sg-source-note" class="sg-source-note"><i class="fa-solid fa-circle-info"></i> Chỉ số ưu tiên dùng để tham khảo và hỗ trợ rà soát chương trình; không thay thế đánh giá chuyên môn.</p>
+    </section>
+</div>
+{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/skill_gap.css' %}?v=1">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/skill_gap.js' %}?v=1"></script>{% endblock %}
