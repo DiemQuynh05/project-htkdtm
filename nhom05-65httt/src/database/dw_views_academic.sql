@@ -3,8 +3,25 @@
 -- PHỤ TRÁCH: Nguyễn Quang Đức (Data Warehouse & BI)
 -- =============================================================================
 
+-- LƯU Ý VỀ MỨC NGUY CƠ:
+-- Cột dw.fact_ket_qua_hoc_tap.risk_level được gán trực tiếp từ final_result
+-- (Withdrawn -> High, Fail -> Medium), tức là kết quả CUỐI KHÓA, không phải cảnh báo sớm.
+-- Các chỉ số/danh sách cảnh báo dưới đây vì vậy lấy mức nguy cơ từ mô hình ML
+-- (dw.fact_risk_prediction, phiên bản mô hình mới nhất, dự báo tại ngày cutoff_day).
+
 -- 1. KPI Tổng quan Quản lý học vụ (Big Numbers)
 CREATE OR REPLACE VIEW dw.v_bi_academic_kpi AS
+WITH latest_model AS (
+    SELECT MAX(model_version) AS model_version FROM dw.fact_risk_prediction
+),
+ml AS (
+    SELECT
+        COUNT(*) FILTER (WHERE p.predicted_risk_level = 'High') AS high_cnt,
+        COUNT(*) FILTER (WHERE p.predicted_risk_level = 'Medium') AS medium_cnt,
+        COUNT(*) FILTER (WHERE p.predicted_risk_level = 'Low') AS low_cnt
+    FROM dw.fact_risk_prediction p
+    JOIN latest_model l ON l.model_version = p.model_version
+)
 SELECT
     COUNT(*) AS total_enrollments,
     COUNT(DISTINCT f.student_sk) AS total_unique_students,
@@ -12,9 +29,9 @@ SELECT
     SUM(f.is_dropout) AS not_completed_count,
     ROUND(AVG(f.is_completed) * 100.0, 2) AS completion_rate_pct,
     ROUND(AVG(f.is_dropout) * 100.0, 2) AS non_completion_rate_pct,
-    COUNT(*) FILTER (WHERE f.risk_level = 'High') AS high_risk_students,
-    COUNT(*) FILTER (WHERE f.risk_level = 'Medium') AS medium_risk_students,
-    COUNT(*) FILTER (WHERE f.risk_level = 'Low') AS low_risk_students,
+    (SELECT high_cnt FROM ml) AS high_risk_students,       -- theo mô hình ML
+    (SELECT medium_cnt FROM ml) AS medium_risk_students,   -- theo mô hình ML
+    (SELECT low_cnt FROM ml) AS low_risk_students,         -- theo mô hình ML
     ROUND(AVG(f.avg_score), 2) AS overall_avg_score,
     ROUND(AVG(f.total_clicks), 1) AS overall_avg_clicks
 FROM dw.fact_ket_qua_hoc_tap f;
@@ -38,7 +55,18 @@ UNION ALL
 SELECT 4, '4. Hoàn thành khóa học (Pass/Distinction)', stage4_completed_course, ROUND(stage4_completed_course * 100.0 / NULLIF(stage1_enrolled, 0), 2) FROM base;
 
 -- 3. Danh sách học viên có nguy cơ không hoàn thành khóa học (Early Warning Table)
+-- risk_level = mức nguy cơ do mô hình ML dự báo (phiên bản mới nhất).
+-- Lượt học chưa có bản ghi dự báo được gán 'Not Predicted' (không suy ra từ final_result).
+-- final_result chỉ dùng để đối chiếu, không dùng để xếp mức nguy cơ.
 CREATE OR REPLACE VIEW dw.v_bi_high_risk_students AS
+WITH latest_model AS (
+    SELECT MAX(model_version) AS model_version FROM dw.fact_risk_prediction
+),
+ml AS (
+    SELECT p.*
+    FROM dw.fact_risk_prediction p
+    JOIN latest_model l ON l.model_version = p.model_version
+)
 SELECT
     ds.id_student,
     dc.code_module,
@@ -53,17 +81,27 @@ SELECT
     f.assessments_completed,
     f.avg_score,
     f.final_result,
-    f.risk_level
+    COALESCE(ml.predicted_risk_level, 'Not Predicted') AS risk_level,
+    ml.risk_probability,
+    ml.model_name,
+    ml.model_version,
+    ml.cutoff_day,
+    CASE WHEN ml.prediction_id IS NULL THEN 'Chưa có dự báo ML'
+         ELSE 'Mô hình ML' END AS risk_source
 FROM dw.fact_ket_qua_hoc_tap f
 JOIN dw.dim_student ds ON ds.student_sk = f.student_sk
 JOIN dw.dim_course dc ON dc.course_sk = f.course_sk
 JOIN dw.dim_semester dsem ON dsem.semester_sk = f.semester_sk
+LEFT JOIN ml ON ml.student_sk = f.student_sk AND ml.course_sk = f.course_sk
 ORDER BY
-    CASE f.risk_level
+    CASE COALESCE(ml.predicted_risk_level, 'Not Predicted')
         WHEN 'High' THEN 1
         WHEN 'Medium' THEN 2
-        ELSE 3
+        WHEN 'Low' THEN 3
+        WHEN 'Insufficient Data' THEN 4
+        ELSE 5
     END,
+    ml.risk_probability DESC NULLS LAST,
     f.avg_score ASC,
     f.total_clicks ASC;
 

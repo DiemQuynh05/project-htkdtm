@@ -93,10 +93,19 @@ Ngày 90 là mốc cân bằng giữa dự báo sớm và độ chính xác. Ở
 
 | Thành phần | Nội dung |
 | :--- | :--- |
-| Data Warehouse | [dw_ml_risk_predictions.sql](../src/database/dw_ml_risk_predictions.sql): bảng `dw.fact_risk_prediction`, view `dw.v_bi_ml_risk_predictions` (danh sách cảnh báo kèm kết quả thực tế để đối chiếu) và view `dw.v_bi_ml_risk_summary` |
+| Data Warehouse | Bảng `dw.fact_risk_prediction` định nghĩa trong [dw_star_schema.sql](../src/database/dw_star_schema.sql). [dw_ml_risk_predictions.sql](../src/database/dw_ml_risk_predictions.sql) tạo view `dw.v_bi_ml_risk_predictions` (dự báo kèm kết quả thực tế để đối chiếu) và `dw.v_bi_ml_risk_summary` (phân bố mức nguy cơ theo học phần); tệp này chỉ tạo view, chạy lại không xóa dữ liệu |
+| Danh sách cảnh báo sớm | `dw.v_bi_high_risk_students` và các cột `high/medium/low_risk_students` của `dw.v_bi_academic_kpi` ([dw_views_academic.sql](../src/database/dw_views_academic.sql)) lấy mức nguy cơ từ mô hình ML (phiên bản mới nhất), không lấy từ `fact_ket_qua_hoc_tap.risk_level` vì cột đó gán từ `final_result` cuối khóa. Lượt học chưa có dự báo hiển thị `Not Predicted` |
 | ETL | [etl_warehouse.py](../src/database/etl_warehouse.py): hàm `load_risk_predictions_to_dw()` chạy ở cuối pipeline |
-| Backend Django | `GET /api/ml/risk-predictions/?level=High&module=AAA&limit=100` và `GET /api/ml/risk-model-report/` (yêu cầu đăng nhập) |
-| Superset | Có thể tạo dataset từ `dw.v_bi_ml_risk_predictions` và đưa vào Dashboard 1 (Quản lý học vụ) |
+| Backend Django | `GET /api/ml/risk-predictions/?level=High&module=AAA&limit=100` và `GET /api/ml/risk-model-report/` (yêu cầu đăng nhập). Thẻ "Học viên nguy cơ cao" ở trang chủ đếm theo dự báo ML |
+| Superset (Dashboard 1) | Dataset `v_bi_ml_risk_predictions`, `v_bi_ml_risk_summary`. Biểu đồ: KPI số lượt học nguy cơ cao (ML), donut phân bố mức nguy cơ, cột chồng mức nguy cơ theo học phần, cột đối chiếu dự báo với kết quả thực tế. Bảng cảnh báo sớm lọc `High`/`Medium` và sắp theo xác suất |
+
+Kiểm thử:
+
+```bash
+python -m pytest src/bi/tests -v          # kiểm tra tĩnh YAML Superset và SQL (không cần DB)
+# kiểm thử tích hợp trên PostgreSQL thật (tự tạo và xóa database tạm)
+TEST_PG_ADMIN_DSN=postgresql://postgres:postgrespassword@127.0.0.1:55432/postgres python -m pytest src/database/tests -v
+```
 
 Thứ tự chạy:
 

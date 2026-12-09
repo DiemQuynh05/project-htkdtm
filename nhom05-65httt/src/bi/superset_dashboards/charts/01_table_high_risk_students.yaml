@@ -1,4 +1,5 @@
 slice_name: Danh sách học viên có nguy cơ không hoàn thành khóa học
+description: Mức nguy cơ do mô hình ML dự báo tại ngày cutoff_day; final_result chỉ dùng để đối chiếu.
 viz_type: table
 params:
   viz_type: table
@@ -7,14 +8,25 @@ params:
   - id_student
   - code_module
   - semester_label
+  - risk_level
+  - risk_probability
   - total_clicks
   - active_days
   - avg_score
   - final_result
-  - risk_level
+  - model_name
+  - cutoff_day
+  adhoc_filters:
+  - clause: WHERE
+    expressionType: SIMPLE
+    subject: risk_level
+    operator: IN
+    comparator:
+    - High
+    - Medium
   row_limit: 500
   order_by_cols:
-  - '["avg_score", true]'
+  - '["risk_probability", false]'
   table_timestamp_format: smart_date
   page_length: 20
   include_search: true

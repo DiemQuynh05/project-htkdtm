@@ -1,0 +1,18 @@
+slice_name: Đối chiếu mức nguy cơ dự báo với kết quả thực tế
+description: Dự báo in-sample, dùng để minh họa; hiệu năng khách quan của mô hình xem trên tập test (src/ml/reports).
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: predicted_risk_level
+  metrics:
+  - count
+  groupby:
+  - final_result
+  stack: Stack
+  show_legend: true
+  rich_tooltip: true
+  y_axis_format: ',d'
+  color_scheme: supersetColors
+uuid: 33333333-3333-3333-3333-333333331010
+version: 1.0.0
+dataset_uuid: 22222222-2222-2222-2222-222222221006

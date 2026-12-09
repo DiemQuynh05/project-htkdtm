@@ -58,6 +58,7 @@ erDiagram
 | :--- | :--- | :--- |
 | `dw.fact_ket_qua_hoc_tap` | 1 học viên × 1 học phần × 1 học kỳ | `total_clicks`, `active_days`, `avg_score`, `assessments_completed`, `is_completed`, `is_dropout`, `risk_level` |
 | `dw.fact_assessment_performance` | 1 học viên × 1 bài đánh giá | `score`, `date_submitted`, `is_passed_assessment` |
+| `dw.fact_risk_prediction` | 1 học viên × 1 học phần × 1 phiên bản mô hình ML | `risk_probability`, `predicted_label`, `predicted_risk_level`, `cutoff_day` |
 | `dw.fact_vle_engagement` | 1 học viên × 1 học phần × 1 loại tài nguyên VLE | `total_clicks`, `active_days_count` |
 | `dw.fact_course_reviews` | 1 lượt đánh giá khóa học | `rating`, `sentiment`, `sentiment_score`, `helpful_count`, `issue_topic` |
 | `dw.fact_job_postings` | 1 tin tuyển dụng tại Việt Nam | `salary_min_mil`, `salary_max_mil`, `salary_avg_mil`, `is_salary_negotiable` |
@@ -77,7 +78,8 @@ erDiagram
 ### Dashboard 1: Quản lý học vụ (`dw_views_academic.sql`)
 - **KPIs (`dw.v_bi_academic_kpi`):** Tổng số học viên, Tỷ lệ hoàn thành khóa học (`Pass` + `Distinction`), Tỷ lệ không hoàn thành (`Fail` + `Withdrawn`).
 - **Funnel Chart (`dw.v_bi_academic_funnel`):** Tỷ lệ học viên duy trì / rời bỏ qua 4 giai đoạn: *Đăng ký -> Có tương tác VLE -> Nộp >= 3 bài đánh giá -> Hoàn thành đạt chuẩn*.
-- **Bảng cảnh báo sớm (`dw.v_bi_high_risk_students`):** Danh sách học viên có nguy cơ cao/trung bình không hoàn thành khóa học.
+- **Bảng cảnh báo sớm (`dw.v_bi_high_risk_students`):** Danh sách học viên có nguy cơ cao/trung bình không hoàn thành khóa học. Mức nguy cơ (`risk_level`) lấy từ mô hình ML (`dw.fact_risk_prediction`, phiên bản mới nhất), kèm `risk_probability`, `model_name`, `cutoff_day`; lượt học chưa có dự báo là `Not Predicted`.
+- **Dự báo ML (`dw.v_bi_ml_risk_summary`, `dw.v_bi_ml_risk_predictions`):** KPI số lượt học nguy cơ cao, phân bố mức nguy cơ, mức nguy cơ theo học phần và đối chiếu dự báo với kết quả thực tế.
 - **Biểu đồ kết quả (`dw.v_bi_learning_outcomes_by_course`):** Thống kê kết quả học tập theo học phần và học kỳ.
 
 ### Dashboard 2: Chất lượng đào tạo (`dw_views_quality.sql`)

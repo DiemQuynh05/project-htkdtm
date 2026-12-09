@@ -144,6 +144,30 @@ CREATE INDEX idx_dw_kqht_risk ON dw.fact_ket_qua_hoc_tap(risk_level);
 CREATE INDEX idx_dw_kqht_result ON dw.fact_ket_qua_hoc_tap(final_result);
 CREATE INDEX idx_dw_kqht_course ON dw.fact_ket_qua_hoc_tap(course_sk);
 
+-- Fact_RiskPrediction: Kết quả dự báo nguy cơ không hoàn thành khóa học của mô hình ML
+-- Phụ trách: Nguyễn Anh Quân (AI & Machine Learning)
+-- Grain: 1 học viên x 1 học phần x 1 phiên bản mô hình
+-- Bảng được định nghĩa ở đây (không phải trong dw_ml_risk_predictions.sql) để các view
+-- của Dashboard 1 (dw_views_academic.sql) tham chiếu được, và không bị DROP ... CASCADE
+-- xóa mất khi chạy lại tệp view ML. Dữ liệu nạp bởi etl_warehouse.py -> load_risk_predictions_to_dw().
+DROP TABLE IF EXISTS dw.fact_risk_prediction CASCADE;
+CREATE TABLE dw.fact_risk_prediction (
+    prediction_id BIGSERIAL PRIMARY KEY,
+    student_sk INT NOT NULL REFERENCES dw.dim_student(student_sk),
+    course_sk INT NOT NULL REFERENCES dw.dim_course(course_sk),
+    model_name VARCHAR(50) NOT NULL,
+    model_version VARCHAR(20) NOT NULL,
+    cutoff_day INT NOT NULL,                     -- ngày mốc dữ liệu dùng để dự báo
+    risk_probability NUMERIC(5, 4),              -- NULL nếu thiếu dữ liệu hành vi
+    predicted_label SMALLINT NOT NULL,           -- 1 = dự báo không hoàn thành, 0 = hoàn thành, -1 = không đủ dữ liệu
+    predicted_risk_level VARCHAR(20) NOT NULL,   -- High / Medium / Low / Insufficient Data
+    predicted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (student_sk, course_sk, model_version)
+);
+
+CREATE INDEX idx_dw_riskpred_level ON dw.fact_risk_prediction(predicted_risk_level);
+CREATE INDEX idx_dw_riskpred_course ON dw.fact_risk_prediction(course_sk);
+
 -- Fact_Assessment_Performance: Kết quả chi tiết từng bài thi/kiểm tra
 -- Grain: 1 học viên x 1 bài đánh giá
 DROP TABLE IF EXISTS dw.fact_assessment_performance CASCADE;

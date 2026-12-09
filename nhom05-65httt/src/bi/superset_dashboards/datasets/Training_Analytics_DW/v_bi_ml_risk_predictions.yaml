@@ -1,0 +1,40 @@
+table_name: v_bi_ml_risk_predictions
+main_dttm_col: null
+description: Kết quả dự báo nguy cơ của mô hình ML (phiên bản mới nhất) kèm kết quả thực tế để đối chiếu
+schema: dw
+filter_select_enabled: true
+uuid: 22222222-2222-2222-2222-222222221006
+metrics:
+- metric_name: count
+  verbose_name: Số lượt học
+  expression: COUNT(*)
+- metric_name: mean_risk_probability
+  verbose_name: Xác suất nguy cơ TB
+  expression: AVG(risk_probability)
+columns:
+- column_name: id_student
+  type: INTEGER
+- column_name: code_module
+  type: VARCHAR
+- column_name: code_presentation
+  type: VARCHAR
+- column_name: model_name
+  type: VARCHAR
+- column_name: model_version
+  type: VARCHAR
+- column_name: cutoff_day
+  type: INTEGER
+- column_name: risk_probability
+  type: NUMERIC
+- column_name: predicted_label
+  type: SMALLINT
+- column_name: predicted_risk_level
+  type: VARCHAR
+  verbose_name: Mức nguy cơ (ML)
+- column_name: final_result
+  type: VARCHAR
+  verbose_name: Kết quả thực tế
+- column_name: is_prediction_correct
+  type: INTEGER
+version: 1.0.0
+database_uuid: 11111111-1111-1111-1111-111111111001

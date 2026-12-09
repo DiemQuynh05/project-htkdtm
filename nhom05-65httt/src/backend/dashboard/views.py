@@ -80,11 +80,12 @@ def dashboard(request):
             raise RuntimeError("The academic KPI view returned no rows.")
         total_enrollments, total_students, completed_count, completion_rate = kpi_row
 
+        # Mức nguy cơ theo mô hình ML (không dùng fact_ket_qua_hoc_tap.risk_level,
+        # vốn được gán từ final_result cuối khóa).
         cursor.execute("""
-            SELECT COUNT(DISTINCT ds.id_student)
-            FROM dw.fact_ket_qua_hoc_tap f
-            JOIN dw.dim_student ds ON ds.student_sk = f.student_sk
-            WHERE f.risk_level = 'High'
+            SELECT COUNT(DISTINCT id_student)
+            FROM dw.v_bi_high_risk_students
+            WHERE risk_level = 'High'
         """)
         high_risk_students = cursor.fetchone()[0]
 

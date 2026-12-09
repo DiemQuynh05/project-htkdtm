@@ -2,29 +2,12 @@
 -- Tích hợp kết quả AI/ML vào Data Warehouse
 -- Phụ trách: Nguyễn Anh Quân - 2351160541 (AI & Machine Learning, Nhóm 05)
 -- Nguồn: data/processed/ml/student_risk_predictions.csv (src/ml/predict_risk.py)
--- Bảng được nạp bởi etl_warehouse.py -> load_risk_predictions_to_dw()
+-- Bảng dw.fact_risk_prediction được nạp bởi etl_warehouse.py -> load_risk_predictions_to_dw()
 -- =====================================================================
 
--- Fact_RiskPrediction: Kết quả dự báo nguy cơ không hoàn thành khóa học
--- Grain: 1 học viên x 1 học phần x 1 phiên bản mô hình
--- Tạo lại mỗi lần ETL (giống các bảng dw.* khác, vì dw_star_schema.sql DROP ... CASCADE các dimension)
-DROP TABLE IF EXISTS dw.fact_risk_prediction CASCADE;
-CREATE TABLE dw.fact_risk_prediction (
-    prediction_id BIGSERIAL PRIMARY KEY,
-    student_sk INT NOT NULL REFERENCES dw.dim_student(student_sk),
-    course_sk INT NOT NULL REFERENCES dw.dim_course(course_sk),
-    model_name VARCHAR(50) NOT NULL,
-    model_version VARCHAR(20) NOT NULL,
-    cutoff_day INT NOT NULL,                     -- ngày mốc dữ liệu dùng để dự báo
-    risk_probability NUMERIC(5, 4),              -- NULL nếu thiếu dữ liệu hành vi
-    predicted_label SMALLINT NOT NULL,           -- 1 = dự báo không hoàn thành, 0 = hoàn thành, -1 = không đủ dữ liệu
-    predicted_risk_level VARCHAR(20) NOT NULL,   -- High / Medium / Low / Insufficient Data
-    predicted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE (student_sk, course_sk, model_version)
-);
-
-CREATE INDEX idx_dw_riskpred_level ON dw.fact_risk_prediction(predicted_risk_level);
-CREATE INDEX idx_dw_riskpred_course ON dw.fact_risk_prediction(course_sk);
+-- Bảng dw.fact_risk_prediction được định nghĩa trong dw_star_schema.sql (cùng các bảng fact khác).
+-- Tệp này chỉ tạo các view ML, nên chạy lại nhiều lần không xóa dữ liệu dự báo
+-- và không xóa các view phụ thuộc (dw.v_bi_high_risk_students, dw.v_bi_academic_kpi).
 
 -- View cho Superset / Django: danh sách cảnh báo sớm theo mô hình ML (phiên bản mới nhất)
 CREATE OR REPLACE VIEW dw.v_bi_ml_risk_predictions AS

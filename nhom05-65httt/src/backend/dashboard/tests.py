@@ -82,6 +82,13 @@ class HomeDashboardTests(TestCase):
         self.assertIn("3000 lượt đăng ký học tập", rendered)
         self.assertIn("1774 lượt hoàn thành", rendered)
 
+        # Số học viên nguy cơ cao lấy theo dự báo ML, không theo risk_level gán từ final_result
+        executed_sql = [c.args[0] for c in cursor.execute.call_args_list]
+        high_risk_sql = executed_sql[1]
+        self.assertIn("dw.v_bi_high_risk_students", high_risk_sql)
+        self.assertIn("risk_level = 'High'", high_risk_sql)
+        self.assertNotIn("f.risk_level", high_risk_sql)
+
 
 @override_settings(
     STORAGES={

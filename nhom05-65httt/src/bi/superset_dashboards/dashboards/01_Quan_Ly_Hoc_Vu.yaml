@@ -1,5 +1,5 @@
 dashboard_title: 'Dashboard 1: Quản lý học vụ'
-description: Theo dõi tổng số học viên, tỷ lệ hoàn thành/rời bỏ (Funnel), thống kê kết quả và danh sách cảnh báo sớm học viên có nguy cơ cao.
+description: Theo dõi tổng số học viên, tỷ lệ hoàn thành/rời bỏ (Funnel), thống kê kết quả, phân bố mức nguy cơ do mô hình ML dự báo và danh sách cảnh báo sớm học viên có nguy cơ cao.
 css: ''
 slug: quan-ly-hoc-vu
 uuid: 44444444-4444-4444-4444-444444441001
@@ -16,6 +16,7 @@ position:
     children:
     - ROW-KPI
     - ROW-CHARTS
+    - ROW-ML
     - ROW-TABLE
   ROW-KPI:
     type: ROW
@@ -26,6 +27,7 @@ position:
     - CHART-KPI-1
     - CHART-KPI-2
     - CHART-KPI-3
+    - CHART-KPI-ML-HIGH
   ROW-CHARTS:
     type: ROW
     id: ROW-CHARTS
@@ -34,6 +36,15 @@ position:
     children:
     - CHART-FUNNEL
     - CHART-OUTCOMES
+  ROW-ML:
+    type: ROW
+    id: ROW-ML
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    children:
+    - CHART-ML-PIE
+    - CHART-ML-BY-MODULE
+    - CHART-ML-VS-ACTUAL
   ROW-TABLE:
     type: ROW
     id: ROW-TABLE
@@ -48,7 +59,7 @@ position:
       chartId: 101
       uuid: 33333333-3333-3333-3333-333333331001
       sliceName: Tổng số học viên
-      width: 4
+      width: 3
       height: 25
   CHART-KPI-2:
     type: CHART
@@ -57,7 +68,7 @@ position:
       chartId: 102
       uuid: 33333333-3333-3333-3333-333333331002
       sliceName: Tỷ lệ hoàn thành khóa học (%)
-      width: 4
+      width: 3
       height: 25
   CHART-KPI-3:
     type: CHART
@@ -66,8 +77,44 @@ position:
       chartId: 103
       uuid: 33333333-3333-3333-3333-333333331003
       sliceName: Tỷ lệ học viên không hoàn thành (%)
-      width: 4
+      width: 3
       height: 25
+  CHART-KPI-ML-HIGH:
+    type: CHART
+    id: CHART-KPI-ML-HIGH
+    meta:
+      chartId: 107
+      uuid: 33333333-3333-3333-3333-333333331007
+      sliceName: Số lượt học nguy cơ cao (dự báo ML)
+      width: 3
+      height: 25
+  CHART-ML-PIE:
+    type: CHART
+    id: CHART-ML-PIE
+    meta:
+      chartId: 108
+      uuid: 33333333-3333-3333-3333-333333331008
+      sliceName: Phân bố mức nguy cơ theo dự báo ML
+      width: 4
+      height: 50
+  CHART-ML-BY-MODULE:
+    type: CHART
+    id: CHART-ML-BY-MODULE
+    meta:
+      chartId: 109
+      uuid: 33333333-3333-3333-3333-333333331009
+      sliceName: Mức nguy cơ dự báo theo học phần
+      width: 4
+      height: 50
+  CHART-ML-VS-ACTUAL:
+    type: CHART
+    id: CHART-ML-VS-ACTUAL
+    meta:
+      chartId: 110
+      uuid: 33333333-3333-3333-3333-333333331010
+      sliceName: Đối chiếu mức nguy cơ dự báo với kết quả thực tế
+      width: 4
+      height: 50
   CHART-FUNNEL:
     type: CHART
     id: CHART-FUNNEL
