@@ -12,8 +12,12 @@ Quy trình:
    HistGradientBoosting, XGBoost nếu đã cài) -> chọn mô hình có F1 OOF cao nhất,
    đồng thời chọn ngưỡng quyết định tối ưu F1 trên xác suất OOF.
 3. Huấn luyện lại mô hình tốt nhất trên toàn tập train, đánh giá trên tập test.
-4. Đánh giá thêm theo nhiều mốc thời gian (early-warning curve).
-5. Lưu model (.joblib), metadata, báo cáo đánh giá (JSON/CSV).
+4. Hiệu chỉnh xác suất (calibration): so sánh không hiệu chỉnh / sigmoid / isotonic bằng
+   Brier score trên xác suất OOF của tập train, chọn phương án tốt nhất, chọn lại ngưỡng
+   quyết định trên OOF của mô hình đã hiệu chỉnh, rồi báo cáo Brier/log-loss trước-sau trên test.
+5. Đánh giá thêm theo nhiều mốc thời gian (early-warning curve).
+6. Lưu model (.joblib, gồm cả estimator chưa huấn luyện để predict_risk.py sinh dự báo
+   out-of-fold), metadata, báo cáo đánh giá (JSON/CSV).
 
 Chạy:
     python src/ml/train_risk_model.py                 # cutoff mặc định 90 ngày
@@ -31,14 +35,15 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.base import clone
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    accuracy_score, average_precision_score, confusion_matrix, f1_score,
-    precision_score, recall_score, roc_auc_score,
+    accuracy_score, average_precision_score, brier_score_loss, confusion_matrix, f1_score,
+    log_loss, precision_score, recall_score, roc_auc_score,
 )
 from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
@@ -53,6 +58,8 @@ REPORT_DIR = os.path.join(ML_DIR, "reports")
 SEED = 42
 TARGET = "target_not_completed"
 F1_TARGET = 0.75  # chỉ tiêu theo đề cương
+CALIBRATION_METHODS = ("none", "sigmoid", "isotonic")
+CALIBRATION_CV = 5
 
 
 def make_preprocessor(scale: bool) -> ColumnTransformer:
@@ -121,10 +128,54 @@ def metrics(y_true, proba, threshold) -> dict:
         "accuracy": round(accuracy_score(y_true, pred), 4),
         "roc_auc": round(roc_auc_score(y_true, proba), 4),
         "pr_auc": round(average_precision_score(y_true, proba), 4),
+        "brier": round(brier_score_loss(y_true, proba), 4),
+        "log_loss": round(safe_log_loss(y_true, proba), 4),
         "confusion_matrix": {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)},
         "n": int(len(y_true)),
         "positive_rate": round(float(np.mean(y_true)), 4),
     }
+
+
+def safe_log_loss(y_true, proba) -> float:
+    return float(log_loss(y_true, np.clip(proba, 1e-6, 1 - 1e-6), labels=[0, 1]))
+
+
+def with_calibration(model, method: str):
+    """Bọc pipeline bằng CalibratedClassifierCV (method = sigmoid / isotonic); 'none' giữ nguyên."""
+    if method == "none":
+        return clone(model)
+    return CalibratedClassifierCV(clone(model), method=method, cv=CALIBRATION_CV)
+
+
+def select_calibration(model, X_tr, y_tr, X_te, y_te, verbose: bool = True) -> dict:
+    """Chọn phương án hiệu chỉnh xác suất có Brier OOF (trên tập train) thấp nhất.
+
+    Tập test chỉ dùng để báo cáo kết quả, không dùng để chọn phương án hay ngưỡng.
+    """
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
+    rows = []
+    for method in CALIBRATION_METHODS:
+        est = with_calibration(model, method)
+        oof = cross_val_predict(est, X_tr, y_tr, cv=cv, method="predict_proba")[:, 1]
+        thr = best_threshold(y_tr, oof)
+        fitted = clone(est).fit(X_tr, y_tr)
+        proba_te = fitted.predict_proba(X_te)[:, 1]
+        te = metrics(y_te, proba_te, thr)
+        rows.append({
+            "method": method, "threshold": thr,
+            "cv_brier": round(brier_score_loss(y_tr, oof), 4),
+            "cv_log_loss": round(safe_log_loss(y_tr, oof), 4),
+            "cv_f1": round(f1_score(y_tr, (oof >= thr).astype(int), zero_division=0), 4),
+            "test_brier": te["brier"], "test_log_loss": te["log_loss"], "test_f1": te["f1"],
+            "test_roc_auc": te["roc_auc"],
+            "_estimator": est, "_fitted": fitted,
+        })
+        if verbose:
+            print(f"  - calibration={method:<9} CV Brier={rows[-1]['cv_brier']:.4f} "
+                  f"LogLoss={rows[-1]['cv_log_loss']:.4f} | Test Brier={te['brier']:.4f} "
+                  f"LogLoss={te['log_loss']:.4f} F1={te['f1']:.4f} (thr={thr})")
+    best = min(rows, key=lambda r: (r["cv_brier"], r["cv_log_loss"]))
+    return {"best": best, "rows": [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]}
 
 
 def rule_baseline(df: pd.DataFrame) -> np.ndarray:
@@ -194,10 +245,18 @@ def main():
 
     comparison, best_name, fitted, split = run_selection(scope)
     X_tr, X_te, y_tr, y_te, idx_tr, idx_te = split
-    best_model, thr = fitted[best_name]
+    print(f"[*] Mô hình được chọn: {best_name}. Chọn phương án hiệu chỉnh xác suất:")
+    calib = select_calibration(candidate_models()[best_name], X_tr, y_tr, X_te, y_te)
+    chosen = calib["best"]
+    estimator = chosen["_estimator"]          # chưa huấn luyện: dùng cho dự báo out-of-fold
+    best_model = chosen["_fitted"]            # đã huấn luyện trên tập train
+    thr = chosen["threshold"]
     proba_te = best_model.predict_proba(X_te)[:, 1]
     test_m = metrics(y_te, proba_te, thr)
-    print(f"[*] Mô hình được chọn: {best_name} | Test F1={test_m['f1']} "
+    raw_row = next(r for r in calib["rows"] if r["method"] == "none")
+    print(f"[*] Hiệu chỉnh xác suất: {chosen['method']} | Test Brier {raw_row['test_brier']} -> "
+          f"{test_m['brier']}, LogLoss {raw_row['test_log_loss']} -> {test_m['log_loss']}")
+    print(f"[*] {best_name} ({chosen['method']}) | Test F1={test_m['f1']} "
           f"({'ĐẠT' if test_m['f1'] >= F1_TARGET else 'CHƯA ĐẠT'} chỉ tiêu F1 >= {F1_TARGET})")
 
     # Recall theo từng loại kết quả trên tập test
@@ -226,7 +285,7 @@ def main():
 
     # Huấn luyện lại trên toàn bộ dữ liệu trong phạm vi để triển khai
     X_all = scope[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
-    deploy_model = clone(best_model).fit(X_all, scope[TARGET].values)
+    deploy_model = clone(estimator).fit(X_all, scope[TARGET].values)
 
     metadata = {
         "model_name": best_name,
@@ -234,6 +293,8 @@ def main():
         "trained_at": datetime.now().isoformat(timespec="seconds"),
         "cutoff_day": args.cutoff,
         "decision_threshold": thr,
+        "calibration": chosen["method"],
+        "calibration_cv": CALIBRATION_CV if chosen["method"] != "none" else None,
         "risk_bands": {"Low": "< 0.30", "Medium": "0.30 - < 0.60", "High": ">= 0.60"},
         "target": "1 = Fail/Withdrawn (không hoàn thành), 0 = Pass/Distinction",
         "scope": "Học viên có ít nhất 1 bản ghi VLE hoặc bài đánh giá",
@@ -244,7 +305,8 @@ def main():
         "sklearn_version": sklearn.__version__,
         "random_state": SEED,
     }
-    joblib.dump({"model": deploy_model, "metadata": metadata},
+    # "estimator" (chưa huấn luyện) để predict_risk.py sinh dự báo out-of-fold cho học viên đã có nhãn
+    joblib.dump({"model": deploy_model, "estimator": clone(estimator), "metadata": metadata},
                 os.path.join(MODEL_DIR, "risk_model.joblib"))
     with open(os.path.join(MODEL_DIR, "model_metadata.json"), "w", encoding="utf-8") as f:
         json.dump(metadata, f, ensure_ascii=False, indent=2)
@@ -254,6 +316,11 @@ def main():
         "metadata": metadata,
         "selected_model": best_name,
         "test_metrics": test_m,
+        "calibration": {
+            "selected": chosen["method"],
+            "selection_rule": "Brier score thấp nhất trên xác suất OOF 5-fold của tập train",
+            "comparison": calib["rows"],
+        },
         "f1_target": F1_TARGET,
         "f1_target_met": bool(test_m["f1"] >= F1_TARGET),
         "test_recall_by_final_result": recall_by_result,

@@ -1,10 +1,12 @@
 {
   "metadata": {
     "model_name": "HistGradientBoosting",
-    "model_version": "202611270032",
-    "trained_at": "2026-11-27T00:32:52",
+    "model_version": "202612141230",
+    "trained_at": "2026-12-14T12:30:07",
     "cutoff_day": 90,
-    "decision_threshold": 0.33,
+    "decision_threshold": 0.45,
+    "calibration": "sigmoid",
+    "calibration_cv": 5,
     "risk_bands": {
       "Low": "< 0.30",
       "Medium": "0.30 - < 0.60",
@@ -51,29 +53,70 @@
   },
   "selected_model": "HistGradientBoosting",
   "test_metrics": {
-    "threshold": 0.33,
-    "f1": 0.9799,
-    "precision": 0.9839,
-    "recall": 0.976,
+    "threshold": 0.45,
+    "f1": 0.9798,
+    "precision": 0.9918,
+    "recall": 0.968,
     "accuracy": 0.9833,
-    "roc_auc": 0.9946,
-    "pr_auc": 0.9944,
+    "roc_auc": 0.9963,
+    "pr_auc": 0.9954,
+    "brier": 0.0159,
+    "log_loss": 0.0717,
     "confusion_matrix": {
-      "tn": 173,
-      "fp": 2,
-      "fn": 3,
-      "tp": 122
+      "tn": 174,
+      "fp": 1,
+      "fn": 4,
+      "tp": 121
     },
     "n": 300,
     "positive_rate": 0.4167
+  },
+  "calibration": {
+    "selected": "sigmoid",
+    "selection_rule": "Brier score thấp nhất trên xác suất OOF 5-fold của tập train",
+    "comparison": [
+      {
+        "method": "none",
+        "threshold": 0.33,
+        "cv_brier": 0.0178,
+        "cv_log_loss": 0.1077,
+        "cv_f1": 0.977,
+        "test_brier": 0.0163,
+        "test_log_loss": 0.1335,
+        "test_f1": 0.9799,
+        "test_roc_auc": 0.9946
+      },
+      {
+        "method": "sigmoid",
+        "threshold": 0.45,
+        "cv_brier": 0.0155,
+        "cv_log_loss": 0.0665,
+        "cv_f1": 0.977,
+        "test_brier": 0.0159,
+        "test_log_loss": 0.0717,
+        "test_f1": 0.9798,
+        "test_roc_auc": 0.9963
+      },
+      {
+        "method": "isotonic",
+        "threshold": 0.4,
+        "cv_brier": 0.0161,
+        "cv_log_loss": 0.074,
+        "cv_f1": 0.977,
+        "test_brier": 0.0173,
+        "test_log_loss": 0.0997,
+        "test_f1": 0.9798,
+        "test_roc_auc": 0.9938
+      }
+    ]
   },
   "f1_target": 0.75,
   "f1_target_met": true,
   "test_recall_by_final_result": {
     "Distinction": 0.0,
     "Fail": 0.9605,
-    "Pass": 0.0146,
-    "Withdrawn": 1.0
+    "Pass": 0.0073,
+    "Withdrawn": 0.9796
   },
   "model_comparison": [
     {
@@ -184,53 +227,53 @@
   "top_features": [
     {
       "feature": "asm_avg_score",
-      "importance_mean": 0.156,
-      "importance_std": 0.0199
+      "importance_mean": 0.1503,
+      "importance_std": 0.0181
     },
     {
       "feature": "asm_min_score",
-      "importance_mean": 0.0638,
-      "importance_std": 0.0091
+      "importance_mean": 0.0657,
+      "importance_std": 0.0102
     },
     {
       "feature": "asm_submitted",
-      "importance_mean": 0.0556,
-      "importance_std": 0.0047
+      "importance_mean": 0.0484,
+      "importance_std": 0.0048
     },
     {
       "feature": "vle_clicks_per_day",
-      "importance_mean": 0.0018,
-      "importance_std": 0.0014
+      "importance_mean": 0.0012,
+      "importance_std": 0.0008
     },
     {
       "feature": "imd_band",
-      "importance_mean": 0.0008,
+      "importance_mean": 0.0004,
       "importance_std": 0.0002
     },
     {
-      "feature": "vle_clicks_oucontent",
-      "importance_mean": 0.0003,
-      "importance_std": 0.0004
+      "feature": "asm_late_count",
+      "importance_mean": 0.0002,
+      "importance_std": 0.0002
     },
     {
       "feature": "highest_education",
-      "importance_mean": 0.0002,
-      "importance_std": 0.0004
-    },
-    {
-      "feature": "vle_clicks_quiz",
-      "importance_mean": 0.0002,
-      "importance_std": 0.0002
-    },
-    {
-      "feature": "disability",
-      "importance_mean": 0.0002,
+      "importance_mean": 0.0,
       "importance_std": 0.0001
     },
     {
-      "feature": "vle_active_days",
-      "importance_mean": 0.0002,
-      "importance_std": 0.0001
+      "feature": "asm_due",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "asm_submit_rate",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "asm_weighted_score",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
     }
   ]
 }

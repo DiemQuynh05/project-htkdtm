@@ -1,9 +1,11 @@
 {
   "model_name": "HistGradientBoosting",
-  "model_version": "202611270032",
-  "trained_at": "2026-11-27T00:32:52",
+  "model_version": "202612141230",
+  "trained_at": "2026-12-14T12:30:07",
   "cutoff_day": 90,
-  "decision_threshold": 0.33,
+  "decision_threshold": 0.45,
+  "calibration": "sigmoid",
+  "calibration_cv": 5,
   "risk_bands": {
     "Low": "< 0.30",
     "Medium": "0.30 - < 0.60",
