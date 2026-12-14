@@ -50,7 +50,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, build_feature_table  # noqa: E402
+from features import (  # noqa: E402
+    CATEGORICAL_FEATURES, NUMERIC_FEATURES, build_feature_table, configure_utf8_console,
+)
 
 ML_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(ML_DIR, "models")
@@ -134,6 +136,21 @@ def metrics(y_true, proba, threshold) -> dict:
         "n": int(len(y_true)),
         "positive_rate": round(float(np.mean(y_true)), 4),
     }
+
+
+MODEL_VERSION_FORMAT = "%Y%m%d%H%M"   # 12 chữ số, ví dụ 202612141318
+
+
+def make_model_version(when: datetime) -> str:
+    """Phiên bản mô hình dạng YYYYMMDDHHMM (đúng 12 chữ số).
+
+    Các view Data Warehouse chọn phiên bản mới nhất bằng MAX(model_version) trên kiểu chuỗi,
+    chỉ đúng khi mọi phiên bản có cùng độ dài và định dạng này. Không đổi định dạng.
+    """
+    version = when.strftime(MODEL_VERSION_FORMAT)
+    if len(version) != 12 or not version.isdigit():
+        raise ValueError(f"model_version không đúng định dạng YYYYMMDDHHMM: {version}")
+    return version
 
 
 def safe_log_loss(y_true, proba) -> float:
@@ -229,6 +246,7 @@ def run_selection(scope: pd.DataFrame, verbose: bool = True):
 
 
 def main():
+    configure_utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--cutoff", type=int, default=90,
                     help="Ngày mốc của khóa học dùng để dự báo sớm (mặc định 90).")
@@ -259,6 +277,18 @@ def main():
     print(f"[*] {best_name} ({chosen['method']}) | Test F1={test_m['f1']} "
           f"({'ĐẠT' if test_m['f1'] >= F1_TARGET else 'CHƯA ĐẠT'} chỉ tiêu F1 >= {F1_TARGET})")
 
+    # Ghi thêm dòng của mô hình cuối (đã hiệu chỉnh) để bảng so sánh khớp với mô hình triển khai.
+    # Các dòng thuật toán phía trên là trước hiệu chỉnh.
+    comparison["calibration"] = np.where(comparison["model"].isin(fitted.keys()), "none", None)
+    final_row = {
+        "model": f"{best_name} + {chosen['method']} (mô hình cuối)", "calibration": chosen["method"],
+        "cv_f1": chosen["cv_f1"], "threshold": thr,
+        "test_f1": test_m["f1"], "test_precision": test_m["precision"], "test_recall": test_m["recall"],
+        "test_roc_auc": test_m["roc_auc"], "test_pr_auc": test_m["pr_auc"],
+        "test_brier": test_m["brier"], "test_log_loss": test_m["log_loss"],
+    }
+    comparison = pd.concat([comparison, pd.DataFrame([final_row])], ignore_index=True)
+
     # Recall theo từng loại kết quả trên tập test
     te_df = scope.loc[idx_te].assign(pred=(proba_te >= thr).astype(int))
     recall_by_result = (te_df.groupby("final_result")["pred"].mean().round(4).to_dict())
@@ -286,18 +316,19 @@ def main():
     # Huấn luyện lại trên toàn bộ dữ liệu trong phạm vi để triển khai
     X_all = scope[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
     deploy_model = clone(estimator).fit(X_all, scope[TARGET].values)
+    trained_at = datetime.now()
 
     metadata = {
         "model_name": best_name,
-        "model_version": datetime.now().strftime("%Y%m%d%H%M"),
-        "trained_at": datetime.now().isoformat(timespec="seconds"),
+        "model_version": make_model_version(trained_at),
+        "trained_at": trained_at.isoformat(timespec="seconds"),
         "cutoff_day": args.cutoff,
         "decision_threshold": thr,
         "calibration": chosen["method"],
         "calibration_cv": CALIBRATION_CV if chosen["method"] != "none" else None,
         "risk_bands": {"Low": "< 0.30", "Medium": "0.30 - < 0.60", "High": ">= 0.60"},
         "target": "1 = Fail/Withdrawn (không hoàn thành), 0 = Pass/Distinction",
-        "scope": "Học viên có ít nhất 1 bản ghi VLE hoặc bài đánh giá",
+        "scope": "Học viên có ít nhất 1 bản ghi VLE hoặc 1 bài nộp tính đến cutoff_day",
         "n_scope": int(len(scope)),
         "n_total": int(len(df)),
         "numeric_features": NUMERIC_FEATURES,

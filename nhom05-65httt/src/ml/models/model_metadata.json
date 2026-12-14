@@ -1,9 +1,9 @@
 {
   "model_name": "HistGradientBoosting",
-  "model_version": "202612141230",
-  "trained_at": "2026-12-14T12:30:07",
+  "model_version": "202612141318",
+  "trained_at": "2026-12-14T13:18:13",
   "cutoff_day": 90,
-  "decision_threshold": 0.45,
+  "decision_threshold": 0.28,
   "calibration": "sigmoid",
   "calibration_cv": 5,
   "risk_bands": {
@@ -12,8 +12,8 @@
     "High": ">= 0.60"
   },
   "target": "1 = Fail/Withdrawn (không hoàn thành), 0 = Pass/Distinction",
-  "scope": "Học viên có ít nhất 1 bản ghi VLE hoặc bài đánh giá",
-  "n_scope": 1500,
+  "scope": "Học viên có ít nhất 1 bản ghi VLE hoặc 1 bài nộp tính đến cutoff_day",
+  "n_scope": 1480,
   "n_total": 3000,
   "numeric_features": [
     "num_of_prev_attempts",

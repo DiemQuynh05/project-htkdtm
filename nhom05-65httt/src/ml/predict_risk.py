@@ -32,11 +32,12 @@ import sys
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.base import clone
 from sklearn.model_selection import StratifiedKFold
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from features import BASE_DIR, build_feature_table  # noqa: E402
+from features import BASE_DIR, build_feature_table, configure_utf8_console  # noqa: E402
 
 ML_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(ML_DIR, "models", "risk_model.joblib")
@@ -72,7 +73,12 @@ def risk_band(p: float) -> str:
 def load_bundle(path: str = MODEL_PATH) -> dict:
     if not os.path.exists(path):
         raise FileNotFoundError(f"Chưa có model tại {path}. Chạy train_risk_model.py trước.")
-    return joblib.load(path)
+    bundle = joblib.load(path)
+    trained_with = bundle["metadata"].get("sklearn_version")
+    if trained_with and trained_with != sklearn.__version__:
+        print(f"[!] Model huấn luyện bằng scikit-learn {trained_with}, đang dùng {sklearn.__version__}. "
+              f"Cài đúng phiên bản (src/ml/requirements.txt) hoặc chạy lại train_risk_model.py.")
+    return bundle
 
 
 def load_model(path: str = MODEL_PATH):
@@ -130,6 +136,7 @@ def predict(df: pd.DataFrame, model, meta: dict, estimator=None, mode: str = "oo
 
 
 def main():
+    configure_utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["oof", "deploy"], default="oof",
                     help="oof: dự báo out-of-fold cho học viên đã có kết quả (mặc định); "

@@ -9,6 +9,11 @@
 -- Tệp này chỉ tạo các view ML, nên chạy lại nhiều lần không xóa dữ liệu dự báo
 -- và không xóa các view phụ thuộc (dw.v_bi_high_risk_students, dw.v_bi_academic_kpi).
 
+-- "Phiên bản mới nhất" = MAX(model_version) trên kiểu chuỗi. Đúng vì model_version luôn có
+-- định dạng YYYYMMDDHHMM (12 chữ số, sinh bởi make_model_version() trong src/ml/train_risk_model.py,
+-- có kiểm thử trong src/ml/tests). Nếu đổi định dạng phiên bản phải sửa lại cách chọn ở các view này
+-- và ở dw_views_academic.sql.
+
 -- View cho Superset / Django: danh sách cảnh báo sớm theo mô hình ML (phiên bản mới nhất)
 CREATE OR REPLACE VIEW dw.v_bi_ml_risk_predictions AS
 WITH latest AS (

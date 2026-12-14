@@ -1,6 +1,9 @@
 pandas>=2.2.0
 numpy>=1.26.0
-scikit-learn>=1.5
+# Ghim đúng phiên bản đã dùng để huấn luyện models/risk_model.joblib (xem model_metadata.json).
+# Phiên bản khác có thể không nạp được model; nếu buộc phải đổi, chạy lại train_risk_model.py.
+scikit-learn==1.9.1
 joblib>=1.4
+pytest>=8.0
 # Tùy chọn: thêm XGBoost vào danh sách mô hình so sánh
 # xgboost>=2.0

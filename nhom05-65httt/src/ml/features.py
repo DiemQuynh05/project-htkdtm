@@ -9,6 +9,7 @@ Nguyên tắc chống rò rỉ nhãn (data leakage):
 """
 
 import os
+import sys
 
 import numpy as np
 import pandas as pd
@@ -33,6 +34,16 @@ NUMERIC_FEATURES = [
 ]
 ACTIVITY_TYPES = ["forumng", "oucontent", "quiz", "resource", "url", "subpage"]
 NON_COMPLETION = {"Fail", "Withdrawn"}
+
+
+def configure_utf8_console() -> None:
+    """In được tiếng Việt trên console Windows (mặc định cp1252) mà không cần đặt PYTHONIOENCODING.
+
+    Gọi ở đầu main() của các script; không ảnh hưởng khi chạy trên console đã là UTF-8.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def load_raw_tables(oulad_dir: str = OULAD_DIR):
@@ -104,18 +115,14 @@ def build_feature_table(cutoff_day: int = 90, oulad_dir: str = OULAD_DIR) -> pd.
 
     df = info.merge(vle_f, on=KEY_COLS, how="left").merge(asm_f, on=KEY_COLS, how="left")
 
-    # Học viên có bất kỳ log hành vi nào trong toàn khóa (dùng để xác định phạm vi mô hình)
-    has_vle = info[KEY_COLS].merge(t["vle"][KEY_COLS].drop_duplicates(), on=KEY_COLS, how="inner")
-    asm_keys = t["stu_asm"].merge(t["asm"], on="id_assessment")[KEY_COLS].drop_duplicates()
-    behaviour_keys = pd.concat([has_vle, asm_keys]).drop_duplicates()
-    behaviour_keys["has_behaviour_data"] = 1
-    df = df.merge(behaviour_keys, on=KEY_COLS, how="left")
-    df["has_behaviour_data"] = df["has_behaviour_data"].fillna(0).astype(int)
-
     count_cols = ["vle_total_clicks", "vle_active_days", "vle_n_records", "vle_clicks_per_day",
                   "asm_late_count"] + [f"vle_clicks_{a}" for a in ACTIVITY_TYPES]
     df[count_cols] = df[count_cols].fillna(0)
     # last_active_day / điểm / độ trễ: để NaN -> imputer xử lý trong pipeline
+
+    # Phạm vi mô hình: học viên có ít nhất 1 log VLE hoặc 1 bài nộp TÍNH ĐẾN cutoff_day.
+    # Không xét log sau mốc dự báo (tại ngày cutoff_day chưa thể biết học viên có hoạt động sau này hay không).
+    df["has_behaviour_data"] = ((df["vle_n_records"] > 0) | (df["asm_submitted"] > 0)).astype(int)
 
     df["target_not_completed"] = df["final_result"].isin(NON_COMPLETION).astype(int)
     df["cutoff_day"] = cutoff_day

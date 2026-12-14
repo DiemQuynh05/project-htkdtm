@@ -29,3 +29,25 @@ python src/database/etl_warehouse.py         # nạp dự báo vào dw.fact_risk
 Tham số: `--cutoff 60` để huấn luyện mô hình cảnh báo sớm hơn; `--curve 30,60,90` để chọn các mốc đánh giá.
 
 `risk_model.joblib` phụ thuộc phiên bản scikit-learn đã dùng khi huấn luyện (ghi trong `model_metadata.json`). Nếu khác phiên bản, hãy chạy lại `train_risk_model.py`.
+
+**Sau mỗi lần chạy lại `train_risk_model.py`:** `model_version` đổi theo thời gian huấn luyện, nên phải chạy lại `predict_risk.py` rồi `etl_warehouse.py`. Nếu không, Data Warehouse/Superset vẫn hiển thị phiên bản dự báo cũ.
+
+## Kiểm thử
+
+Chạy từ thư mục `nhom05-65httt`. Thêm `-rs` để pytest in lý do của các test bị bỏ qua (skipped).
+
+| Lệnh | Nội dung | Điều kiện |
+| :--- | :--- | :--- |
+| `python -m pytest src/ml/tests -v -rs` | Chống rò rỉ dữ liệu, phân mức, out-of-fold, cột đầu ra, calibration, artefact thật | 2 test artefact bị bỏ qua nếu chưa chạy train/predict |
+| `python -m pytest src/bi/tests -v` | YAML Superset (dataset/chart/dashboard của Dashboard 1) khớp với SQL | Không cần DB |
+| `python -m pytest src/database/tests -v -rs` | View ML và danh sách cảnh báo trên PostgreSQL thật | **Bị bỏ qua toàn bộ nếu chưa đặt `TEST_PG_ADMIN_DSN`**; cần thêm `psycopg` |
+
+Bật kiểm thử PostgreSQL (PowerShell). Test tự tạo và xóa database tạm `htkdtm_test_*`, không đụng vào `training_analytics`:
+
+```powershell
+cd nhom05-65httt\src\bi; docker compose up -d postgres; cd ..\..
+$env:TEST_PG_ADMIN_DSN = "postgresql://postgres:postgrespassword@127.0.0.1:55432/postgres"
+python -m pytest src/database/tests -v -rs
+```
+
+Kết quả "skipped" **không** có nghĩa là đạt: kiểm tra dòng tổng kết phải là `12 passed`.

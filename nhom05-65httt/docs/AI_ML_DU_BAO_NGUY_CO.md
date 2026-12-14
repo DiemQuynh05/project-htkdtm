@@ -22,7 +22,7 @@ Theo đề cương (mục III.2.3 và IV.3):
 | Nhãn `y = 1` | `final_result` ∈ {Fail, Withdrawn}, tức không hoàn thành |
 | Nhãn `y = 0` | `final_result` ∈ {Pass, Distinction} |
 | Thời điểm dự báo | Ngày **90** của khóa học (`cutoff_day`). Chỉ dùng log VLE và bài nộp có ngày ≤ 90 |
-| Phạm vi | Học viên có ít nhất 1 bản ghi VLE hoặc bài đánh giá (1.500/3.000) |
+| Phạm vi | Học viên có ít nhất 1 bản ghi VLE hoặc 1 bài nộp **tính đến ngày 90** (1.480/3.000) |
 
 **Chống rò rỉ nhãn:** cột `risk_level` trong `student_features_analytics.csv` được gán trực tiếp từ `final_result` (Withdrawn → High, Fail → Medium). Cột này **không** được dùng làm nhãn hay đặc trưng. Các cột tổng hợp toàn khóa (`total_clicks`, `avg_score`) cũng không dùng, vì chứa thông tin sau thời điểm dự báo.
 
@@ -52,25 +52,25 @@ Tiền xử lý: điền giá trị thiếu bằng trung vị và thêm cột đ
 
 | Mô hình | F1 (CV) | ROC-AUC (CV) | Ngưỡng | F1 (test) | Precision (test) | Recall (test) | ROC-AUC (test) |
 | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| Logistic Regression | 0.9477 | 0.9884 | 0.56 | 0.9365 | 0.9291 | 0.9440 | 0.9791 |
-| Random Forest | 0.9656 | 0.9942 | 0.71 | 0.9551 | 0.9750 | 0.9360 | 0.9928 |
-| **HistGradientBoosting (chọn)** | **0.9770** | **0.9977** | **0.33** | **0.9799** | **0.9839** | **0.9760** | **0.9946** |
-| Luật baseline | – | – | – | 0.7349 | 0.8778 | 0.6320 | – |
+| Logistic Regression | 0.9395 | 0.9855 | 0.34 | 0.9206 | 0.8855 | 0.9587 | 0.9874 |
+| Random Forest | 0.9612 | 0.9940 | 0.72 | 0.9750 | 0.9832 | 0.9669 | 0.9963 |
+| **HistGradientBoosting (chọn)** | **0.9740** | **0.9959** | **0.73** | **0.9876** | **0.9917** | **0.9835** | **0.9988** |
+| Luật baseline | – | – | – | 0.7184 | 0.8706 | 0.6116 | – |
 
-Bảng trên so sánh các thuật toán trước khi hiệu chỉnh xác suất.
+Bảng trên so sánh các thuật toán trước khi hiệu chỉnh xác suất (tập test n = 296).
 
 ### 5.2. Hiệu chỉnh xác suất (HistGradientBoosting)
 
 | Phương án | Brier (CV) | Log-loss (CV) | Ngưỡng | Brier (test) | Log-loss (test) | F1 (test) |
 | :--- | :-: | :-: | :-: | :-: | :-: | :-: |
-| Không hiệu chỉnh | 0.0178 | 0.1077 | 0.33 | 0.0163 | 0.1335 | 0.9799 |
-| **Sigmoid (chọn)** | **0.0155** | **0.0665** | **0.45** | **0.0159** | **0.0717** | **0.9798** |
-| Isotonic | 0.0161 | 0.0740 | 0.40 | 0.0173 | 0.0997 | 0.9798 |
+| Không hiệu chỉnh | 0.0202 | 0.1375 | 0.73 | 0.0097 | 0.0667 | 0.9876 |
+| **Sigmoid (chọn)** | **0.0178** | **0.0754** | **0.28** | **0.0105** | **0.0526** | **0.9796** |
+| Isotonic | 0.0181 | 0.0680 | 0.40 | 0.0114 | 0.0500 | 0.9796 |
 
-Hiệu chỉnh gần như không đổi F1 nhưng làm xác suất đáng tin hơn (log-loss trên test giảm từ 0.1335 xuống 0.0717). Điều này quan trọng vì mức High/Medium/Low được chia theo giá trị xác suất.
+Phương án được chọn theo Brier trên CV của tập train (sigmoid tốt nhất: 0.0178 so với 0.0202 khi không hiệu chỉnh). Trên tập test, log-loss giảm (0.0667 → 0.0526) nhưng Brier tăng nhẹ (0.0097 → 0.0105) và F1 giảm nhẹ (0.9876 → 0.9796). Với tập test chỉ 296 học viên, các chênh lệch này nhỏ; nhóm giữ nguyên quy tắc chọn trên CV để không dùng tập test vào việc ra quyết định. Mục đích của hiệu chỉnh là xác suất đáng tin hơn, vì mức High/Medium/Low được chia theo giá trị xác suất.
 
-Mô hình cuối (HistGradientBoosting + sigmoid, ngưỡng 0.45) trên tập test (n = 300): F1 = 0.9798, Precision = 0.9918, Recall = 0.9680, ROC-AUC = 0.9963. Ma trận nhầm lẫn: TN = 174, FP = 1, FN = 4, TP = 121.
-Tỷ lệ phát hiện theo kết quả thực tế: Withdrawn 98,0%, Fail 96,1%. Tỷ lệ cảnh báo nhầm: Pass 0,7%, Distinction 0%.
+Mô hình cuối (HistGradientBoosting + sigmoid, ngưỡng 0.28) trên tập test (n = 296): F1 = 0.9796, Precision = 0.9677, Recall = 0.9917, ROC-AUC = 0.9986. Ma trận nhầm lẫn: TN = 171, FP = 4, FN = 1, TP = 120.
+Tỷ lệ phát hiện theo kết quả thực tế: Withdrawn 100%, Fail 98,7%. Tỷ lệ cảnh báo nhầm: Pass 2,9%, Distinction 0%.
 
 **→ Đạt chỉ tiêu F1 ≥ 0.75.**
 
@@ -78,18 +78,18 @@ Tỷ lệ phát hiện theo kết quả thực tế: Withdrawn 98,0%, Fail 96,1%
 
 | Mốc ngày | Mô hình tốt nhất | F1 (test) | ROC-AUC (test) |
 | :-: | :--- | :-: | :-: |
-| 30 | Random Forest | 0.6642 | 0.8149 |
-| 60 | Random Forest | 0.9091 | 0.9758 |
-| 90 | HistGradientBoosting | 0.9799 | 0.9946 |
-| 120 | HistGradientBoosting | 0.9960 | 0.9999 |
-| 150 | HistGradientBoosting | 0.9880 | 0.9999 |
+| 30 | Random Forest | 0.7778 | 0.8874 |
+| 60 | Random Forest | 0.9148 | 0.9760 |
+| 90 | HistGradientBoosting | 0.9876 | 0.9988 |
+| 120 | HistGradientBoosting | 0.9959 | 0.9998 |
+| 150 | HistGradientBoosting | 0.9878 | 0.9999 |
 | 240 | HistGradientBoosting | 0.9921 | 1.0000 |
 
-Ngày 90 là mốc cân bằng giữa dự báo sớm và độ chính xác. Ở ngày 30 (mới có 1 bài TMA), mô hình chưa đạt chỉ tiêu.
+Ngày 90 là mốc cân bằng giữa dự báo sớm và độ chính xác. Ở ngày 30 (mới có 1 bài TMA), F1 = 0.78, vừa đạt chỉ tiêu. Các giá trị của curve dùng mô hình chưa hiệu chỉnh, phạm vi học viên tính theo từng mốc ngày.
 
 ### 5.4. Đặc trưng quan trọng nhất
 
-`asm_avg_score` (điểm TB) > `asm_min_score` > `asm_submitted` (số bài đã nộp) > `vle_clicks_per_day`. Các đặc trưng nhân khẩu học gần như không đóng góp.
+`asm_avg_score` (điểm TB) > `asm_min_score` > `asm_submitted` (số bài đã nộp). Các đặc trưng nhân khẩu học và VLE gần như không đóng góp.
 
 ## 6. Phân nhóm nguy cơ và kết quả dự báo ([predict_risk.py](../src/ml/predict_risk.py))
 
@@ -98,30 +98,30 @@ Ngày 90 là mốc cân bằng giữa dự báo sớm và độ chính xác. Ở
 | High | xác suất ≥ 0.60 |
 | Medium | 0.30 ≤ xác suất < 0.60 |
 | Low | xác suất < 0.30 |
-| Insufficient Data | Học viên chưa có log VLE hoặc bài đánh giá; mô hình không dự báo |
+| Insufficient Data | Học viên chưa có log VLE hoặc bài nộp nào tính đến ngày 90; mô hình không dự báo |
 
 ### 6.1. Dự báo out-of-fold (mặc định)
 
-Học viên trong dữ liệu đều đã có kết quả cuối khóa, và mô hình triển khai được huấn luyện trên chính các học viên này. Nếu dùng mô hình đó để dự báo lại họ (in-sample), mô hình chỉ "nhớ lại" nhãn: kiểm tra trên bản cũ cho **F1 = 1.0000** trên toàn bộ 1.500 học viên, tức dashboard hiển thị một độ chính xác không có thật.
+Học viên trong dữ liệu đều đã có kết quả cuối khóa, và mô hình triển khai được huấn luyện trên chính các học viên này. Nếu dùng mô hình đó để dự báo lại họ (in-sample), mô hình chỉ "nhớ lại" nhãn: kiểm tra trên bản cũ cho **F1 = 1.0000** trên toàn bộ học viên trong phạm vi, tức dashboard hiển thị một độ chính xác không có thật.
 
-`predict_risk.py` vì vậy mặc định chạy chế độ `--mode oof`: chia 1.500 học viên thành 5 fold (stratified, `random_state = 42`), mỗi fold được dự báo bởi mô hình (cùng cấu hình, đã hiệu chỉnh) huấn luyện trên 4 fold còn lại. Mỗi học viên được dự báo bởi một mô hình chưa từng thấy họ. Chế độ `--mode deploy` dùng mô hình đã huấn luyện trên toàn bộ dữ liệu, dành cho khóa mới chưa có kết quả. Cột `prediction_mode` ghi rõ chế độ (`out_of_fold` / `deployed_model` / `not_scored`).
+`predict_risk.py` vì vậy mặc định chạy chế độ `--mode oof`: chia 1.480 học viên trong phạm vi thành 5 fold (stratified, `random_state = 42`), mỗi fold được dự báo bởi mô hình (cùng cấu hình, đã hiệu chỉnh) huấn luyện trên 4 fold còn lại. Mỗi học viên được dự báo bởi một mô hình chưa từng thấy họ. Chế độ `--mode deploy` dùng mô hình đã huấn luyện trên toàn bộ dữ liệu, dành cho khóa mới chưa có kết quả. Cột `prediction_mode` ghi rõ chế độ (`out_of_fold` / `deployed_model` / `not_scored`).
 
-| Dự báo trên 1.500 học viên có dữ liệu | F1 | Precision | Recall | ROC-AUC | Brier |
-| :--- | :-: | :-: | :-: | :-: | :-: |
-| Cũ: in-sample, chưa hiệu chỉnh | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
-| **Mới: out-of-fold, đã hiệu chỉnh** | **0.9791** | **0.9838** | **0.9744** | **0.9981** | **0.0147** |
+| Dự báo trên học viên trong phạm vi | n | F1 | Precision | Recall | ROC-AUC | Brier |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: |
+| Cũ: in-sample, chưa hiệu chỉnh | 1.500 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 |
+| **Mới: out-of-fold, đã hiệu chỉnh** | **1.480** | **0.9712** | **0.9641** | **0.9785** | **0.9976** | **0.0152** |
 
 ### 6.2. Kết quả
 
-Đầu ra là `data/processed/ml/student_risk_predictions.csv` (3.000 dòng): High 614, Medium 15, Low 871, Insufficient Data 1.500. So với bản cũ có 38 học viên đổi mức.
+Đầu ra là `data/processed/ml/student_risk_predictions.csv` (3.000 dòng): High 597, Medium 13, Low 870, Insufficient Data 1.520.
 
 | Mức dự báo \ Kết quả thực tế | Distinction | Pass | Fail | Withdrawn |
 | :--- | :-: | :-: | :-: | :-: |
-| High | 0 | 9 | 330 | 275 |
-| Medium | 4 | 6 | 2 | 3 |
-| Low | 210 | 647 | 12 | 2 |
+| High | 0 | 10 | 331 | 256 |
+| Medium | 2 | 7 | 2 | 2 |
+| Low | 212 | 645 | 11 | 2 |
 
-Mức Medium chỉ có 15 học viên vì dữ liệu mô phỏng gần như tách bạch hai nhóm (xem mục 8). Nhóm không ép chia mức theo phân vị, vì như vậy sẽ tạo ra một nhóm "trung bình" không phản ánh xác suất thật.
+Mức Medium chỉ có 13 học viên vì dữ liệu mô phỏng gần như tách bạch hai nhóm (xem mục 8). Nhóm không ép chia mức theo phân vị, vì như vậy sẽ tạo ra một nhóm "trung bình" không phản ánh xác suất thật.
 
 ## 7. Tích hợp hệ thống
 
@@ -154,8 +154,7 @@ python src/database/etl_warehouse.py         # nạp DW + views
 ## 8. Hạn chế
 
 1. **Dữ liệu OULAD hiện là dữ liệu mô phỏng** (`src/data_pipeline/collect_data.py`). Khi sinh dữ liệu, điểm số và số click đã được gán theo `final_result` (Pass/Distinction quanh 78 điểm, Fail/Withdrawn quanh 38 điểm; Withdrawn có 0–8 click). Vì vậy F1 ≈ 0.98 phản ánh cách sinh dữ liệu, **không** phản ánh hiệu năng trên dữ liệu thật. Trên OULAD gốc (Open University), mức hiệu năng thực tế thường thấp hơn đáng kể.
-2. 1.500/3.000 học viên không có dữ liệu hành vi nên không được dự báo.
-3. Cờ `has_behaviour_data` (xác định học viên nằm trong phạm vi mô hình) đang xét log của **cả khóa**, không chỉ đến ngày 90. Khi triển khai thật cần xét log đến ngày `cutoff_day`.
-4. Hướng tiếp theo: thay bằng OULAD gốc (tải từ analyse.kmi.open.ac.uk) và chạy lại toàn bộ pipeline; thử XGBoost (`pip install xgboost`; script tự động đưa vào so sánh).
+2. 1.520/3.000 học viên chưa có dữ liệu hành vi đến ngày 90 nên không được dự báo.
+3. Hướng tiếp theo: thay bằng OULAD gốc (tải từ analyse.kmi.open.ac.uk) và chạy lại toàn bộ pipeline; thử XGBoost (`pip install xgboost`; script tự động đưa vào so sánh).
 
-Đã khắc phục: dự báo in-sample (nay là out-of-fold, mục 6.1); xác suất chưa hiệu chỉnh và mức Medium trống (nay hiệu chỉnh sigmoid, mục 5.2).
+Đã khắc phục: dự báo in-sample (nay là out-of-fold, mục 6.1); xác suất chưa hiệu chỉnh và mức Medium trống (nay hiệu chỉnh sigmoid, mục 5.2); phạm vi mô hình từng xét log của cả khóa, nay chỉ xét dữ liệu đến ngày 90 (20 học viên chỉ có hoạt động sau ngày 90 chuyển sang Insufficient Data).

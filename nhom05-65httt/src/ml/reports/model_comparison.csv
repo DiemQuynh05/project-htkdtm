@@ -1,5 +1,6 @@
-model,cv_f1,cv_roc_auc,cv_pr_auc,threshold,test_f1,test_precision,test_recall,test_roc_auc,test_pr_auc
-LogisticRegression,0.9477,0.9884,0.9867,0.56,0.9365,0.9291,0.944,0.9791,0.9649
-RandomForest,0.9656,0.9942,0.9931,0.71,0.9551,0.975,0.936,0.9928,0.9912
-HistGradientBoosting,0.977,0.9977,0.9971,0.33,0.9799,0.9839,0.976,0.9946,0.9944
-RuleBaseline (submit<50% | score<40),,,,,0.7349,0.8778,0.632,,
+model,cv_f1,cv_roc_auc,cv_pr_auc,threshold,test_f1,test_precision,test_recall,test_roc_auc,test_pr_auc,calibration,test_brier,test_log_loss
+LogisticRegression,0.9395,0.9855,0.984,0.34,0.9206,0.8855,0.9587,0.9874,0.9767,none,,
+RandomForest,0.9612,0.994,0.9923,0.72,0.975,0.9832,0.9669,0.9963,0.9952,none,,
+HistGradientBoosting,0.974,0.9959,0.9951,0.73,0.9876,0.9917,0.9835,0.9988,0.9983,none,,
+RuleBaseline (submit<50% | score<40),,,,,0.7184,0.8706,0.6116,,,,,
+HistGradientBoosting + sigmoid (mô hình cuối),0.9743,,,0.28,0.9796,0.9677,0.9917,0.9986,0.9982,sigmoid,0.0105,0.0526

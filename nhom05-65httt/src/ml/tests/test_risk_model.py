@@ -148,9 +148,23 @@ def test_target_mapping(oulad_dir):
     assert (df["cutoff_day"] == 90).all()
 
 
-def test_has_behaviour_flag(oulad_dir):
+def test_has_behaviour_flag_only_uses_data_up_to_cutoff(oulad_dir):
+    # Học viên 2 chỉ có log ở ngày 150 -> tại ngày 90 chưa có dữ liệu, nằm ngoài phạm vi mô hình
     df = build_feature_table(cutoff_day=90, oulad_dir=oulad_dir)
-    assert dict(zip(df["id_student"], df["has_behaviour_data"])) == {1: 1, 2: 1, 3: 1, 4: 0}
+    assert dict(zip(df["id_student"], df["has_behaviour_data"])) == {1: 1, 2: 0, 3: 1, 4: 0}
+    df_late = build_feature_table(cutoff_day=200, oulad_dir=oulad_dir)
+    assert dict(zip(df_late["id_student"], df_late["has_behaviour_data"])) == {1: 1, 2: 1, 3: 1, 4: 0}
+
+
+def test_submission_only_student_is_in_scope(tmp_path):
+    info = [_info_row(7, "Pass")]
+    vle = [{"code_module": "AAA", "code_presentation": "2026B", "id_student": 999, "id_site": 1,
+            "date": 5, "sum_click": 1, "activity_type": "quiz"}]
+    asm = [{"code_module": "AAA", "code_presentation": "2026B", "id_assessment": 11,
+            "assessment_type": "TMA", "date": 30, "weight": 20}]
+    stu_asm = [{"id_assessment": 11, "id_student": 7, "date_submitted": 28, "is_banked": 0, "score": 70}]
+    df = build_feature_table(cutoff_day=90, oulad_dir=_write_oulad(tmp_path, info, vle, stu_asm, asm))
+    assert df["has_behaviour_data"].tolist() == [1]
 
 
 # ============================================================================ 2. phân mức
@@ -320,6 +334,15 @@ def test_real_model_bundle_supports_oof_and_calibration():
     assert report["calibration"]["selected"] == meta["calibration"]
     assert report["f1_target_met"] is True
 
+    # Bảng so sánh có đúng 1 dòng mô hình cuối, khớp với chỉ số test trong báo cáo
+    comparison = pd.read_csv(os.path.join(train_risk_model.REPORT_DIR, "model_comparison.csv"))
+    final = comparison[comparison["model"].str.contains("mô hình cuối", regex=False)]
+    assert len(final) == 1
+    assert final["calibration"].iloc[0] == meta["calibration"]
+    assert final["threshold"].iloc[0] == meta["decision_threshold"]
+    assert final["test_f1"].iloc[0] == report["test_metrics"]["f1"]
+    assert final["test_brier"].iloc[0] == report["test_metrics"]["brier"]
+
 
 @pytest.mark.skipif(not HAS_ARTIFACTS, reason="Chưa chạy train_risk_model.py / predict_risk.py")
 def test_real_predictions_are_out_of_fold_and_consistent():
@@ -335,3 +358,48 @@ def test_real_predictions_are_out_of_fold_and_consistent():
             == (scored["risk_probability"] >= meta["decision_threshold"]).astype(int)).all()
     unscored = pred[pred["has_behaviour_data"] == 0]
     assert (unscored["predicted_risk_level"] == "Insufficient Data").all()
+
+
+# ============================================================================ 7. vận hành
+
+
+def test_model_version_is_12_digits_and_sorts_like_time():
+    from datetime import datetime
+
+    versions = [train_risk_model.make_model_version(datetime(2026, m, d, h, mi))
+                for m, d, h, mi in [(1, 2, 3, 4), (9, 30, 23, 59), (12, 1, 0, 0), (12, 14, 13, 18)]]
+    assert all(len(v) == 12 and v.isdigit() for v in versions)
+    # So sánh chuỗi (như MAX(model_version) trong SQL) cho cùng thứ tự với thời gian
+    assert versions == sorted(versions)
+    assert max(versions) == "202612141318"
+
+
+@pytest.mark.skipif(not HAS_ARTIFACTS, reason="Chưa chạy train_risk_model.py / predict_risk.py")
+def test_real_model_version_format():
+    meta = joblib.load(MODEL_FILE)["metadata"]
+    assert len(meta["model_version"]) == 12 and meta["model_version"].isdigit()
+
+
+def test_scripts_print_vietnamese_on_non_utf8_console(tmp_path):
+    """Giả lập console Windows cp1252: sau configure_utf8_console() in tiếng Việt không bị lỗi."""
+    import subprocess
+    import sys
+
+    ml_dir = os.path.dirname(train_risk_model.__file__)
+    code = ("import sys; sys.path.insert(0, r'%s'); import features; "
+            "features.configure_utf8_console(); print('Đã dự báo học viên')" % ml_dir)
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+    result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True)
+    assert result.returncode == 0, result.stderr.decode("utf-8", "replace")
+    assert "Đã dự báo học viên" in result.stdout.decode("utf-8")
+
+    # Đối chứng: không gọi configure_utf8_console() thì lỗi (đúng lỗi đã gặp trước đây)
+    bad = subprocess.run([sys.executable, "-c", "print('Đã dự báo')"], env=env, capture_output=True)
+    assert bad.returncode != 0
+
+
+@pytest.mark.parametrize("module", [train_risk_model, predict_risk])
+def test_main_configures_utf8_console(module):
+    import inspect
+
+    assert "configure_utf8_console()" in inspect.getsource(module.main)
