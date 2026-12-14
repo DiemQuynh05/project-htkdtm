@@ -1,0 +1,1481 @@
+code_module,code_presentation,id_student,risk_probability_check,reason_1,reason_1_label,reason_1_detail,reason_1_contribution,reason_2,reason_2_label,reason_2_detail,reason_2_contribution,reason_3,reason_3_label,reason_3_detail,reason_3_contribution,suggested_action
+BBB,2026B,100000,0.9837,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 36",0.9713,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100001,0.0088,,,,,,,,,,,,,
+CCC,2026J,100002,0.0067,,,,,,,,,,,,,
+BBB,2026J,100003,0.0116,,,,,,,,,,,,,
+BBB,2026B,100004,0.0085,,,,,,,,,,,,,
+EEE,2026J,100005,0.9917,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 21",0.9746,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100006,0.008,,,,,,,,,,,,,
+FFF,2026B,100007,0.0059,,,,,,,,,,,,,
+AAA,2026B,100008,0.0064,,,,,,,,,,,,,
+BBB,2026B,100009,0.0769,low_scores,Điểm bài đánh giá thấp,"Điểm TB 65/100, thấp nhất 60",0.0632,low_engagement,Ít tương tác trên hệ thống học tập,70 lượt truy cập trong 4 ngày hoạt động,0.0515,,,,,
+BBB,2026J,100010,0.0379,,,,,,,,,,,,,
+BBB,2026J,100011,0.0083,,,,,,,,,,,,,
+BBB,2026B,100012,0.9343,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 0",0.9283,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100013,0.0104,,,,,,,,,,,,,
+BBB,2026J,100014,0.9852,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 28",0.979,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100015,0.9923,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9301,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0509,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100016,0.0062,,,,,,,,,,,,,
+EEE,2026J,100017,0.0378,,,,,,,,,,,,,
+DDD,2026B,100018,0.006,,,,,,,,,,,,,
+FFF,2026B,100019,0.9569,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 39",0.9434,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100020,0.9876,low_scores,Điểm bài đánh giá thấp,"Điểm TB 16/100, thấp nhất 16",0.1307,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100021,0.9814,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 42",0.975,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100022,0.0074,,,,,,,,,,,,,
+BBB,2026B,100023,0.0054,,,,,,,,,,,,,
+CCC,2026J,100024,0.9909,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.9759,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100025,0.9622,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 20",0.9505,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0598,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100026,0.0057,,,,,,,,,,,,,
+DDD,2026B,100027,0.0092,,,,,,,,,,,,,
+CCC,2026J,100028,0.0071,,,,,,,,,,,,,
+DDD,2026B,100029,0.0083,,,,,,,,,,,,,
+DDD,2026B,100030,0.0187,,,,,,,,,,,,,
+BBB,2026B,100031,0.0511,,,,,,,,,,,,,
+FFF,2026B,100032,0.9899,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 43",0.1614,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100033,0.9632,low_scores,Điểm bài đánh giá thấp,"Điểm TB 21/100, thấp nhất 0",0.9557,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100034,0.9812,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 23",0.9641,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100035,0.008,,,,,,,,,,,,,
+BBB,2026J,100036,0.9943,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 27",0.1592,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100037,0.0059,,,,,,,,,,,,,
+BBB,2026B,100038,0.0052,,,,,,,,,,,,,
+EEE,2026J,100039,0.9912,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9514,low_engagement,Ít tương tác trên hệ thống học tập,31 lượt truy cập trong 7 ngày hoạt động,0.0554,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100040,0.0084,,,,,,,,,,,,,
+EEE,2026J,100041,0.9941,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 49",0.06,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100042,0.9869,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9423,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0778,low_engagement,Ít tương tác trên hệ thống học tập,2 lượt truy cập trong 2 ngày hoạt động,0.0621,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100043,0.0314,,,,,,,,,,,,,
+BBB,2026J,100044,0.9843,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 19",0.9756,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100045,0.0042,,,,,,,,,,,,,
+AAA,2026B,100046,0.0057,,,,,,,,,,,,,
+EEE,2026J,100047,0.0127,,,,,,,,,,,,,
+AAA,2026J,100048,0.0068,,,,,,,,,,,,,
+AAA,2026J,100049,0.9933,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 31",0.9769,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100050,0.9836,low_scores,Điểm bài đánh giá thấp,"Điểm TB 22/100, thấp nhất 14",0.9756,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100051,0.9881,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 27",0.9816,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100052,0.0062,,,,,,,,,,,,,
+FFF,2026B,100053,0.0062,,,,,,,,,,,,,
+DDD,2026B,100054,0.9709,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.151,low_engagement,Ít tương tác trên hệ thống học tập,17 lượt truy cập trong 4 ngày hoạt động,0.0725,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100055,0.9724,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 31",0.9433,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100056,0.0121,,,,,,,,,,,,,
+AAA,2026J,100057,0.0068,,,,,,,,,,,,,
+AAA,2026J,100058,0.9935,low_scores,Điểm bài đánh giá thấp,"Điểm TB 24/100, thấp nhất 24",0.1747,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100059,0.0306,,,,,,,,,,,,,
+BBB,2026J,100060,0.0158,,,,,,,,,,,,,
+DDD,2026B,100061,0.0184,,,,,,,,,,,,,
+DDD,2026B,100062,0.0066,,,,,,,,,,,,,
+DDD,2026B,100063,0.9834,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.067,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,100064,0.9809,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 19",0.971,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100065,0.008,,,,,,,,,,,,,
+EEE,2026J,100066,0.991,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 29",0.1223,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100067,0.0069,,,,,,,,,,,,,
+AAA,2026B,100068,0.0061,,,,,,,,,,,,,
+DDD,2026B,100069,0.0081,,,,,,,,,,,,,
+DDD,2026B,100070,0.0073,,,,,,,,,,,,,
+CCC,2026J,100071,0.0053,,,,,,,,,,,,,
+AAA,2026J,100072,0.99,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9003,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0561,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100073,0.993,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 39",0.1582,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100074,0.9553,low_scores,Điểm bài đánh giá thấp,"Điểm TB 0/100, thấp nhất 0",0.0674,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.0628,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100075,0.0316,,,,,,,,,,,,,
+BBB,2026B,100076,0.0067,,,,,,,,,,,,,
+BBB,2026B,100077,0.0055,,,,,,,,,,,,,
+BBB,2026J,100078,0.0112,,,,,,,,,,,,,
+BBB,2026J,100079,0.9916,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 31",0.9856,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100080,0.9955,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.0702,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100081,0.0081,,,,,,,,,,,,,
+EEE,2026J,100082,0.9757,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 34",0.9678,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100083,0.0085,,,,,,,,,,,,,
+AAA,2026J,100084,0.0127,,,,,,,,,,,,,
+DDD,2026B,100085,0.9908,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 45",0.1916,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100086,0.0607,,,,,,,,,,,,,
+AAA,2026B,100087,0.9932,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 26",0.9589,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100088,0.9938,low_scores,Điểm bài đánh giá thấp,"Điểm TB 6/100, thấp nhất 6",0.091,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100089,0.9893,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9129,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.064,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+DDD,2026B,100090,0.9726,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 27",0.9619,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100091,0.9806,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 25",0.9756,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100092,0.0075,,,,,,,,,,,,,
+EEE,2026J,100093,0.9864,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 14",0.96,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100094,0.0081,,,,,,,,,,,,,
+DDD,2026B,100095,0.9788,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9478,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1108,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 3 ngày hoạt động,0.0777,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100096,0.9607,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 46",0.9423,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100097,0.9727,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 27",0.96,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100098,0.994,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 39",0.1452,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100099,0.0517,,,,,,,,,,,,,
+BBB,2026J,100100,0.0085,,,,,,,,,,,,,
+AAA,2026J,100101,0.8853,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.8596,low_engagement,Ít tương tác trên hệ thống học tập,17 lượt truy cập trong 5 ngày hoạt động,0.1388,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100102,0.0126,,,,,,,,,,,,,
+EEE,2026J,100103,0.0124,,,,,,,,,,,,,
+CCC,2026J,100104,0.0072,,,,,,,,,,,,,
+AAA,2026J,100105,0.0087,,,,,,,,,,,,,
+AAA,2026B,100106,0.0128,,,,,,,,,,,,,
+AAA,2026B,100107,0.9899,low_scores,Điểm bài đánh giá thấp,"Điểm TB 25/100, thấp nhất 20",0.9777,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100108,0.9833,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 36",0.9767,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100109,0.9594,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 0",0.9519,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100110,0.0158,,,,,,,,,,,,,
+BBB,2026B,100111,0.985,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9523,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.13,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100112,0.9732,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9357,low_engagement,Ít tương tác trên hệ thống học tập,5 lượt truy cập trong 1 ngày hoạt động,0.1222,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1089,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100113,0.0075,,,,,,,,,,,,,
+AAA,2026B,100114,0.0092,,,,,,,,,,,,,
+BBB,2026J,100115,0.0058,,,,,,,,,,,,,
+EEE,2026J,100116,0.011,,,,,,,,,,,,,
+AAA,2026J,100117,0.0181,,,,,,,,,,,,,
+BBB,2026B,100118,0.983,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9281,low_engagement,Ít tương tác trên hệ thống học tập,22 lượt truy cập trong 6 ngày hoạt động,0.0935,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.087,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+DDD,2026B,100119,0.0083,,,,,,,,,,,,,
+FFF,2026B,100120,0.9927,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 34",0.0915,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100121,0.008,,,,,,,,,,,,,
+EEE,2026J,100122,0.9705,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 13",0.9657,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100123,0.9691,low_scores,Điểm bài đánh giá thấp,"Điểm TB 12/100, thấp nhất 11",0.9629,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100124,0.9894,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.8984,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1022,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100125,0.9759,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 13",0.9705,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100126,0.011,,,,,,,,,,,,,
+EEE,2026J,100127,0.0065,,,,,,,,,,,,,
+AAA,2026J,100128,0.9741,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 26",0.9642,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100129,0.9236,low_scores,Điểm bài đánh giá thấp,"Điểm TB 20/100, thấp nhất 0",0.9128,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100130,0.9849,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9466,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100131,0.9937,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 31",0.0633,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100132,0.9755,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 32",0.9674,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100133,0.0075,,,,,,,,,,,,,
+AAA,2026J,100134,0.0282,,,,,,,,,,,,,
+BBB,2026B,100135,0.0275,,,,,,,,,,,,,
+BBB,2026J,100136,0.0052,,,,,,,,,,,,,
+BBB,2026J,100137,0.0247,,,,,,,,,,,,,
+AAA,2026B,100138,0.0087,,,,,,,,,,,,,
+AAA,2026B,100139,0.0059,,,,,,,,,,,,,
+EEE,2026J,100140,0.9815,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 44",0.966,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100141,0.0146,,,,,,,,,,,,,
+AAA,2026B,100142,0.0056,,,,,,,,,,,,,
+AAA,2026J,100143,0.0071,,,,,,,,,,,,,
+EEE,2026J,100144,0.0052,,,,,,,,,,,,,
+EEE,2026J,100145,0.0053,,,,,,,,,,,,,
+CCC,2026J,100146,0.0175,,,,,,,,,,,,,
+AAA,2026J,100147,0.0311,,,,,,,,,,,,,
+FFF,2026B,100148,0.0121,,,,,,,,,,,,,
+EEE,2026J,100149,0.0073,,,,,,,,,,,,,
+AAA,2026B,100150,0.0103,,,,,,,,,,,,,
+CCC,2026J,100151,0.8335,low_scores,Điểm bài đánh giá thấp,"Điểm TB 57/100, thấp nhất 39",0.8239,low_engagement,Ít tương tác trên hệ thống học tập,88 lượt truy cập trong 4 ngày hoạt động,0.0657,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100152,0.0043,,,,,,,,,,,,,
+EEE,2026J,100153,0.0119,,,,,,,,,,,,,
+BBB,2026B,100154,0.0098,,,,,,,,,,,,,
+DDD,2026B,100155,0.0174,,,,,,,,,,,,,
+AAA,2026B,100156,0.0078,,,,,,,,,,,,,
+CCC,2026J,100157,0.0169,,,,,,,,,,,,,
+BBB,2026B,100158,0.9757,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 33",0.9689,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100159,0.0066,,,,,,,,,,,,,
+BBB,2026B,100160,0.9941,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.1869,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100161,0.0263,,,,,,,,,,,,,
+DDD,2026B,100162,0.9817,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 7",0.9755,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100163,0.0166,,,,,,,,,,,,,
+AAA,2026B,100164,0.9471,low_scores,Điểm bài đánh giá thấp,"Điểm TB 16/100, thấp nhất 0",0.934,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100165,0.0125,,,,,,,,,,,,,
+EEE,2026J,100166,0.9908,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 30",0.9767,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100167,0.0086,,,,,,,,,,,,,
+AAA,2026J,100168,0.0067,,,,,,,,,,,,,
+BBB,2026J,100169,0.0153,,,,,,,,,,,,,
+BBB,2026B,100170,0.0086,,,,,,,,,,,,,
+FFF,2026B,100171,0.0346,,,,,,,,,,,,,
+BBB,2026B,100172,0.9073,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 24",0.8967,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100173,0.9857,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9656,low_engagement,Ít tương tác trên hệ thống học tập,3 lượt truy cập trong 2 ngày hoạt động,0.0653,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100174,0.9716,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9349,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1215,low_engagement,Ít tương tác trên hệ thống học tập,6 lượt truy cập trong 1 ngày hoạt động,0.1175,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100175,0.0045,,,,,,,,,,,,,
+BBB,2026J,100176,0.0058,,,,,,,,,,,,,
+BBB,2026J,100177,0.0057,,,,,,,,,,,,,
+DDD,2026B,100178,0.005,,,,,,,,,,,,,
+FFF,2026B,100179,0.009,,,,,,,,,,,,,
+DDD,2026B,100180,0.0076,,,,,,,,,,,,,
+AAA,2026B,100181,0.0092,,,,,,,,,,,,,
+AAA,2026J,100182,0.0062,,,,,,,,,,,,,
+BBB,2026J,100183,0.9879,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 30",0.9768,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100184,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 31",0.983,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100185,0.9825,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 25",0.9765,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100186,0.0072,,,,,,,,,,,,,
+AAA,2026B,100187,0.0102,,,,,,,,,,,,,
+DDD,2026B,100188,0.9927,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 33",0.06,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100189,0.0127,,,,,,,,,,,,,
+AAA,2026B,100190,0.9901,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 18",0.9783,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100191,0.0072,,,,,,,,,,,,,
+DDD,2026B,100192,0.0051,,,,,,,,,,,,,
+AAA,2026B,100193,0.0191,,,,,,,,,,,,,
+DDD,2026B,100194,0.9904,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 29",0.9786,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100195,0.0127,,,,,,,,,,,,,
+DDD,2026B,100196,0.005,,,,,,,,,,,,,
+FFF,2026B,100197,0.0047,,,,,,,,,,,,,
+AAA,2026J,100198,0.0079,,,,,,,,,,,,,
+CCC,2026J,100199,0.0096,,,,,,,,,,,,,
+EEE,2026J,100200,0.0489,,,,,,,,,,,,,
+FFF,2026B,100201,0.9839,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 48",0.2024,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100202,0.0153,,,,,,,,,,,,,
+AAA,2026B,100203,0.0087,,,,,,,,,,,,,
+FFF,2026B,100204,0.011,,,,,,,,,,,,,
+AAA,2026B,100205,0.0082,,,,,,,,,,,,,
+AAA,2026B,100206,0.0113,,,,,,,,,,,,,
+AAA,2026J,100207,0.9742,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 42",0.9491,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100208,0.9754,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9276,low_engagement,Ít tương tác trên hệ thống học tập,8 lượt truy cập trong 2 ngày hoạt động,0.145,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0933,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100209,0.9924,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 31",0.1111,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100210,0.0059,,,,,,,,,,,,,
+AAA,2026B,100211,0.0056,,,,,,,,,,,,,
+AAA,2026B,100212,0.9842,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 16",0.98,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100213,0.9952,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 23",0.0533,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100214,0.007,,,,,,,,,,,,,
+DDD,2026B,100215,0.8596,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 37",0.8483,low_engagement,Ít tương tác trên hệ thống học tập,7 lượt truy cập trong 4 ngày hoạt động,0.0638,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100216,0.9848,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 37",0.9756,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100217,0.0054,,,,,,,,,,,,,
+CCC,2026J,100218,0.956,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 45",0.9482,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100219,0.9935,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 49",0.0619,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100220,0.9739,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.5515,low_engagement,Ít tương tác trên hệ thống học tập,31 lượt truy cập trong 7 ngày hoạt động,0.1079,low_scores,Điểm bài đánh giá thấp,"Điểm TB 60/100, thấp nhất 60",0.0972,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100221,0.0234,,,,,,,,,,,,,
+BBB,2026B,100222,0.0092,,,,,,,,,,,,,
+DDD,2026B,100223,0.0066,,,,,,,,,,,,,
+BBB,2026B,100224,0.0084,,,,,,,,,,,,,
+BBB,2026B,100225,0.0069,,,,,,,,,,,,,
+AAA,2026B,100226,0.0081,,,,,,,,,,,,,
+AAA,2026J,100227,0.0146,,,,,,,,,,,,,
+EEE,2026J,100228,0.012,,,,,,,,,,,,,
+FFF,2026B,100229,0.0045,,,,,,,,,,,,,
+EEE,2026J,100230,0.9882,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.8665,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0648,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100231,0.0053,,,,,,,,,,,,,
+EEE,2026J,100232,0.9805,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9501,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0537,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100233,0.9906,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 46",0.1127,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100234,0.9871,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9429,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0961,low_engagement,Ít tương tác trên hệ thống học tập,14 lượt truy cập trong 4 ngày hoạt động,0.0685,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100235,0.0058,,,,,,,,,,,,,
+AAA,2026J,100236,0.0112,,,,,,,,,,,,,
+DDD,2026B,100237,0.9731,low_scores,Điểm bài đánh giá thấp,"Điểm TB 18/100, thấp nhất 16",0.9574,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100238,0.0064,,,,,,,,,,,,,
+CCC,2026J,100239,0.0308,,,,,,,,,,,,,
+BBB,2026B,100240,0.008,,,,,,,,,,,,,
+AAA,2026J,100241,0.0267,,,,,,,,,,,,,
+CCC,2026J,100242,0.1654,low_scores,Điểm bài đánh giá thấp,"Điểm TB 68/100, thấp nhất 44",0.1406,,,,,,,,,
+AAA,2026J,100243,0.0086,,,,,,,,,,,,,
+FFF,2026B,100244,0.9885,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 39",0.9761,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100245,0.9882,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 15",0.9704,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100246,0.9918,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 33",0.0587,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100247,0.0051,,,,,,,,,,,,,
+FFF,2026B,100248,0.9852,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9251,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1001,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 3 ngày hoạt động,0.0565,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100249,0.981,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 35",0.9763,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100250,0.9771,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 37",0.9675,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100251,0.0146,,,,,,,,,,,,,
+EEE,2026J,100252,0.9864,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.8916,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1037,low_engagement,Ít tương tác trên hệ thống học tập,2 lượt truy cập trong 2 ngày hoạt động,0.0587,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100253,0.9635,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 22",0.9549,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100254,0.023,,,,,,,,,,,,,
+CCC,2026J,100255,0.4089,low_scores,Điểm bài đánh giá thấp,"Điểm TB 59/100, thấp nhất 43",0.3998,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100256,0.006,,,,,,,,,,,,,
+DDD,2026B,100257,0.0119,,,,,,,,,,,,,
+AAA,2026J,100258,0.9654,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 43",0.9533,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100259,0.0103,,,,,,,,,,,,,
+BBB,2026B,100260,0.0103,,,,,,,,,,,,,
+CCC,2026J,100261,0.0237,,,,,,,,,,,,,
+BBB,2026B,100262,0.9601,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 0",0.9536,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100263,0.9688,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 28",0.9603,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100264,0.9802,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 1",0.9676,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0685,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100265,0.9068,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.8946,low_engagement,Ít tương tác trên hệ thống học tập,10 lượt truy cập trong 2 ngày hoạt động,0.1193,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100266,0.0386,,,,,,,,,,,,,
+DDD,2026B,100267,0.0126,,,,,,,,,,,,,
+BBB,2026J,100268,0.0078,,,,,,,,,,,,,
+FFF,2026B,100269,0.9637,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9338,low_engagement,Ít tương tác trên hệ thống học tập,7 lượt truy cập trong 1 ngày hoạt động,0.1407,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1277,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+DDD,2026B,100270,0.0192,,,,,,,,,,,,,
+AAA,2026J,100271,0.0092,,,,,,,,,,,,,
+DDD,2026B,100272,0.0121,,,,,,,,,,,,,
+BBB,2026B,100273,0.9852,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 41",0.9771,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100274,0.0051,,,,,,,,,,,,,
+EEE,2026J,100275,0.0208,,,,,,,,,,,,,
+FFF,2026B,100276,0.0075,,,,,,,,,,,,,
+FFF,2026B,100277,0.0101,,,,,,,,,,,,,
+EEE,2026J,100278,0.9554,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 44",0.9446,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100279,0.0086,,,,,,,,,,,,,
+AAA,2026B,100280,0.9957,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 37",0.0717,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100281,0.9277,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.9043,low_engagement,Ít tương tác trên hệ thống học tập,3 lượt truy cập trong 2 ngày hoạt động,0.2435,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100282,0.0049,,,,,,,,,,,,,
+EEE,2026J,100283,0.0372,,,,,,,,,,,,,
+AAA,2026J,100284,0.0067,,,,,,,,,,,,,
+CCC,2026J,100285,0.0523,,,,,,,,,,,,,
+BBB,2026B,100286,0.005,,,,,,,,,,,,,
+AAA,2026B,100287,0.0062,,,,,,,,,,,,,
+AAA,2026J,100288,0.006,,,,,,,,,,,,,
+BBB,2026B,100289,0.0701,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 0",0.0644,,,,,,,,,
+AAA,2026B,100290,0.0122,,,,,,,,,,,,,
+AAA,2026J,100291,0.9747,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 36",0.9696,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100292,0.022,,,,,,,,,,,,,
+CCC,2026J,100293,0.0078,,,,,,,,,,,,,
+AAA,2026J,100294,0.0323,,,,,,,,,,,,,
+CCC,2026J,100295,0.0049,,,,,,,,,,,,,
+CCC,2026J,100296,0.9932,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.155,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100297,0.0086,,,,,,,,,,,,,
+AAA,2026J,100298,0.9547,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 38",0.9507,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100299,0.0085,,,,,,,,,,,,,
+AAA,2026B,100300,0.0046,,,,,,,,,,,,,
+FFF,2026B,100301,0.016,,,,,,,,,,,,,
+FFF,2026B,100302,0.0074,,,,,,,,,,,,,
+CCC,2026J,100303,0.0138,,,,,,,,,,,,,
+DDD,2026B,100304,0.0089,,,,,,,,,,,,,
+DDD,2026B,100305,0.9874,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 17",0.9775,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100306,0.0478,,,,,,,,,,,,,
+BBB,2026B,100307,0.9729,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 16",0.9642,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0696,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100308,0.0593,,,,,,,,,,,,,
+CCC,2026J,100309,0.9931,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 25",0.9813,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100310,0.0875,low_scores,Điểm bài đánh giá thấp,"Điểm TB 77/100, thấp nhất 59",0.081,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.053,,,,,
+BBB,2026J,100311,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 29",0.9809,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100312,0.9884,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 29",0.983,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100313,0.0104,,,,,,,,,,,,,
+AAA,2026B,100314,0.0054,,,,,,,,,,,,,
+AAA,2026J,100315,0.9923,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 28",0.976,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100316,0.008,,,,,,,,,,,,,
+BBB,2026B,100317,0.0091,,,,,,,,,,,,,
+AAA,2026B,100318,0.9915,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 45",0.1443,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100319,0.0058,,,,,,,,,,,,,
+DDD,2026B,100320,0.0066,,,,,,,,,,,,,
+AAA,2026B,100321,0.9954,low_scores,Điểm bài đánh giá thấp,"Điểm TB 25/100, thấp nhất 25",0.0588,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100322,0.2872,low_scores,Điểm bài đánh giá thấp,"Điểm TB 60/100, thấp nhất 54",0.2787,,,,,,,,,
+DDD,2026B,100323,0.9698,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 34",0.9602,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100324,0.0119,,,,,,,,,,,,,
+AAA,2026J,100325,0.9821,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 48",0.9745,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100326,0.0084,,,,,,,,,,,,,
+EEE,2026J,100327,0.0192,,,,,,,,,,,,,
+AAA,2026B,100328,0.0279,,,,,,,,,,,,,
+FFF,2026B,100329,0.0055,,,,,,,,,,,,,
+BBB,2026B,100330,0.9204,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 0",0.9083,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100331,0.0266,,,,,,,,,,,,,
+AAA,2026B,100332,0.0348,,,,,,,,,,,,,
+BBB,2026J,100333,0.0065,,,,,,,,,,,,,
+AAA,2026B,100334,0.0063,,,,,,,,,,,,,
+DDD,2026B,100335,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 30",0.9806,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100336,0.0067,,,,,,,,,,,,,
+CCC,2026J,100337,0.0045,,,,,,,,,,,,,
+AAA,2026B,100338,0.9855,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 31",0.9741,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100339,0.9821,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 21",0.976,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100340,0.9854,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 36",0.98,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100341,0.9716,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.9409,low_engagement,Ít tương tác trên hệ thống học tập,20 lượt truy cập trong 5 ngày hoạt động,0.1009,low_scores,Điểm bài đánh giá thấp,"Điểm TB 66/100, thấp nhất 66",0.0663,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100342,0.0086,,,,,,,,,,,,,
+AAA,2026J,100343,0.008,,,,,,,,,,,,,
+EEE,2026J,100344,0.0232,,,,,,,,,,,,,
+AAA,2026J,100345,0.0143,,,,,,,,,,,,,
+FFF,2026B,100346,0.0146,,,,,,,,,,,,,
+EEE,2026J,100347,0.0065,,,,,,,,,,,,,
+EEE,2026J,100348,0.9933,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 25",0.9826,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100349,0.9918,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 52",0.0606,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100350,0.0391,,,,,,,,,,,,,
+CCC,2026J,100351,0.037,,,,,,,,,,,,,
+BBB,2026B,100352,0.9953,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 15",0.0649,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100353,0.9813,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9518,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100354,0.9902,low_scores,Điểm bài đánh giá thấp,"Điểm TB 19/100, thấp nhất 19",0.1037,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100355,0.9865,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 45",0.0883,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100356,0.0099,,,,,,,,,,,,,
+AAA,2026B,100357,0.9858,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9434,low_engagement,Ít tương tác trên hệ thống học tập,11 lượt truy cập trong 6 ngày hoạt động,0.0969,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0672,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100358,0.0057,,,,,,,,,,,,,
+AAA,2026B,100359,0.9802,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 26",0.9732,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100360,0.0492,,,,,,,,,,,,,
+BBB,2026B,100361,0.9912,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.1349,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100362,0.9942,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 27",0.9851,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100363,0.0125,,,,,,,,,,,,,
+FFF,2026B,100364,0.0088,,,,,,,,,,,,,
+AAA,2026B,100365,0.9831,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9291,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0502,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100366,0.0088,,,,,,,,,,,,,
+FFF,2026B,100367,0.9856,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 16",0.976,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100368,0.0093,,,,,,,,,,,,,
+FFF,2026B,100369,0.0076,,,,,,,,,,,,,
+EEE,2026J,100370,0.0096,,,,,,,,,,,,,
+DDD,2026B,100371,0.0111,,,,,,,,,,,,,
+AAA,2026B,100372,0.9807,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 35",0.9683,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100373,0.983,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 43",0.9781,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100374,0.006,,,,,,,,,,,,,
+AAA,2026J,100375,0.9883,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 36",0.9832,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100376,0.9917,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.1288,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100377,0.9807,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 30",0.9733,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100378,0.0054,,,,,,,,,,,,,
+EEE,2026J,100379,0.0134,,,,,,,,,,,,,
+AAA,2026J,100380,0.0058,,,,,,,,,,,,,
+AAA,2026B,100381,0.0169,,,,,,,,,,,,,
+BBB,2026J,100382,0.0053,,,,,,,,,,,,,
+BBB,2026J,100383,0.9931,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 28",0.1433,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100384,0.0049,,,,,,,,,,,,,
+CCC,2026J,100385,0.0069,,,,,,,,,,,,,
+AAA,2026B,100386,0.9839,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 36",0.9764,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100387,0.007,,,,,,,,,,,,,
+CCC,2026J,100388,0.0436,,,,,,,,,,,,,
+DDD,2026B,100389,0.0099,,,,,,,,,,,,,
+FFF,2026B,100390,0.994,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.1746,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100391,0.0063,,,,,,,,,,,,,
+AAA,2026J,100392,0.9768,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9374,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1016,low_engagement,Ít tương tác trên hệ thống học tập,34 lượt truy cập trong 7 ngày hoạt động,0.0882,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100393,0.9472,low_scores,Điểm bài đánh giá thấp,"Điểm TB 18/100, thấp nhất 0",0.9343,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.154,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100394,0.9198,low_scores,Điểm bài đánh giá thấp,"Điểm TB 21/100, thấp nhất 0",0.913,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100395,0.7324,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 0",0.7213,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.2619,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100396,0.0052,,,,,,,,,,,,,
+BBB,2026B,100397,0.0092,,,,,,,,,,,,,
+AAA,2026B,100398,0.9773,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9455,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1328,low_engagement,Ít tương tác trên hệ thống học tập,14 lượt truy cập trong 5 ngày hoạt động,0.0574,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100399,0.9559,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 35",0.9483,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100400,0.9796,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 29",0.9724,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100401,0.0068,,,,,,,,,,,,,
+DDD,2026B,100402,0.019,,,,,,,,,,,,,
+DDD,2026B,100403,0.0115,,,,,,,,,,,,,
+FFF,2026B,100404,0.0114,,,,,,,,,,,,,
+CCC,2026J,100405,0.0099,,,,,,,,,,,,,
+AAA,2026J,100406,0.9906,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 37",0.0747,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100407,0.1099,low_scores,Điểm bài đánh giá thấp,"Điểm TB 58/100, thấp nhất 56",0.0949,,,,,,,,,
+AAA,2026B,100408,0.0073,,,,,,,,,,,,,
+DDD,2026B,100409,0.0144,,,,,,,,,,,,,
+CCC,2026J,100410,0.0069,,,,,,,,,,,,,
+BBB,2026B,100411,0.9133,low_scores,Điểm bài đánh giá thấp,"Điểm TB 14/100, thấp nhất 0",0.9075,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100412,0.0098,,,,,,,,,,,,,
+FFF,2026B,100413,0.9723,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 29",0.9438,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100414,0.0094,,,,,,,,,,,,,
+FFF,2026B,100415,0.9777,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 39",0.9701,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100416,0.0126,,,,,,,,,,,,,
+AAA,2026J,100417,0.9613,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.169,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 52",0.0756,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100418,0.9796,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9466,low_engagement,Ít tương tác trên hệ thống học tập,8 lượt truy cập trong 2 ngày hoạt động,0.1167,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0875,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100419,0.0155,,,,,,,,,,,,,
+AAA,2026B,100420,0.0957,low_scores,Điểm bài đánh giá thấp,"Điểm TB 75/100, thấp nhất 57",0.0797,,,,,,,,,
+DDD,2026B,100421,0.9158,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 22",0.8992,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100422,0.9744,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.1313,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 50",0.1029,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100423,0.0073,,,,,,,,,,,,,
+FFF,2026B,100424,0.0081,,,,,,,,,,,,,
+EEE,2026J,100425,0.0074,,,,,,,,,,,,,
+BBB,2026J,100426,0.0063,,,,,,,,,,,,,
+EEE,2026J,100427,0.0051,,,,,,,,,,,,,
+CCC,2026J,100428,0.9828,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 33",0.9697,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100429,0.9905,low_scores,Điểm bài đánh giá thấp,"Điểm TB 18/100, thấp nhất 14",0.9792,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100430,0.229,low_scores,Điểm bài đánh giá thấp,"Điểm TB 60/100, thấp nhất 48",0.2176,,,,,,,,,
+EEE,2026J,100431,0.0056,,,,,,,,,,,,,
+DDD,2026B,100432,0.9418,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 22",0.9149,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100433,0.983,low_scores,Điểm bài đánh giá thấp,"Điểm TB 17/100, thấp nhất 0",0.9719,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100434,0.9856,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 31",0.9738,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100435,0.9903,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 42",0.0574,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100436,0.009,,,,,,,,,,,,,
+DDD,2026B,100437,0.9908,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 32",0.9801,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100438,0.4734,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 0",0.457,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100439,0.9899,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 29",0.0726,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100440,0.0103,,,,,,,,,,,,,
+DDD,2026B,100441,0.9857,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9288,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1025,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100442,0.0081,,,,,,,,,,,,,
+DDD,2026B,100443,0.0117,,,,,,,,,,,,,
+BBB,2026B,100444,0.9746,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 38",0.9643,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100445,0.9865,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 26",0.9803,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100446,0.989,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9111,low_engagement,Ít tương tác trên hệ thống học tập,15 lượt truy cập trong 4 ngày hoạt động,0.1043,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0631,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100447,0.0064,,,,,,,,,,,,,
+AAA,2026J,100448,0.0124,,,,,,,,,,,,,
+DDD,2026B,100449,0.1049,low_scores,Điểm bài đánh giá thấp,"Điểm TB 77/100, thấp nhất 54",0.0961,,,,,,,,,
+CCC,2026J,100450,0.9802,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 27",0.9709,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.089,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100451,0.072,low_scores,Điểm bài đánh giá thấp,"Điểm TB 68/100, thấp nhất 55",0.0635,,,,,,,,,
+AAA,2026B,100452,0.0075,,,,,,,,,,,,,
+EEE,2026J,100453,0.9789,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 35",0.9709,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100454,0.979,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 19",0.9742,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100455,0.4905,low_scores,Điểm bài đánh giá thấp,"Điểm TB 61/100, thấp nhất 42",0.4822,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100456,0.9679,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 31",0.958,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100457,0.9846,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 23",0.9805,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100458,0.009,,,,,,,,,,,,,
+FFF,2026B,100459,0.0332,,,,,,,,,,,,,
+CCC,2026J,100460,0.9907,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.9812,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100461,0.009,,,,,,,,,,,,,
+AAA,2026J,100462,0.0057,,,,,,,,,,,,,
+BBB,2026J,100463,0.0091,,,,,,,,,,,,,
+EEE,2026J,100464,0.973,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 36",0.9632,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100465,0.0101,,,,,,,,,,,,,
+BBB,2026J,100466,0.0413,,,,,,,,,,,,,
+DDD,2026B,100467,0.0052,,,,,,,,,,,,,
+AAA,2026B,100468,0.2933,low_scores,Điểm bài đánh giá thấp,"Điểm TB 61/100, thấp nhất 50",0.2869,,,,,,,,,
+FFF,2026B,100469,0.0153,,,,,,,,,,,,,
+AAA,2026J,100470,0.9947,low_scores,Điểm bài đánh giá thấp,"Điểm TB 21/100, thấp nhất 21",0.1035,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100471,0.0184,,,,,,,,,,,,,
+EEE,2026J,100472,0.0223,,,,,,,,,,,,,
+BBB,2026B,100473,0.0056,,,,,,,,,,,,,
+AAA,2026B,100474,0.9897,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 30",0.9724,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100475,0.9894,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 36",0.982,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100476,0.0085,,,,,,,,,,,,,
+BBB,2026J,100477,0.0071,,,,,,,,,,,,,
+AAA,2026J,100478,0.0054,,,,,,,,,,,,,
+DDD,2026B,100479,0.9919,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 38",0.9849,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100480,0.8152,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 40",0.8029,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100481,0.014,,,,,,,,,,,,,
+BBB,2026J,100482,0.0691,low_scores,Điểm bài đánh giá thấp,"Điểm TB 63/100, thấp nhất 59",0.0618,,,,,,,,,
+BBB,2026B,100483,0.0115,,,,,,,,,,,,,
+AAA,2026B,100484,0.0088,,,,,,,,,,,,,
+BBB,2026B,100485,0.9923,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 42",0.9753,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100486,0.9938,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.1219,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100487,0.008,,,,,,,,,,,,,
+DDD,2026B,100488,0.0098,,,,,,,,,,,,,
+DDD,2026B,100489,0.8527,low_scores,Điểm bài đánh giá thấp,"Điểm TB 55/100, thấp nhất 41",0.8175,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100490,0.0051,,,,,,,,,,,,,
+EEE,2026J,100491,0.9931,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 32",0.9854,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100492,0.9632,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 18",0.954,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.054,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100493,0.9906,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 28",0.964,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100494,0.0061,,,,,,,,,,,,,
+CCC,2026J,100495,0.0144,,,,,,,,,,,,,
+CCC,2026J,100496,0.0063,,,,,,,,,,,,,
+AAA,2026B,100497,0.9891,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 31",0.9777,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100498,0.0085,,,,,,,,,,,,,
+DDD,2026B,100499,0.9825,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 28",0.9739,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100500,0.9548,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 28",0.9423,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100501,0.9947,low_scores,Điểm bài đánh giá thấp,"Điểm TB 8/100, thấp nhất 8",0.0548,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100502,0.9941,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 51",0.051,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100503,0.004,,,,,,,,,,,,,
+AAA,2026J,100504,0.0883,low_engagement,Ít tương tác trên hệ thống học tập,69 lượt truy cập trong 5 ngày hoạt động,0.0681,low_scores,Điểm bài đánh giá thấp,"Điểm TB 80/100, thấp nhất 59",0.0675,,,,,
+AAA,2026B,100505,0.0149,,,,,,,,,,,,,
+BBB,2026J,100506,0.9887,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 16",0.9767,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100507,0.6379,low_scores,Điểm bài đánh giá thấp,"Điểm TB 60/100, thấp nhất 47",0.6284,low_engagement,Ít tương tác trên hệ thống học tập,60 lượt truy cập trong 2 ngày hoạt động,0.0547,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100508,0.0093,,,,,,,,,,,,,
+CCC,2026J,100509,0.006,,,,,,,,,,,,,
+CCC,2026J,100510,0.0057,,,,,,,,,,,,,
+BBB,2026B,100511,0.9658,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 21",0.9526,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100512,0.0067,,,,,,,,,,,,,
+BBB,2026B,100513,0.0066,,,,,,,,,,,,,
+AAA,2026J,100514,0.0084,,,,,,,,,,,,,
+DDD,2026B,100515,0.0257,,,,,,,,,,,,,
+BBB,2026B,100516,0.0119,,,,,,,,,,,,,
+BBB,2026B,100517,0.0387,,,,,,,,,,,,,
+CCC,2026J,100518,0.0044,,,,,,,,,,,,,
+DDD,2026B,100519,0.0058,,,,,,,,,,,,,
+EEE,2026J,100520,0.0066,,,,,,,,,,,,,
+AAA,2026J,100521,0.9942,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 32",0.1114,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100522,0.0112,,,,,,,,,,,,,
+BBB,2026J,100523,0.9862,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 47",0.1853,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100524,0.9897,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 46",0.1116,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100525,0.9945,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 28",0.0943,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100526,0.0089,,,,,,,,,,,,,
+FFF,2026B,100527,0.0081,,,,,,,,,,,,,
+DDD,2026B,100528,0.9701,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 18",0.9624,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100529,0.0113,,,,,,,,,,,,,
+FFF,2026B,100530,0.9914,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 15",0.9779,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100531,0.9936,low_scores,Điểm bài đánh giá thấp,"Điểm TB 12/100, thấp nhất 12",0.1631,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100532,0.0266,,,,,,,,,,,,,
+CCC,2026J,100533,0.0062,,,,,,,,,,,,,
+CCC,2026J,100534,0.0062,,,,,,,,,,,,,
+FFF,2026B,100535,0.9861,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 27",0.9723,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100536,0.0636,low_scores,Điểm bài đánh giá thấp,"Điểm TB 73/100, thấp nhất 56",0.05,,,,,,,,,
+DDD,2026B,100537,0.016,,,,,,,,,,,,,
+BBB,2026J,100538,0.0054,,,,,,,,,,,,,
+AAA,2026B,100539,0.0957,low_scores,Điểm bài đánh giá thấp,"Điểm TB 61/100, thấp nhất 58",0.0751,,,,,,,,,
+AAA,2026B,100540,0.0084,,,,,,,,,,,,,
+FFF,2026B,100541,0.0088,,,,,,,,,,,,,
+BBB,2026J,100542,0.0046,,,,,,,,,,,,,
+BBB,2026J,100543,0.9188,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 35",0.9108,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100544,0.005,,,,,,,,,,,,,
+FFF,2026B,100545,0.0073,,,,,,,,,,,,,
+BBB,2026J,100546,0.0359,,,,,,,,,,,,,
+AAA,2026B,100547,0.986,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 19",0.9772,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100548,0.0321,,,,,,,,,,,,,
+BBB,2026B,100549,0.9935,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.1662,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100550,0.0076,,,,,,,,,,,,,
+CCC,2026J,100551,0.9788,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 39",0.9668,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100552,0.9924,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 51",0.0677,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100553,0.0075,,,,,,,,,,,,,
+FFF,2026B,100554,0.9829,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 17",0.9758,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100555,0.0131,,,,,,,,,,,,,
+EEE,2026J,100556,0.9832,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 27",0.978,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100557,0.025,,,,,,,,,,,,,
+AAA,2026B,100558,0.0138,,,,,,,,,,,,,
+BBB,2026B,100559,0.007,,,,,,,,,,,,,
+FFF,2026B,100560,0.9309,low_scores,Điểm bài đánh giá thấp,"Điểm TB 11/100, thấp nhất 0",0.9221,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1876,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100561,0.0277,,,,,,,,,,,,,
+CCC,2026J,100562,0.0153,,,,,,,,,,,,,
+FFF,2026B,100563,0.0066,,,,,,,,,,,,,
+BBB,2026B,100564,0.9946,,,,,,,,,,,,,Cố vấn học tập trao đổi với học viên để xác định nhu cầu hỗ trợ
+BBB,2026J,100565,0.0119,,,,,,,,,,,,,
+BBB,2026B,100566,0.9897,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 24",0.9819,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100567,0.9766,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 34",0.9685,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100568,0.9888,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 19",0.9784,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100569,0.0066,,,,,,,,,,,,,
+FFF,2026B,100570,0.4155,low_scores,Điểm bài đánh giá thấp,"Điểm TB 57/100, thấp nhất 55",0.4098,inactive_recently,Ngừng truy cập từ sớm,Truy cập lần cuối ngày 84 của khóa học,0.0601,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100571,0.9555,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 0",0.9483,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100572,0.9323,low_scores,Điểm bài đánh giá thấp,"Điểm TB 11/100, thấp nhất 0",0.9205,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1517,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100573,0.983,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 23",0.9758,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100574,0.0059,,,,,,,,,,,,,
+AAA,2026J,100575,0.9849,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9566,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 2 ngày hoạt động,0.0787,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0602,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100576,0.9906,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 42",0.9716,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100577,0.0039,,,,,,,,,,,,,
+BBB,2026B,100578,0.0109,,,,,,,,,,,,,
+BBB,2026B,100579,0.0105,,,,,,,,,,,,,
+CCC,2026J,100580,0.9701,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 29",0.9618,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100581,0.0074,,,,,,,,,,,,,
+BBB,2026J,100582,0.9931,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 29",0.1768,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100583,0.0094,,,,,,,,,,,,,
+AAA,2026B,100584,0.0082,,,,,,,,,,,,,
+EEE,2026J,100585,0.8731,low_scores,Điểm bài đánh giá thấp,"Điểm TB 54/100, thấp nhất 49",0.8643,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100586,0.0073,,,,,,,,,,,,,
+BBB,2026B,100587,0.9885,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9683,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100588,0.0305,,,,,,,,,,,,,
+AAA,2026B,100589,0.0081,,,,,,,,,,,,,
+BBB,2026B,100590,0.0479,,,,,,,,,,,,,
+DDD,2026B,100591,0.009,,,,,,,,,,,,,
+EEE,2026J,100592,0.9874,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 24",0.9786,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100593,0.0097,,,,,,,,,,,,,
+AAA,2026B,100594,0.9851,low_scores,Điểm bài đánh giá thấp,"Điểm TB 22/100, thấp nhất 20",0.9758,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100595,0.9658,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 17",0.9523,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100596,0.9782,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9578,low_engagement,Ít tương tác trên hệ thống học tập,2 lượt truy cập trong 1 ngày hoạt động,0.0627,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0599,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100597,0.0046,,,,,,,,,,,,,
+AAA,2026J,100598,0.9871,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 15",0.9823,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100599,0.0062,,,,,,,,,,,,,
+BBB,2026J,100600,0.9857,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 15",0.9803,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100601,0.0075,,,,,,,,,,,,,
+BBB,2026B,100602,0.9743,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.0715,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100603,0.9741,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 44",0.9564,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100604,0.005,,,,,,,,,,,,,
+AAA,2026B,100605,0.0069,,,,,,,,,,,,,
+BBB,2026B,100606,0.0708,low_scores,Điểm bài đánh giá thấp,"Điểm TB 68/100, thấp nhất 53",0.0585,,,,,,,,,
+BBB,2026J,100607,0.0082,,,,,,,,,,,,,
+AAA,2026J,100608,0.0063,,,,,,,,,,,,,
+CCC,2026J,100609,0.0083,,,,,,,,,,,,,
+AAA,2026B,100610,0.2177,low_scores,Điểm bài đánh giá thấp,"Điểm TB 65/100, thấp nhất 30",0.2088,low_engagement,Ít tương tác trên hệ thống học tập,67 lượt truy cập trong 4 ngày hoạt động,0.0791,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0587,
+BBB,2026B,100611,0.0097,,,,,,,,,,,,,
+EEE,2026J,100612,0.9937,low_scores,Điểm bài đánh giá thấp,"Điểm TB 0/100, thấp nhất 0",0.1207,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100613,0.9876,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9646,low_engagement,Ít tương tác trên hệ thống học tập,19 lượt truy cập trong 4 ngày hoạt động,0.055,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100614,0.0077,,,,,,,,,,,,,
+AAA,2026B,100615,0.0082,,,,,,,,,,,,,
+BBB,2026J,100616,0.0046,,,,,,,,,,,,,
+BBB,2026B,100617,0.9239,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 42",0.9081,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100618,0.0102,,,,,,,,,,,,,
+DDD,2026B,100619,0.0078,,,,,,,,,,,,,
+BBB,2026B,100620,0.0082,,,,,,,,,,,,,
+BBB,2026J,100621,0.9823,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 31",0.9742,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100622,0.0062,,,,,,,,,,,,,
+BBB,2026B,100623,0.9879,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 25",0.9794,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100624,0.0075,,,,,,,,,,,,,
+CCC,2026J,100625,0.016,,,,,,,,,,,,,
+AAA,2026J,100626,0.9824,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9457,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1121,low_engagement,Ít tương tác trên hệ thống học tập,16 lượt truy cập trong 6 ngày hoạt động,0.057,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100627,0.0096,,,,,,,,,,,,,
+FFF,2026B,100628,0.0105,,,,,,,,,,,,,
+FFF,2026B,100629,0.9958,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 34",0.0731,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100630,0.9649,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 37",0.9394,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100631,0.0079,,,,,,,,,,,,,
+AAA,2026B,100632,0.1337,low_scores,Điểm bài đánh giá thấp,"Điểm TB 62/100, thấp nhất 58",0.128,,,,,,,,,
+FFF,2026B,100633,0.7501,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 34",0.7431,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100634,0.0119,,,,,,,,,,,,,
+DDD,2026B,100635,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 25/100, thấp nhất 22",0.978,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100636,0.0054,,,,,,,,,,,,,
+FFF,2026B,100637,0.9861,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9316,low_engagement,Ít tương tác trên hệ thống học tập,12 lượt truy cập trong 5 ngày hoạt động,0.0982,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0666,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100638,0.0108,,,,,,,,,,,,,
+CCC,2026J,100639,0.0067,,,,,,,,,,,,,
+CCC,2026J,100640,0.9883,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.931,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0581,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100641,0.0069,,,,,,,,,,,,,
+CCC,2026J,100642,0.9763,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 29",0.9664,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100643,0.004,,,,,,,,,,,,,
+AAA,2026B,100644,0.4186,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 45",0.4083,low_engagement,Ít tương tác trên hệ thống học tập,29 lượt truy cập trong 2 ngày hoạt động,0.0869,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100645,0.9939,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 32",0.0969,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100646,0.9772,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9351,low_engagement,Ít tương tác trên hệ thống học tập,4 lượt truy cập trong 2 ngày hoạt động,0.1241,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0837,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100647,0.0585,,,,,,,,,,,,,
+BBB,2026B,100648,0.0908,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 0",0.0785,,,,,,,,,
+EEE,2026J,100649,0.0157,,,,,,,,,,,,,
+AAA,2026J,100650,0.9587,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 32",0.9404,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100651,0.9939,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 31",0.1195,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100652,0.0105,,,,,,,,,,,,,
+CCC,2026J,100653,0.0151,,,,,,,,,,,,,
+FFF,2026B,100654,0.0051,,,,,,,,,,,,,
+BBB,2026J,100655,0.9885,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 36",0.9763,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100656,0.9845,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 25",0.9722,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0565,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100657,0.9876,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 29",0.9775,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100658,0.9844,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9141,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0854,low_engagement,Ít tương tác trên hệ thống học tập,30 lượt truy cập trong 6 ngày hoạt động,0.0635,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100659,0.9853,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 35",0.9792,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100660,0.9534,low_scores,Điểm bài đánh giá thấp,"Điểm TB 18/100, thấp nhất 0",0.9445,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100661,0.0068,,,,,,,,,,,,,
+AAA,2026B,100662,0.0105,,,,,,,,,,,,,
+AAA,2026B,100663,0.0074,,,,,,,,,,,,,
+EEE,2026J,100664,0.2526,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 56",0.2307,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 2 ngày hoạt động,0.1234,,,,,
+CCC,2026J,100665,0.0163,,,,,,,,,,,,,
+BBB,2026B,100666,0.0069,,,,,,,,,,,,,
+FFF,2026B,100667,0.008,,,,,,,,,,,,,
+AAA,2026B,100668,0.951,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 21",0.9386,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100669,0.9796,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9419,low_engagement,Ít tương tác trên hệ thống học tập,8 lượt truy cập trong 2 ngày hoạt động,0.1157,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0818,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100670,0.9915,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.1183,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100671,0.0062,,,,,,,,,,,,,
+BBB,2026J,100672,0.9919,low_scores,Điểm bài đánh giá thấp,"Điểm TB 25/100, thấp nhất 25",0.1194,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100673,0.9851,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 18",0.9757,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100674,0.0047,,,,,,,,,,,,,
+AAA,2026J,100675,0.0051,,,,,,,,,,,,,
+EEE,2026J,100676,0.8146,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 46",0.8087,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100677,0.1478,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 56",0.1372,,,,,,,,,
+DDD,2026B,100678,0.9903,low_scores,Điểm bài đánh giá thấp,"Điểm TB 20/100, thấp nhất 1",0.9843,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100679,0.9904,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 39",0.984,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100680,0.9791,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 35",0.9716,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100681,0.9857,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 49",0.1815,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100682,0.0071,,,,,,,,,,,,,
+BBB,2026J,100683,0.0059,,,,,,,,,,,,,
+FFF,2026B,100684,0.0052,,,,,,,,,,,,,
+EEE,2026J,100685,0.9639,low_scores,Điểm bài đánh giá thấp,"Điểm TB 18/100, thấp nhất 0",0.9477,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100686,0.9859,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 15",0.9775,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100687,0.973,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 41",0.9659,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100688,0.9859,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 27",0.9754,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100689,0.0075,,,,,,,,,,,,,
+FFF,2026B,100690,0.9921,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 8",0.9865,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100691,0.9813,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 9",0.9761,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100692,0.9882,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 37",0.983,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100693,0.0089,,,,,,,,,,,,,
+FFF,2026B,100694,0.0161,,,,,,,,,,,,,
+CCC,2026J,100695,0.0046,,,,,,,,,,,,,
+AAA,2026J,100696,0.008,,,,,,,,,,,,,
+AAA,2026B,100697,0.9726,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 27",0.9522,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100698,0.9862,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9067,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0575,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100699,0.0047,,,,,,,,,,,,,
+AAA,2026J,100700,0.0052,,,,,,,,,,,,,
+CCC,2026J,100701,0.0055,,,,,,,,,,,,,
+AAA,2026J,100702,0.0085,,,,,,,,,,,,,
+DDD,2026B,100703,0.0173,,,,,,,,,,,,,
+EEE,2026J,100704,0.0088,,,,,,,,,,,,,
+CCC,2026J,100705,0.987,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 22",0.9787,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100706,0.9634,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 43",0.9567,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100707,0.0372,,,,,,,,,,,,,
+EEE,2026J,100708,0.0393,,,,,,,,,,,,,
+CCC,2026J,100709,0.9828,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 23",0.9737,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100710,0.8669,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 46",0.856,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100711,0.0048,,,,,,,,,,,,,
+CCC,2026J,100712,0.0066,,,,,,,,,,,,,
+BBB,2026J,100713,0.0063,,,,,,,,,,,,,
+DDD,2026B,100714,0.0331,,,,,,,,,,,,,
+BBB,2026B,100715,0.9948,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 44",0.0769,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100716,0.7114,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 41",0.7058,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100717,0.0063,,,,,,,,,,,,,
+CCC,2026J,100718,0.0127,,,,,,,,,,,,,
+BBB,2026B,100719,0.0065,,,,,,,,,,,,,
+CCC,2026J,100720,0.0061,,,,,,,,,,,,,
+CCC,2026J,100721,0.0069,,,,,,,,,,,,,
+FFF,2026B,100722,0.0047,,,,,,,,,,,,,
+EEE,2026J,100723,0.0177,,,,,,,,,,,,,
+AAA,2026B,100724,0.0489,,,,,,,,,,,,,
+DDD,2026B,100725,0.9931,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 27",0.9828,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100726,0.9923,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 48",0.0546,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100727,0.0094,,,,,,,,,,,,,
+CCC,2026J,100728,0.0068,,,,,,,,,,,,,
+BBB,2026B,100729,0.9307,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.9192,low_scores,Điểm bài đánh giá thấp,"Điểm TB 67/100, thấp nhất 67",0.1096,low_engagement,Ít tương tác trên hệ thống học tập,29 lượt truy cập trong 4 ngày hoạt động,0.0745,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,100730,0.992,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 32",0.9713,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100731,0.0063,,,,,,,,,,,,,
+BBB,2026J,100732,0.8589,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.8444,low_engagement,Ít tương tác trên hệ thống học tập,1 lượt truy cập trong 2 ngày hoạt động,0.1904,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100733,0.9853,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.8924,low_engagement,Ít tương tác trên hệ thống học tập,28 lượt truy cập trong 8 ngày hoạt động,0.1174,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.084,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,100734,0.9922,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 15",0.9824,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100735,0.0049,,,,,,,,,,,,,
+BBB,2026J,100736,0.0062,,,,,,,,,,,,,
+AAA,2026B,100737,0.0173,,,,,,,,,,,,,
+AAA,2026B,100738,0.0066,,,,,,,,,,,,,
+AAA,2026B,100739,0.0047,,,,,,,,,,,,,
+CCC,2026J,100740,0.9887,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9431,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0936,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100741,0.966,low_scores,Điểm bài đánh giá thấp,"Điểm TB 16/100, thấp nhất 0",0.9572,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100742,0.0999,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 55",0.0921,,,,,,,,,
+DDD,2026B,100743,0.0153,,,,,,,,,,,,,
+AAA,2026J,100744,0.0104,,,,,,,,,,,,,
+DDD,2026B,100745,0.0108,,,,,,,,,,,,,
+BBB,2026J,100746,0.0097,,,,,,,,,,,,,
+FFF,2026B,100747,0.9825,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 24",0.973,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100748,0.0058,,,,,,,,,,,,,
+AAA,2026J,100749,0.0049,,,,,,,,,,,,,
+EEE,2026J,100750,0.9876,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 45",0.1021,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100751,0.1591,low_scores,Điểm bài đánh giá thấp,"Điểm TB 61/100, thấp nhất 58",0.1515,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0959,,,,,
+FFF,2026B,100752,0.9921,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 30",0.9833,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100753,0.9912,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 37",0.1925,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100754,0.961,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.9245,low_engagement,Ít tương tác trên hệ thống học tập,24 lượt truy cập trong 6 ngày hoạt động,0.0907,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100755,0.9827,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 24",0.9669,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100756,0.0061,,,,,,,,,,,,,
+AAA,2026B,100757,0.0117,,,,,,,,,,,,,
+BBB,2026B,100758,0.0107,,,,,,,,,,,,,
+DDD,2026B,100759,0.0054,,,,,,,,,,,,,
+EEE,2026J,100760,0.0077,,,,,,,,,,,,,
+EEE,2026J,100761,0.0084,,,,,,,,,,,,,
+BBB,2026J,100762,0.9917,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 32",0.0734,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100763,0.9898,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 26",0.9778,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100764,0.9852,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 19",0.971,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100765,0.0085,,,,,,,,,,,,,
+AAA,2026B,100766,0.0142,,,,,,,,,,,,,
+DDD,2026B,100767,0.9921,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 46",0.088,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100768,0.5566,low_scores,Điểm bài đánh giá thấp,"Điểm TB 62/100, thấp nhất 51",0.5376,low_engagement,Ít tương tác trên hệ thống học tập,22 lượt truy cập trong 7 ngày hoạt động,0.3666,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1758,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100769,0.0111,,,,,,,,,,,,,
+BBB,2026B,100770,0.9723,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.6096,low_engagement,Ít tương tác trên hệ thống học tập,12 lượt truy cập trong 4 ngày hoạt động,0.1709,low_scores,Điểm bài đánh giá thấp,"Điểm TB 62/100, thấp nhất 62",0.0614,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100771,0.0071,,,,,,,,,,,,,
+AAA,2026B,100772,0.006,,,,,,,,,,,,,
+BBB,2026J,100773,0.2298,low_scores,Điểm bài đánh giá thấp,"Điểm TB 71/100, thấp nhất 43",0.2117,low_engagement,Ít tương tác trên hệ thống học tập,12 lượt truy cập trong 2 ngày hoạt động,0.0801,,,,,
+BBB,2026B,100774,0.008,,,,,,,,,,,,,
+AAA,2026J,100775,0.9607,low_scores,Điểm bài đánh giá thấp,"Điểm TB 0/100, thấp nhất 0",0.9543,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100776,0.9874,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 35",0.9792,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100777,0.006,,,,,,,,,,,,,
+CCC,2026J,100778,0.0084,,,,,,,,,,,,,
+BBB,2026B,100779,0.9915,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 23",0.9875,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100780,0.0101,,,,,,,,,,,,,
+BBB,2026B,100781,0.0273,,,,,,,,,,,,,
+EEE,2026J,100782,0.9728,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 33",0.9617,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100783,0.9911,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 39",0.9864,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100784,0.992,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 37",0.9849,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100785,0.1245,low_scores,Điểm bài đánh giá thấp,"Điểm TB 78/100, thấp nhất 57",0.1167,low_engagement,Ít tương tác trên hệ thống học tập,115 lượt truy cập trong 7 ngày hoạt động,0.0737,,,,,
+AAA,2026J,100786,0.0082,,,,,,,,,,,,,
+AAA,2026B,100787,0.013,,,,,,,,,,,,,
+AAA,2026J,100788,0.9719,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 11",0.9651,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100789,0.006,,,,,,,,,,,,,
+CCC,2026J,100790,0.97,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 26",0.9598,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100791,0.0065,,,,,,,,,,,,,
+BBB,2026B,100792,0.0346,,,,,,,,,,,,,
+AAA,2026J,100793,0.8265,low_scores,Điểm bài đánh giá thấp,"Điểm TB 59/100, thấp nhất 43",0.8114,low_engagement,Ít tương tác trên hệ thống học tập,17 lượt truy cập trong 4 ngày hoạt động,0.1768,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100794,0.0385,,,,,,,,,,,,,
+BBB,2026J,100795,0.9929,low_scores,Điểm bài đánh giá thấp,"Điểm TB 19/100, thấp nhất 19",0.1538,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100796,0.3514,low_scores,Điểm bài đánh giá thấp,"Điểm TB 60/100, thấp nhất 52",0.3455,inactive_recently,Ngừng truy cập từ sớm,Truy cập lần cuối ngày 86 của khóa học,0.0682,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100797,0.0078,,,,,,,,,,,,,
+BBB,2026B,100798,0.9872,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 43",0.9778,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100799,0.9924,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.1649,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100800,0.9785,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 22",0.9694,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0556,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100801,0.9928,,,,,,,,,,,,,Cố vấn học tập trao đổi với học viên để xác định nhu cầu hỗ trợ
+DDD,2026B,100802,0.9917,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 24",0.9818,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100803,0.9482,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 32",0.9418,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100804,0.0118,,,,,,,,,,,,,
+AAA,2026B,100805,0.9824,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 26",0.9767,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100806,0.0101,,,,,,,,,,,,,
+BBB,2026B,100807,0.9822,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 32",0.9768,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100808,0.9224,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 48",0.8978,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100809,0.0123,,,,,,,,,,,,,
+AAA,2026J,100810,0.0053,,,,,,,,,,,,,
+AAA,2026J,100811,0.0122,,,,,,,,,,,,,
+DDD,2026B,100812,0.9918,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 44",0.1222,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100813,0.9774,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 33",0.9673,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100814,0.0377,,,,,,,,,,,,,
+BBB,2026J,100815,0.0079,,,,,,,,,,,,,
+DDD,2026B,100816,0.9784,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 45",0.9733,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100817,0.9887,low_scores,Điểm bài đánh giá thấp,"Điểm TB 22/100, thấp nhất 7",0.9787,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100818,0.0075,,,,,,,,,,,,,
+BBB,2026J,100819,0.9877,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9374,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0756,low_engagement,Ít tương tác trên hệ thống học tập,7 lượt truy cập trong 2 ngày hoạt động,0.0609,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026B,100820,0.0056,,,,,,,,,,,,,
+BBB,2026J,100821,0.986,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.97,low_engagement,Ít tương tác trên hệ thống học tập,12 lượt truy cập trong 3 ngày hoạt động,0.0527,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100822,0.994,low_scores,Điểm bài đánh giá thấp,"Điểm TB 21/100, thấp nhất 21",0.1069,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100823,0.9527,low_scores,Điểm bài đánh giá thấp,"Điểm TB 19/100, thấp nhất 0",0.9419,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1156,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100824,0.9942,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 37",0.1532,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100825,0.0107,,,,,,,,,,,,,
+FFF,2026B,100826,0.9922,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 42",0.1052,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100827,0.0321,,,,,,,,,,,,,
+DDD,2026B,100828,0.0103,,,,,,,,,,,,,
+AAA,2026B,100829,0.005,,,,,,,,,,,,,
+CCC,2026J,100830,0.0061,,,,,,,,,,,,,
+AAA,2026J,100831,0.9915,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 18",0.9826,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100832,0.0088,,,,,,,,,,,,,
+CCC,2026J,100833,0.0188,,,,,,,,,,,,,
+BBB,2026B,100834,0.0094,,,,,,,,,,,,,
+AAA,2026J,100835,0.4606,low_scores,Điểm bài đánh giá thấp,"Điểm TB 61/100, thấp nhất 54",0.4449,low_engagement,Ít tương tác trên hệ thống học tập,61 lượt truy cập trong 5 ngày hoạt động,0.3459,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100836,0.0073,,,,,,,,,,,,,
+FFF,2026B,100837,0.014,,,,,,,,,,,,,
+BBB,2026B,100838,0.9714,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9262,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1226,low_engagement,Ít tương tác trên hệ thống học tập,37 lượt truy cập trong 7 ngày hoạt động,0.0652,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,100839,0.0319,,,,,,,,,,,,,
+DDD,2026B,100840,0.0068,,,,,,,,,,,,,
+AAA,2026J,100841,0.8558,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 38",0.85,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100842,0.0067,,,,,,,,,,,,,
+AAA,2026J,100843,0.0099,,,,,,,,,,,,,
+BBB,2026B,100844,0.9772,low_scores,Điểm bài đánh giá thấp,"Điểm TB 19/100, thấp nhất 11",0.9703,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100845,0.9925,low_scores,Điểm bài đánh giá thấp,"Điểm TB 7/100, thấp nhất 7",0.1591,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100846,0.9897,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9442,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0621,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,100847,0.0083,,,,,,,,,,,,,
+AAA,2026B,100848,0.0062,,,,,,,,,,,,,
+CCC,2026J,100849,0.0097,,,,,,,,,,,,,
+FFF,2026B,100850,0.0168,,,,,,,,,,,,,
+AAA,2026J,100851,0.0911,low_scores,Điểm bài đánh giá thấp,"Điểm TB 61/100, thấp nhất 59",0.0818,,,,,,,,,
+AAA,2026B,100852,0.9829,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 8",0.9723,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0696,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100853,0.008,,,,,,,,,,,,,
+FFF,2026B,100854,0.8923,low_scores,Điểm bài đánh giá thấp,"Điểm TB 18/100, thấp nhất 0",0.8842,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100855,0.0055,,,,,,,,,,,,,
+CCC,2026J,100856,0.9823,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 20",0.9764,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100857,0.9924,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 30",0.1459,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100858,0.0636,,,,,,,,,,,,,
+EEE,2026J,100859,0.0043,,,,,,,,,,,,,
+AAA,2026J,100860,0.0275,,,,,,,,,,,,,
+AAA,2026B,100861,0.9926,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 36",0.1004,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100862,0.9867,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.8949,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1178,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100863,0.0063,,,,,,,,,,,,,
+BBB,2026J,100864,0.0067,,,,,,,,,,,,,
+EEE,2026J,100865,0.9808,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 31",0.973,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100866,0.0085,,,,,,,,,,,,,
+BBB,2026B,100867,0.9914,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 17",0.9811,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100868,0.0061,,,,,,,,,,,,,
+CCC,2026J,100869,0.9941,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.0916,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100870,0.0392,,,,,,,,,,,,,
+DDD,2026B,100871,0.994,low_scores,Điểm bài đánh giá thấp,"Điểm TB 5/100, thấp nhất 5",0.0889,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100872,0.0063,,,,,,,,,,,,,
+FFF,2026B,100873,0.0059,,,,,,,,,,,,,
+BBB,2026B,100874,0.0063,,,,,,,,,,,,,
+DDD,2026B,100875,0.9709,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 33",0.9608,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0751,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100876,0.0218,,,,,,,,,,,,,
+CCC,2026J,100877,0.0084,,,,,,,,,,,,,
+AAA,2026B,100878,0.0097,,,,,,,,,,,,,
+DDD,2026B,100879,0.9153,low_scores,Điểm bài đánh giá thấp,"Điểm TB 16/100, thấp nhất 0",0.9052,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100880,0.8501,low_scores,Điểm bài đánh giá thấp,"Điểm TB 54/100, thấp nhất 48",0.8351,study_history,"Lịch sử học tập (học lại, số tín chỉ)","0 lần học lại, 60 tín chỉ",0.0915,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100881,0.0154,,,,,,,,,,,,,
+AAA,2026J,100882,0.9786,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 44",0.9696,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100883,0.0053,,,,,,,,,,,,,
+EEE,2026J,100884,0.0074,,,,,,,,,,,,,
+AAA,2026J,100885,0.0065,,,,,,,,,,,,,
+FFF,2026B,100886,0.9533,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 27",0.9461,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100887,0.0126,,,,,,,,,,,,,
+AAA,2026J,100888,0.02,,,,,,,,,,,,,
+CCC,2026J,100889,0.9878,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 41",0.9701,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100890,0.0985,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 0",0.0854,low_engagement,Ít tương tác trên hệ thống học tập,99 lượt truy cập trong 3 ngày hoạt động,0.0616,,,,,
+AAA,2026B,100891,0.9877,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9251,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0584,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,100892,0.0066,,,,,,,,,,,,,
+DDD,2026B,100893,0.2192,low_scores,Điểm bài đánh giá thấp,"Điểm TB 71/100, thấp nhất 54",0.2058,course,Đặc thù học phần,Học phần DDD,0.127,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.11,
+FFF,2026B,100894,0.0336,,,,,,,,,,,,,
+DDD,2026B,100895,0.9881,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 38",0.9805,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100896,0.0068,,,,,,,,,,,,,
+EEE,2026J,100897,0.0074,,,,,,,,,,,,,
+BBB,2026J,100898,0.0066,,,,,,,,,,,,,
+AAA,2026J,100899,0.974,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 10",0.9683,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100900,0.0107,,,,,,,,,,,,,
+DDD,2026B,100901,0.846,low_scores,Điểm bài đánh giá thấp,"Điểm TB 54/100, thấp nhất 44",0.8338,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100902,0.0075,,,,,,,,,,,,,
+CCC,2026J,100903,0.9738,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 14",0.9567,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0768,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100904,0.8209,low_scores,Điểm bài đánh giá thấp,"Điểm TB 56/100, thấp nhất 36",0.8117,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.15,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100905,0.9715,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 41",0.9506,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100906,0.0096,,,,,,,,,,,,,
+AAA,2026B,100907,0.9935,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 34",0.9701,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100908,0.0081,,,,,,,,,,,,,
+DDD,2026B,100909,0.9609,low_scores,Điểm bài đánh giá thấp,"Điểm TB 10/100, thấp nhất 0",0.9475,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100910,0.9883,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9422,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100911,0.0046,,,,,,,,,,,,,
+CCC,2026J,100912,0.9914,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 33",0.9826,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100913,0.0062,,,,,,,,,,,,,
+AAA,2026J,100914,0.0134,,,,,,,,,,,,,
+FFF,2026B,100915,0.0098,,,,,,,,,,,,,
+BBB,2026B,100916,0.9728,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9396,low_engagement,Ít tương tác trên hệ thống học tập,3 lượt truy cập trong 1 ngày hoạt động,0.1253,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1179,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,100917,0.0219,,,,,,,,,,,,,
+AAA,2026B,100918,0.0083,,,,,,,,,,,,,
+EEE,2026J,100919,0.983,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 41",0.9743,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100920,0.9816,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 32",0.9761,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100921,0.9737,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 22",0.9585,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100922,0.007,,,,,,,,,,,,,
+BBB,2026J,100923,0.0084,,,,,,,,,,,,,
+DDD,2026B,100924,0.0061,,,,,,,,,,,,,
+EEE,2026J,100925,0.0085,,,,,,,,,,,,,
+BBB,2026B,100926,0.9858,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 15",0.9817,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100927,0.0065,,,,,,,,,,,,,
+AAA,2026J,100928,0.0057,,,,,,,,,,,,,
+BBB,2026B,100929,0.0061,,,,,,,,,,,,,
+CCC,2026J,100930,0.0842,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 56",0.078,,,,,,,,,
+EEE,2026J,100931,0.9655,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.1293,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 53",0.1022,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 3 ngày hoạt động,0.0732,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100932,0.9908,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 27",0.2269,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100933,0.9799,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9324,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1524,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,100934,0.0159,,,,,,,,,,,,,
+DDD,2026B,100935,0.0106,,,,,,,,,,,,,
+AAA,2026B,100936,0.0075,,,,,,,,,,,,,
+FFF,2026B,100937,0.0051,,,,,,,,,,,,,
+CCC,2026J,100938,0.9707,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 49",0.9538,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100939,0.9784,,,,,,,,,,,,,Cố vấn học tập trao đổi với học viên để xác định nhu cầu hỗ trợ
+AAA,2026J,100940,0.9421,low_scores,Điểm bài đánh giá thấp,"Điểm TB 21/100, thấp nhất 0",0.9373,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100941,0.0151,,,,,,,,,,,,,
+BBB,2026J,100942,0.0106,,,,,,,,,,,,,
+BBB,2026J,100943,0.0098,,,,,,,,,,,,,
+AAA,2026B,100944,0.1928,low_scores,Điểm bài đánh giá thấp,"Điểm TB 69/100, thấp nhất 49",0.1758,low_engagement,Ít tương tác trên hệ thống học tập,85 lượt truy cập trong 5 ngày hoạt động,0.1303,,,,,
+CCC,2026J,100945,0.0278,,,,,,,,,,,,,
+FFF,2026B,100946,0.9851,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 14",0.9784,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100947,0.0102,,,,,,,,,,,,,
+FFF,2026B,100948,0.0541,,,,,,,,,,,,,
+DDD,2026B,100949,0.0232,,,,,,,,,,,,,
+EEE,2026J,100950,0.0052,,,,,,,,,,,,,
+AAA,2026J,100951,0.9903,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 25",0.9767,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,100952,0.008,,,,,,,,,,,,,
+BBB,2026B,100953,0.0071,,,,,,,,,,,,,
+EEE,2026J,100954,0.0076,,,,,,,,,,,,,
+AAA,2026J,100955,0.9741,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 29",0.9636,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100956,0.0264,,,,,,,,,,,,,
+AAA,2026B,100957,0.9793,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 31",0.9684,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100958,0.9929,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 32",0.9807,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100959,0.9959,low_scores,Điểm bài đánh giá thấp,"Điểm TB 19/100, thấp nhất 15",0.986,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100960,0.9834,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9187,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1566,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+DDD,2026B,100961,0.0086,,,,,,,,,,,,,
+FFF,2026B,100962,0.0065,,,,,,,,,,,,,
+DDD,2026B,100963,0.9571,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 44",0.9526,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100964,0.006,,,,,,,,,,,,,
+EEE,2026J,100965,0.9882,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 22",0.9627,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100966,0.0091,,,,,,,,,,,,,
+FFF,2026B,100967,0.0087,,,,,,,,,,,,,
+CCC,2026J,100968,0.9878,low_scores,Điểm bài đánh giá thấp,"Điểm TB 21/100, thấp nhất 13",0.9778,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100969,0.0092,,,,,,,,,,,,,
+BBB,2026B,100970,0.9761,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 37",0.9717,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,100971,0.9893,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 7",0.9789,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100972,0.9773,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.1142,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,100973,0.86,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 47",0.8411,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,100974,0.9596,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 26",0.9491,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100975,0.0079,,,,,,,,,,,,,
+DDD,2026B,100976,0.0532,,,,,,,,,,,,,
+AAA,2026B,100977,0.106,low_scores,Điểm bài đánh giá thấp,"Điểm TB 68/100, thấp nhất 50",0.0963,,,,,,,,,
+AAA,2026B,100978,0.9891,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 40",0.1428,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100979,0.9839,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 29",0.9779,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100980,0.0098,,,,,,,,,,,,,
+AAA,2026B,100981,0.005,,,,,,,,,,,,,
+AAA,2026B,100982,0.0686,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 0",0.0583,,,,,,,,,
+BBB,2026B,100983,0.9822,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 36",0.9765,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100984,0.006,,,,,,,,,,,,,
+BBB,2026B,100985,0.0972,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 48",0.0927,,,,,,,,,
+BBB,2026J,100986,0.9916,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 33",0.1298,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,100987,0.98,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 5",0.9555,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100988,0.9964,low_scores,Điểm bài đánh giá thấp,"Điểm TB 24/100, thấp nhất 24",0.0789,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,100989,0.0064,,,,,,,,,,,,,
+AAA,2026B,100990,0.0406,,,,,,,,,,,,,
+AAA,2026J,100991,0.0062,,,,,,,,,,,,,
+AAA,2026B,100992,0.0105,,,,,,,,,,,,,
+BBB,2026J,100993,0.9952,low_scores,Điểm bài đánh giá thấp,"Điểm TB 25/100, thấp nhất 25",0.0684,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,100994,0.9067,low_scores,Điểm bài đánh giá thấp,"Điểm TB 20/100, thấp nhất 0",0.9,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,100995,0.9895,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9589,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,100996,0.0072,,,,,,,,,,,,,
+CCC,2026J,100997,0.9083,low_scores,Điểm bài đánh giá thấp,"Điểm TB 24/100, thấp nhất 0",0.9018,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,100998,0.0229,,,,,,,,,,,,,
+FFF,2026B,100999,0.0067,,,,,,,,,,,,,
+FFF,2026B,101000,0.0069,,,,,,,,,,,,,
+BBB,2026B,101001,0.9839,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 20",0.9752,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101002,0.9906,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 14",0.9793,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101003,0.0093,,,,,,,,,,,,,
+EEE,2026J,101004,0.0075,,,,,,,,,,,,,
+BBB,2026B,101005,0.0241,,,,,,,,,,,,,
+BBB,2026J,101006,0.007,,,,,,,,,,,,,
+EEE,2026J,101007,0.9933,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 37",0.1423,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101008,0.9927,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 24",0.9829,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101009,0.9701,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 43",0.9588,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0914,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101010,0.6246,low_scores,Điểm bài đánh giá thấp,"Điểm TB 57/100, thấp nhất 45",0.6103,low_engagement,Ít tương tác trên hệ thống học tập,104 lượt truy cập trong 3 ngày hoạt động,0.1524,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101011,0.9884,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 37",0.9797,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101012,0.9141,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 0",0.8949,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1601,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101013,0.0055,,,,,,,,,,,,,
+FFF,2026B,101014,0.986,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9167,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0693,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,101015,0.9861,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 29",0.9815,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101016,0.9878,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 35",0.9779,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101017,0.0085,,,,,,,,,,,,,
+AAA,2026B,101018,0.006,,,,,,,,,,,,,
+AAA,2026B,101019,0.0119,,,,,,,,,,,,,
+BBB,2026J,101020,0.9829,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9712,low_engagement,Ít tương tác trên hệ thống học tập,17 lượt truy cập trong 3 ngày hoạt động,0.0506,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,101021,0.0056,,,,,,,,,,,,,
+BBB,2026B,101022,0.0089,,,,,,,,,,,,,
+EEE,2026J,101023,0.0067,,,,,,,,,,,,,
+DDD,2026B,101024,0.2299,low_scores,Điểm bài đánh giá thấp,"Điểm TB 55/100, thấp nhất 53",0.2119,,,,,,,,,
+AAA,2026B,101025,0.9919,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 29",0.9799,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101026,0.9841,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 34",0.9712,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101027,0.0078,,,,,,,,,,,,,
+AAA,2026J,101028,0.0059,,,,,,,,,,,,,
+EEE,2026J,101029,0.9888,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 8",0.9751,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101030,0.9307,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 33",0.9256,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101031,0.0137,,,,,,,,,,,,,
+AAA,2026B,101032,0.0079,,,,,,,,,,,,,
+AAA,2026B,101033,0.0577,,,,,,,,,,,,,
+AAA,2026J,101034,0.3072,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 43",0.3017,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101035,0.0062,,,,,,,,,,,,,
+CCC,2026J,101036,0.0212,,,,,,,,,,,,,
+EEE,2026J,101037,0.9866,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 34",0.9806,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101038,0.0158,,,,,,,,,,,,,
+DDD,2026B,101039,0.948,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.8377,low_engagement,Ít tương tác trên hệ thống học tập,39 lượt truy cập trong 9 ngày hoạt động,0.1403,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+DDD,2026B,101040,0.0081,,,,,,,,,,,,,
+AAA,2026B,101041,0.0291,,,,,,,,,,,,,
+CCC,2026J,101042,0.9835,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9492,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0506,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026J,101043,0.9163,low_scores,Điểm bài đánh giá thấp,"Điểm TB 25/100, thấp nhất 0",0.909,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101044,0.9805,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 51",0.1473,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.0619,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101045,0.0065,,,,,,,,,,,,,
+CCC,2026J,101046,0.005,,,,,,,,,,,,,
+AAA,2026J,101047,0.9771,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 42",0.9633,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101048,0.0104,,,,,,,,,,,,,
+BBB,2026J,101049,0.0144,,,,,,,,,,,,,
+AAA,2026B,101050,0.9263,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.6686,low_engagement,Ít tương tác trên hệ thống học tập,12 lượt truy cập trong 3 ngày hoạt động,0.0729,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+DDD,2026B,101051,0.9898,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 29",0.9808,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101052,0.016,,,,,,,,,,,,,
+AAA,2026B,101053,0.0062,,,,,,,,,,,,,
+EEE,2026J,101054,0.8117,low_scores,Điểm bài đánh giá thấp,"Điểm TB 59/100, thấp nhất 40",0.8031,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101055,0.0075,,,,,,,,,,,,,
+BBB,2026B,101056,0.0058,,,,,,,,,,,,,
+AAA,2026B,101057,0.0063,,,,,,,,,,,,,
+AAA,2026J,101058,0.0037,,,,,,,,,,,,,
+BBB,2026B,101059,0.0094,,,,,,,,,,,,,
+CCC,2026J,101060,0.993,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 30",0.0908,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101061,0.0086,,,,,,,,,,,,,
+DDD,2026B,101062,0.9778,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 44",0.9651,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101063,0.0135,,,,,,,,,,,,,
+AAA,2026B,101064,0.978,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 23",0.9694,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101065,0.9656,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 38",0.9596,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101066,0.9856,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 42",0.9685,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101067,0.9801,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9411,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1107,low_engagement,Ít tương tác trên hệ thống học tập,12 lượt truy cập trong 6 ngày hoạt động,0.0712,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,101068,0.0059,,,,,,,,,,,,,
+AAA,2026B,101069,0.241,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 53",0.2278,study_history,"Lịch sử học tập (học lại, số tín chỉ)","0 lần học lại, 60 tín chỉ",0.0902,low_engagement,Ít tương tác trên hệ thống học tập,102 lượt truy cập trong 5 ngày hoạt động,0.057,
+EEE,2026J,101070,0.0088,,,,,,,,,,,,,
+DDD,2026B,101071,0.9679,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 7",0.9506,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101072,0.0069,,,,,,,,,,,,,
+AAA,2026J,101073,0.008,,,,,,,,,,,,,
+AAA,2026B,101074,0.0093,,,,,,,,,,,,,
+BBB,2026J,101075,0.9931,,,,,,,,,,,,,Cố vấn học tập trao đổi với học viên để xác định nhu cầu hỗ trợ
+FFF,2026B,101076,0.0624,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 0",0.0561,,,,,,,,,
+BBB,2026B,101077,0.9841,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 37",0.9734,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101078,0.0052,,,,,,,,,,,,,
+DDD,2026B,101079,0.9873,low_scores,Điểm bài đánh giá thấp,"Điểm TB 24/100, thấp nhất 9",0.9755,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101080,0.0135,,,,,,,,,,,,,
+CCC,2026J,101081,0.9625,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 46",0.953,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101082,0.1195,low_scores,Điểm bài đánh giá thấp,"Điểm TB 65/100, thấp nhất 47",0.1125,,,,,,,,,
+FFF,2026B,101083,0.0088,,,,,,,,,,,,,
+DDD,2026B,101084,0.0083,,,,,,,,,,,,,
+FFF,2026B,101085,0.0133,,,,,,,,,,,,,
+BBB,2026B,101086,0.0099,,,,,,,,,,,,,
+FFF,2026B,101087,0.985,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 23",0.9788,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101088,0.011,,,,,,,,,,,,,
+AAA,2026B,101089,0.0075,,,,,,,,,,,,,
+EEE,2026J,101090,0.007,,,,,,,,,,,,,
+EEE,2026J,101091,0.0073,,,,,,,,,,,,,
+FFF,2026B,101092,0.9928,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 47",0.0948,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101093,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 23",0.9839,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101094,0.0095,,,,,,,,,,,,,
+AAA,2026J,101095,0.9399,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 0",0.9262,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1439,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101096,0.9954,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 41",0.059,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101097,0.0056,,,,,,,,,,,,,
+BBB,2026J,101098,0.9205,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 47",0.9055,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0699,low_engagement,Ít tương tác trên hệ thống học tập,97 lượt truy cập trong 5 ngày hoạt động,0.0501,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101099,0.0165,,,,,,,,,,,,,
+BBB,2026B,101100,0.2783,low_scores,Điểm bài đánh giá thấp,"Điểm TB 58/100, thấp nhất 55",0.2654,,,,,,,,,
+DDD,2026B,101101,0.0062,,,,,,,,,,,,,
+BBB,2026J,101102,0.9811,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 35",0.9754,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101103,0.0241,,,,,,,,,,,,,
+EEE,2026J,101104,0.0116,,,,,,,,,,,,,
+FFF,2026B,101105,0.0064,,,,,,,,,,,,,
+BBB,2026J,101106,0.9917,low_scores,Điểm bài đánh giá thấp,"Điểm TB 23/100, thấp nhất 23",0.103,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101107,0.0073,,,,,,,,,,,,,
+BBB,2026B,101108,0.9842,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 34",0.9782,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101109,0.9911,low_scores,Điểm bài đánh giá thấp,"Điểm TB 7/100, thấp nhất 7",0.0502,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101110,0.9779,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 40",0.9626,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101111,0.0078,,,,,,,,,,,,,
+DDD,2026B,101112,0.0064,,,,,,,,,,,,,
+CCC,2026J,101113,0.0052,,,,,,,,,,,,,
+CCC,2026J,101114,0.988,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9452,,,,,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,101115,0.0096,,,,,,,,,,,,,
+AAA,2026B,101116,0.9913,low_scores,Điểm bài đánh giá thấp,"Điểm TB 22/100, thấp nhất 11",0.9718,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101117,0.0098,,,,,,,,,,,,,
+FFF,2026B,101118,0.0061,,,,,,,,,,,,,
+FFF,2026B,101119,0.0094,,,,,,,,,,,,,
+CCC,2026J,101120,0.006,,,,,,,,,,,,,
+AAA,2026J,101121,0.0058,,,,,,,,,,,,,
+AAA,2026B,101122,0.987,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 19",0.9781,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101123,0.9905,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 49",0.0644,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101124,0.0052,,,,,,,,,,,,,
+FFF,2026B,101125,0.0104,,,,,,,,,,,,,
+FFF,2026B,101126,0.1135,low_scores,Điểm bài đánh giá thấp,"Điểm TB 65/100, thấp nhất 53",0.0985,,,,,,,,,
+CCC,2026J,101127,0.0049,,,,,,,,,,,,,
+AAA,2026J,101128,0.9649,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 38",0.9526,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101129,0.9833,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 33",0.9774,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101130,0.0074,,,,,,,,,,,,,
+AAA,2026B,101131,0.9823,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 35",0.962,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101132,0.0043,,,,,,,,,,,,,
+AAA,2026J,101133,0.9926,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 23",0.9809,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101134,0.9818,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 39",0.9739,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101135,0.0059,,,,,,,,,,,,,
+BBB,2026B,101136,0.9873,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 27",0.1355,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101137,0.0058,,,,,,,,,,,,,
+EEE,2026J,101138,0.0082,,,,,,,,,,,,,
+EEE,2026J,101139,0.0073,,,,,,,,,,,,,
+CCC,2026J,101140,0.9936,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 39",0.1179,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101141,0.0308,,,,,,,,,,,,,
+BBB,2026B,101142,0.0073,,,,,,,,,,,,,
+DDD,2026B,101143,0.992,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 31",0.9722,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101144,0.9125,low_scores,Điểm bài đánh giá thấp,"Điểm TB 17/100, thấp nhất 0",0.9073,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101145,0.9587,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 44",0.9502,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101146,0.0056,,,,,,,,,,,,,
+BBB,2026J,101147,0.9365,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 46",0.9291,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101148,0.9922,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 36",0.1864,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101149,0.9867,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9479,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1033,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,101150,0.2267,low_scores,Điểm bài đánh giá thấp,"Điểm TB 58/100, thấp nhất 43",0.2136,,,,,,,,,
+FFF,2026B,101151,0.0076,,,,,,,,,,,,,
+FFF,2026B,101152,0.0068,,,,,,,,,,,,,
+BBB,2026B,101153,0.0053,,,,,,,,,,,,,
+CCC,2026J,101154,0.0149,,,,,,,,,,,,,
+AAA,2026B,101155,0.0063,,,,,,,,,,,,,
+AAA,2026J,101156,0.0063,,,,,,,,,,,,,
+FFF,2026B,101157,0.1171,low_scores,Điểm bài đánh giá thấp,"Điểm TB 73/100, thấp nhất 55",0.1085,,,,,,,,,
+CCC,2026J,101158,0.0372,,,,,,,,,,,,,
+AAA,2026B,101159,0.9953,low_scores,Điểm bài đánh giá thấp,"Điểm TB 10/100, thấp nhất 10",0.1077,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101160,0.9578,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 25",0.9462,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101161,0.0143,,,,,,,,,,,,,
+AAA,2026J,101162,0.9814,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.942,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 4 ngày hoạt động,0.1153,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0828,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,101163,0.0073,,,,,,,,,,,,,
+EEE,2026J,101164,0.0078,,,,,,,,,,,,,
+BBB,2026J,101165,0.006,,,,,,,,,,,,,
+CCC,2026J,101166,0.9596,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 24",0.9547,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101167,0.0059,,,,,,,,,,,,,
+AAA,2026B,101168,0.009,,,,,,,,,,,,,
+BBB,2026J,101169,0.0371,,,,,,,,,,,,,
+AAA,2026J,101170,0.9119,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 48",0.9037,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0711,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101171,0.9826,,,,,,,,,,,,,Cố vấn học tập trao đổi với học viên để xác định nhu cầu hỗ trợ
+CCC,2026J,101172,0.9775,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 24",0.9676,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101173,0.007,,,,,,,,,,,,,
+CCC,2026J,101174,0.0055,,,,,,,,,,,,,
+AAA,2026B,101175,0.0083,,,,,,,,,,,,,
+CCC,2026J,101176,0.0092,,,,,,,,,,,,,
+BBB,2026J,101177,0.0078,,,,,,,,,,,,,
+AAA,2026B,101178,0.9528,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 28",0.9407,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101179,0.0496,,,,,,,,,,,,,
+CCC,2026J,101180,0.0077,,,,,,,,,,,,,
+DDD,2026B,101181,0.987,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.1476,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101182,0.0116,,,,,,,,,,,,,
+FFF,2026B,101183,0.0056,,,,,,,,,,,,,
+FFF,2026B,101184,0.9906,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 25",0.9828,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101185,0.9891,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9665,low_engagement,Ít tương tác trên hệ thống học tập,13 lượt truy cập trong 4 ngày hoạt động,0.0535,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,101186,0.9799,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 26",0.9732,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101187,0.0056,,,,,,,,,,,,,
+AAA,2026J,101188,0.0093,,,,,,,,,,,,,
+EEE,2026J,101189,0.0099,,,,,,,,,,,,,
+FFF,2026B,101190,0.0078,,,,,,,,,,,,,
+AAA,2026J,101191,0.9961,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.0673,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101192,0.9824,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9657,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.0694,low_engagement,Ít tương tác trên hệ thống học tập,8 lượt truy cập trong 1 ngày hoạt động,0.057,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+AAA,2026J,101193,0.0062,,,,,,,,,,,,,
+DDD,2026B,101194,0.0065,,,,,,,,,,,,,
+FFF,2026B,101195,0.0606,low_scores,Điểm bài đánh giá thấp,"Điểm TB 66/100, thấp nhất 54",0.0509,,,,,,,,,
+AAA,2026B,101196,0.009,,,,,,,,,,,,,
+BBB,2026B,101197,0.0251,,,,,,,,,,,,,
+EEE,2026J,101198,0.9854,few_submissions,Nộp ít bài đánh giá,Đã nộp 0/2 bài đến hạn,0.9384,low_scores,Điểm bài đánh giá thấp,"Điểm TB không có/100, thấp nhất không có",0.1129,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+FFF,2026B,101199,0.0111,,,,,,,,,,,,,
+BBB,2026B,101200,0.0082,,,,,,,,,,,,,
+EEE,2026J,101201,0.0234,,,,,,,,,,,,,
+CCC,2026J,101202,0.9901,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 30",0.9798,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101203,0.0148,,,,,,,,,,,,,
+EEE,2026J,101204,0.7011,low_scores,Điểm bài đánh giá thấp,"Điểm TB 57/100, thấp nhất 52",0.6859,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.2565,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1989,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101205,0.0094,,,,,,,,,,,,,
+AAA,2026B,101207,0.0092,,,,,,,,,,,,,
+DDD,2026B,101208,0.0142,,,,,,,,,,,,,
+FFF,2026B,101209,0.0066,,,,,,,,,,,,,
+FFF,2026B,101210,0.0105,,,,,,,,,,,,,
+EEE,2026J,101211,0.9886,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 20",0.9748,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101212,0.0118,,,,,,,,,,,,,
+BBB,2026J,101213,0.9899,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.2213,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101214,0.0059,,,,,,,,,,,,,
+DDD,2026B,101215,0.0065,,,,,,,,,,,,,
+FFF,2026B,101216,0.0092,,,,,,,,,,,,,
+BBB,2026J,101217,0.9887,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 18",0.9692,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101218,0.0062,,,,,,,,,,,,,
+EEE,2026J,101219,0.0074,,,,,,,,,,,,,
+FFF,2026B,101220,0.9796,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 37",0.9666,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101221,0.007,,,,,,,,,,,,,
+BBB,2026J,101222,0.0071,,,,,,,,,,,,,
+DDD,2026B,101223,0.0127,,,,,,,,,,,,,
+CCC,2026J,101224,0.0135,,,,,,,,,,,,,
+AAA,2026J,101225,0.9816,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 40",0.9699,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101226,0.013,,,,,,,,,,,,,
+CCC,2026J,101227,0.9927,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 19",0.9801,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101228,0.9924,low_scores,Điểm bài đánh giá thấp,"Điểm TB 5/100, thấp nhất 5",0.1517,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101229,0.7259,low_scores,Điểm bài đánh giá thấp,"Điểm TB 55/100, thấp nhất 49",0.7147,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101230,0.009,,,,,,,,,,,,,
+BBB,2026B,101231,0.9812,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 35",0.9735,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101232,0.9908,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 42",0.1171,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101233,0.9942,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 15",0.0574,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101234,0.0158,,,,,,,,,,,,,
+DDD,2026B,101235,0.0155,,,,,,,,,,,,,
+BBB,2026J,101236,0.9863,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 35",0.9778,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101237,0.0079,,,,,,,,,,,,,
+EEE,2026J,101238,0.8822,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 20",0.8679,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101239,0.4039,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 0",0.391,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101241,0.0144,,,,,,,,,,,,,
+BBB,2026B,101242,0.0119,,,,,,,,,,,,,
+EEE,2026J,101243,0.9939,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.0987,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101244,0.0107,,,,,,,,,,,,,
+FFF,2026B,101245,0.01,,,,,,,,,,,,,
+DDD,2026B,101247,0.0098,,,,,,,,,,,,,
+CCC,2026J,101250,0.9863,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.1412,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101251,0.9617,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.2323,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 53",0.1712,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+EEE,2026J,101252,0.9892,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 27",0.977,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101254,0.0064,,,,,,,,,,,,,
+BBB,2026B,101256,0.0095,,,,,,,,,,,,,
+AAA,2026J,101257,0.9836,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 35",0.9726,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101258,0.0136,,,,,,,,,,,,,
+AAA,2026B,101259,0.0268,,,,,,,,,,,,,
+BBB,2026J,101260,0.4045,low_scores,Điểm bài đánh giá thấp,"Điểm TB 62/100, thấp nhất 47",0.3974,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.073,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101261,0.9928,low_scores,Điểm bài đánh giá thấp,"Điểm TB 22/100, thấp nhất 11",0.9847,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101262,0.0114,,,,,,,,,,,,,
+BBB,2026B,101263,0.0078,,,,,,,,,,,,,
+BBB,2026B,101264,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 49",0.092,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101265,0.0157,,,,,,,,,,,,,
+AAA,2026B,101266,0.925,low_scores,Điểm bài đánh giá thấp,"Điểm TB 15/100, thấp nhất 0",0.9141,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.1567,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101267,0.9833,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 29",0.0713,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101268,0.99,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 35",0.9811,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101269,0.0082,,,,,,,,,,,,,
+BBB,2026B,101270,0.0118,,,,,,,,,,,,,
+DDD,2026B,101271,0.4711,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 0",0.4429,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101272,0.0119,,,,,,,,,,,,,
+FFF,2026B,101273,0.9876,low_scores,Điểm bài đánh giá thấp,"Điểm TB 39/100, thấp nhất 38",0.9782,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101275,0.0083,,,,,,,,,,,,,
+AAA,2026J,101276,0.0154,,,,,,,,,,,,,
+DDD,2026B,101278,0.0075,,,,,,,,,,,,,
+BBB,2026J,101279,0.9867,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 36",0.9655,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101280,0.9835,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 29",0.9702,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101281,0.9897,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 26",0.9729,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101283,0.9563,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 32",0.9441,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101285,0.0072,,,,,,,,,,,,,
+CCC,2026J,101286,0.982,low_scores,Điểm bài đánh giá thấp,"Điểm TB 20/100, thấp nhất 5",0.968,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101287,0.9845,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 39",0.977,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101288,0.0096,,,,,,,,,,,,,
+AAA,2026J,101289,0.0081,,,,,,,,,,,,,
+EEE,2026J,101290,0.9842,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 32",0.9739,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101291,0.0106,,,,,,,,,,,,,
+EEE,2026J,101292,0.009,,,,,,,,,,,,,
+AAA,2026J,101293,0.0095,,,,,,,,,,,,,
+AAA,2026J,101294,0.0292,,,,,,,,,,,,,
+EEE,2026J,101296,0.9769,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 25",0.9676,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101297,0.0078,,,,,,,,,,,,,
+AAA,2026B,101298,0.9913,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 36",0.9765,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101299,0.0196,,,,,,,,,,,,,
+CCC,2026J,101300,0.9915,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 40",0.1284,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101301,0.0096,,,,,,,,,,,,,
+BBB,2026B,101303,0.9783,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 32",0.9652,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101304,0.0105,,,,,,,,,,,,,
+DDD,2026B,101305,0.9881,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 25",0.98,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101307,0.0135,,,,,,,,,,,,,
+AAA,2026B,101308,0.0288,,,,,,,,,,,,,
+BBB,2026J,101309,0.9905,low_scores,Điểm bài đánh giá thấp,"Điểm TB 35/100, thấp nhất 34",0.9756,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101310,0.0825,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 55",0.0716,,,,,,,,,
+BBB,2026J,101311,0.0181,,,,,,,,,,,,,
+DDD,2026B,101312,0.9873,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 30",0.9756,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101313,0.0641,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 0",0.0527,,,,,,,,,
+FFF,2026B,101314,0.8198,low_scores,Điểm bài đánh giá thấp,"Điểm TB 54/100, thấp nhất 51",0.8091,study_history,"Lịch sử học tập (học lại, số tín chỉ)","1 lần học lại, 180 tín chỉ",0.1735,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.1562,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101315,0.5217,low_scores,Điểm bài đánh giá thấp,"Điểm TB 57/100, thấp nhất 56",0.5005,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0996,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0698,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101317,0.1346,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 56",0.1255,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0749,,,,,
+AAA,2026J,101318,0.969,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 28",0.956,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101319,0.9567,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 24",0.9382,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101320,0.9915,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.2277,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101321,0.0478,,,,,,,,,,,,,
+FFF,2026B,101322,0.9874,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 27",0.9812,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101323,0.0087,,,,,,,,,,,,,
+EEE,2026J,101324,0.9785,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 45",0.9726,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101325,0.0633,low_scores,Điểm bài đánh giá thấp,"Điểm TB 77/100, thấp nhất 54",0.0536,,,,,,,,,
+AAA,2026J,101326,0.0134,,,,,,,,,,,,,
+AAA,2026J,101327,0.0112,,,,,,,,,,,,,
+BBB,2026J,101328,0.013,,,,,,,,,,,,,
+BBB,2026J,101329,0.0058,,,,,,,,,,,,,
+BBB,2026J,101330,0.2574,low_scores,Điểm bài đánh giá thấp,"Điểm TB 62/100, thấp nhất 57",0.2461,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.1354,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0687,
+BBB,2026B,101331,0.9837,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 23",0.9752,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101332,0.6541,low_scores,Điểm bài đánh giá thấp,"Điểm TB 54/100, thấp nhất 45",0.6427,study_history,"Lịch sử học tập (học lại, số tín chỉ)","0 lần học lại, 180 tín chỉ",0.0611,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101333,0.0248,,,,,,,,,,,,,
+BBB,2026B,101334,0.0069,,,,,,,,,,,,,
+EEE,2026J,101335,0.0122,,,,,,,,,,,,,
+AAA,2026J,101336,0.9519,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 46",0.9361,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101337,0.9722,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 26",0.9661,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101338,0.0256,,,,,,,,,,,,,
+CCC,2026J,101339,0.0052,,,,,,,,,,,,,
+AAA,2026B,101340,0.057,,,,,,,,,,,,,
+BBB,2026B,101341,0.9831,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 42",0.9782,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101342,0.7354,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 44",0.7263,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0657,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101343,0.9941,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.1478,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101345,0.9822,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 43",0.9704,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101346,0.9798,low_scores,Điểm bài đánh giá thấp,"Điểm TB 48/100, thấp nhất 41",0.9689,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101347,0.0102,,,,,,,,,,,,,
+DDD,2026B,101348,0.9871,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 33",0.9528,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101349,0.0107,,,,,,,,,,,,,
+BBB,2026B,101350,0.0082,,,,,,,,,,,,,
+CCC,2026J,101351,0.9824,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 42",0.0578,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101352,0.0072,,,,,,,,,,,,,
+CCC,2026J,101353,0.2956,low_scores,Điểm bài đánh giá thấp,"Điểm TB 63/100, thấp nhất 54",0.2813,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.1538,study_history,"Lịch sử học tập (học lại, số tín chỉ)","0 lần học lại, 180 tín chỉ",0.0764,
+EEE,2026J,101354,0.087,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 61",0.076,,,,,,,,,
+AAA,2026B,101355,0.951,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.3263,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 50",0.0874,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+BBB,2026B,101356,0.9841,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 33",0.9758,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101357,0.01,,,,,,,,,,,,,
+FFF,2026B,101358,0.0095,,,,,,,,,,,,,
+EEE,2026J,101359,0.0123,,,,,,,,,,,,,
+BBB,2026J,101360,0.01,,,,,,,,,,,,,
+AAA,2026J,101361,0.7127,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 51",0.7021,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101362,0.0154,,,,,,,,,,,,,
+FFF,2026B,101363,0.0258,,,,,,,,,,,,,
+FFF,2026B,101364,0.0072,,,,,,,,,,,,,
+BBB,2026J,101365,0.9859,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 15",0.9803,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101366,0.9943,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 36",0.0854,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101367,0.0108,,,,,,,,,,,,,
+DDD,2026B,101368,0.9789,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 27",0.9638,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101369,0.0099,,,,,,,,,,,,,
+DDD,2026B,101370,0.0122,,,,,,,,,,,,,
+CCC,2026J,101371,0.9888,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 23",0.9793,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101372,0.8356,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.8215,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.1372,,,,,Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn nếu có lý do chính đáng
+CCC,2026J,101373,0.9918,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 27",0.97,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101374,0.0193,,,,,,,,,,,,,
+DDD,2026B,101375,0.0076,,,,,,,,,,,,,
+CCC,2026J,101376,0.0302,,,,,,,,,,,,,
+AAA,2026J,101377,0.0154,,,,,,,,,,,,,
+DDD,2026B,101378,0.0119,,,,,,,,,,,,,
+BBB,2026J,101379,0.009,,,,,,,,,,,,,
+AAA,2026B,101380,0.0117,,,,,,,,,,,,,
+EEE,2026J,101381,0.006,,,,,,,,,,,,,
+BBB,2026J,101382,0.973,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 36",0.9646,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101384,0.8945,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 18",0.8673,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101385,0.993,low_scores,Điểm bài đánh giá thấp,"Điểm TB 28/100, thấp nhất 20",0.9863,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101386,0.9929,low_scores,Điểm bài đánh giá thấp,"Điểm TB 33/100, thấp nhất 33",0.1304,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101387,0.0073,,,,,,,,,,,,,
+CCC,2026J,101388,0.9931,low_scores,Điểm bài đánh giá thấp,"Điểm TB 47/100, thấp nhất 38",0.9802,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101389,0.1414,low_scores,Điểm bài đánh giá thấp,"Điểm TB 67/100, thấp nhất 45",0.1349,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0569,,,,,
+EEE,2026J,101390,0.0121,,,,,,,,,,,,,
+BBB,2026J,101391,0.0181,,,,,,,,,,,,,
+BBB,2026B,101392,0.0145,,,,,,,,,,,,,
+BBB,2026B,101393,0.0242,,,,,,,,,,,,,
+DDD,2026B,101394,0.0183,,,,,,,,,,,,,
+CCC,2026J,101395,0.0069,,,,,,,,,,,,,
+BBB,2026B,101396,0.0162,,,,,,,,,,,,,
+AAA,2026J,101397,0.9932,low_scores,Điểm bài đánh giá thấp,"Điểm TB 1/100, thấp nhất 1",0.185,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101398,0.9912,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 35",0.9817,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101399,0.0093,,,,,,,,,,,,,
+DDD,2026B,101400,0.9816,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 29",0.9685,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101401,0.0292,,,,,,,,,,,,,
+AAA,2026B,101402,0.9943,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 32",0.1723,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101403,0.0508,,,,,,,,,,,,,
+DDD,2026B,101404,0.0148,,,,,,,,,,,,,
+FFF,2026B,101405,0.013,,,,,,,,,,,,,
+AAA,2026J,101406,0.0079,,,,,,,,,,,,,
+DDD,2026B,101407,0.0083,,,,,,,,,,,,,
+BBB,2026B,101408,0.9718,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 52",0.2124,few_submissions,Nộp ít bài đánh giá,Đã nộp 1/2 bài đến hạn,0.0779,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101409,0.0073,,,,,,,,,,,,,
+AAA,2026B,101410,0.0086,,,,,,,,,,,,,
+BBB,2026B,101411,0.0111,,,,,,,,,,,,,
+EEE,2026J,101412,0.9911,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 29",0.9824,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101413,0.9867,low_scores,Điểm bài đánh giá thấp,"Điểm TB 52/100, thấp nhất 52",0.2076,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101414,0.9838,low_scores,Điểm bài đánh giá thấp,"Điểm TB 31/100, thấp nhất 9",0.9714,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101415,0.9926,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.0684,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101416,0.016,,,,,,,,,,,,,
+AAA,2026B,101417,0.0082,,,,,,,,,,,,,
+AAA,2026B,101418,0.985,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 38",0.195,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101419,0.021,,,,,,,,,,,,,
+EEE,2026J,101420,0.9846,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 40",0.9743,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101421,0.0128,,,,,,,,,,,,,
+AAA,2026J,101422,0.0153,,,,,,,,,,,,,
+EEE,2026J,101423,0.0092,,,,,,,,,,,,,
+DDD,2026B,101424,0.0252,,,,,,,,,,,,,
+AAA,2026B,101425,0.0668,low_scores,Điểm bài đánh giá thấp,"Điểm TB 70/100, thấp nhất 53",0.0557,,,,,,,,,
+EEE,2026J,101426,0.6913,low_scores,Điểm bài đánh giá thấp,"Điểm TB 57/100, thấp nhất 54",0.6835,study_history,"Lịch sử học tập (học lại, số tín chỉ)","0 lần học lại, 120 tín chỉ",0.0565,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101427,0.8539,low_scores,Điểm bài đánh giá thấp,"Điểm TB 54/100, thấp nhất 48",0.8453,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101428,0.0088,,,,,,,,,,,,,
+FFF,2026B,101429,0.0124,,,,,,,,,,,,,
+CCC,2026J,101430,0.0089,,,,,,,,,,,,,
+FFF,2026B,101431,0.9883,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 36",0.9792,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101432,0.7799,low_scores,Điểm bài đánh giá thấp,"Điểm TB 50/100, thấp nhất 49",0.7676,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0891,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101433,0.0166,,,,,,,,,,,,,
+AAA,2026B,101434,0.9694,low_scores,Điểm bài đánh giá thấp,"Điểm TB 20/100, thấp nhất 0",0.957,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101435,0.9559,low_scores,Điểm bài đánh giá thấp,"Điểm TB 30/100, thấp nhất 16",0.9388,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101436,0.0067,,,,,,,,,,,,,
+AAA,2026J,101437,0.9831,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 41",0.9753,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101438,0.0083,,,,,,,,,,,,,
+DDD,2026B,101439,0.993,low_scores,Điểm bài đánh giá thấp,"Điểm TB 40/100, thấp nhất 35",0.9769,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101440,0.0117,,,,,,,,,,,,,
+DDD,2026B,101441,0.0099,,,,,,,,,,,,,
+EEE,2026J,101442,0.9849,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 18",0.9754,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101443,0.9818,low_scores,Điểm bài đánh giá thấp,"Điểm TB 46/100, thấp nhất 46",0.9725,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101444,0.0129,,,,,,,,,,,,,
+AAA,2026J,101445,0.0946,low_scores,Điểm bài đánh giá thấp,"Điểm TB 66/100, thấp nhất 51",0.0847,demographics,Đặc điểm nhân khẩu học,Theo hồ sơ nhân khẩu học,0.0567,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0536,
+CCC,2026J,101446,0.0464,,,,,,,,,,,,,
+BBB,2026J,101447,0.0132,,,,,,,,,,,,,
+AAA,2026J,101448,0.0087,,,,,,,,,,,,,
+DDD,2026B,101449,0.9706,low_scores,Điểm bài đánh giá thấp,"Điểm TB 37/100, thấp nhất 28",0.9546,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101450,0.9562,low_scores,Điểm bài đánh giá thấp,"Điểm TB 53/100, thấp nhất 49",0.934,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101451,0.9756,low_scores,Điểm bài đánh giá thấp,"Điểm TB 38/100, thấp nhất 34",0.9683,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101452,0.0292,,,,,,,,,,,,,
+BBB,2026J,101454,0.005,,,,,,,,,,,,,
+AAA,2026B,101455,0.0095,,,,,,,,,,,,,
+EEE,2026J,101456,0.033,,,,,,,,,,,,,
+AAA,2026J,101457,0.0098,,,,,,,,,,,,,
+EEE,2026J,101458,0.0106,,,,,,,,,,,,,
+EEE,2026J,101459,0.0094,,,,,,,,,,,,,
+AAA,2026B,101460,0.0074,,,,,,,,,,,,,
+EEE,2026J,101461,0.0114,,,,,,,,,,,,,
+AAA,2026J,101463,0.0127,,,,,,,,,,,,,
+BBB,2026J,101464,0.0136,,,,,,,,,,,,,
+CCC,2026J,101465,0.016,,,,,,,,,,,,,
+BBB,2026J,101466,0.989,low_scores,Điểm bài đánh giá thấp,"Điểm TB 26/100, thấp nhất 26",0.2904,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101467,0.9839,low_scores,Điểm bài đánh giá thấp,"Điểm TB 42/100, thấp nhất 38",0.964,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101468,0.9909,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 34",0.1884,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+FFF,2026B,101469,0.9951,low_scores,Điểm bài đánh giá thấp,"Điểm TB 36/100, thấp nhất 36",0.1177,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026J,101470,0.005,,,,,,,,,,,,,
+DDD,2026B,101471,0.986,low_scores,Điểm bài đánh giá thấp,"Điểm TB 43/100, thấp nhất 38",0.9683,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101472,0.018,,,,,,,,,,,,,
+BBB,2026B,101473,0.0112,,,,,,,,,,,,,
+DDD,2026B,101474,0.9936,low_scores,Điểm bài đánh giá thấp,"Điểm TB 29/100, thấp nhất 29",0.1021,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026J,101475,0.0096,,,,,,,,,,,,,
+DDD,2026B,101476,0.9927,low_scores,Điểm bài đánh giá thấp,"Điểm TB 34/100, thấp nhất 34",0.0878,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101477,0.019,,,,,,,,,,,,,
+FFF,2026B,101478,0.0156,,,,,,,,,,,,,
+DDD,2026B,101479,0.1482,low_scores,Điểm bài đánh giá thấp,"Điểm TB 75/100, thấp nhất 56",0.1337,low_engagement,Ít tương tác trên hệ thống học tập,0 lượt truy cập trong 0 ngày hoạt động,0.0954,course,Đặc thù học phần,Học phần DDD,0.0685,
+BBB,2026J,101480,0.0098,,,,,,,,,,,,,
+EEE,2026J,101481,0.0174,,,,,,,,,,,,,
+FFF,2026B,101482,0.986,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 41",0.9764,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101483,0.9741,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 38",0.957,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+DDD,2026B,101484,0.1055,low_scores,Điểm bài đánh giá thấp,"Điểm TB 64/100, thấp nhất 54",0.0861,,,,,,,,,
+EEE,2026J,101485,0.9934,low_scores,Điểm bài đánh giá thấp,"Điểm TB 41/100, thấp nhất 41",0.1019,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101486,0.0063,,,,,,,,,,,,,
+AAA,2026B,101487,0.021,,,,,,,,,,,,,
+EEE,2026J,101488,0.0161,,,,,,,,,,,,,
+DDD,2026B,101489,0.9912,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 32",0.0716,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101490,0.9786,low_scores,Điểm bài đánh giá thấp,"Điểm TB 27/100, thấp nhất 25",0.9711,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101491,0.0111,,,,,,,,,,,,,
+AAA,2026B,101492,0.0131,,,,,,,,,,,,,
+BBB,2026B,101493,0.9806,low_scores,Điểm bài đánh giá thấp,"Điểm TB 49/100, thấp nhất 36",0.9695,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+AAA,2026B,101494,0.1165,low_scores,Điểm bài đánh giá thấp,"Điểm TB 67/100, thấp nhất 46",0.1059,,,,,,,,,
+DDD,2026B,101496,0.9919,low_scores,Điểm bài đánh giá thấp,"Điểm TB 44/100, thấp nhất 44",0.0954,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+CCC,2026J,101497,0.9546,low_scores,Điểm bài đánh giá thấp,"Điểm TB 45/100, thấp nhất 42",0.9419,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+EEE,2026J,101498,0.9296,low_scores,Điểm bài đánh giá thấp,"Điểm TB 51/100, thấp nhất 50",0.9222,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"
+BBB,2026B,101499,0.9881,low_scores,Điểm bài đánh giá thấp,"Điểm TB 32/100, thấp nhất 30",0.9812,,,,,,,,,"Phụ đạo, ôn tập lại nội dung của các bài đánh giá điểm thấp"

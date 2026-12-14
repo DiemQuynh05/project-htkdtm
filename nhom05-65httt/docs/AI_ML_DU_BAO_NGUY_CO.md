@@ -123,6 +123,27 @@ Học viên trong dữ liệu đều đã có kết quả cuối khóa, và mô 
 
 Mức Medium chỉ có 13 học viên vì dữ liệu mô phỏng gần như tách bạch hai nhóm (xem mục 8). Nhóm không ép chia mức theo phân vị, vì như vậy sẽ tạo ra một nhóm "trung bình" không phản ánh xác suất thật.
 
+### 6.3. Lý do cảnh báo và gợi ý can thiệp ([explain_risk.py](../src/ml/explain_risk.py))
+
+Mỗi học viên trong phạm vi mô hình có tối đa 3 lý do, xuất ra `data/processed/ml/student_risk_explanations.csv` (1.480 dòng).
+
+- **Cách tính (ablation theo nhóm đặc trưng):** đặc trưng được gom thành 8 nhóm (điểm thấp, nộp ít bài, nộp trễ, ít tương tác, ngừng truy cập sớm, lịch sử học tập, nhân khẩu học, học phần). Đóng góp của một nhóm = xác suất nguy cơ thật − xác suất khi thay nhóm đó bằng hồ sơ của một học viên hoàn thành điển hình (trung vị/mode của học viên hoàn thành trong tập huấn luyện của fold).
+- **Nhất quán với dự báo:** mỗi học viên được giải thích bằng đúng mô hình fold đã sinh xác suất out-of-fold của họ; xác suất tái tạo khớp hoàn toàn với `risk_probability` (sai lệch tối đa 0).
+- **Ngưỡng:** chỉ coi là lý do nếu nhóm làm tăng xác suất ít nhất 5 điểm %.
+- **Gợi ý can thiệp:** chỉ cho học viên High/Medium, lấy theo lý do hành vi học tập quan trọng nhất (ví dụ điểm thấp → phụ đạo; nộp ít bài → nhắc nộp, xem xét gia hạn). Lý do không thay đổi được (nhân khẩu học, học phần) không sinh gợi ý riêng; khi đó dùng gợi ý chung "cố vấn học tập trao đổi với học viên".
+
+Kết quả trên 610 học viên High/Medium:
+
+| Lý do chính | Số học viên | Gợi ý can thiệp |
+| :--- | :-: | :--- |
+| Điểm bài đánh giá thấp | 522 | Phụ đạo, ôn tập lại nội dung các bài đánh giá điểm thấp |
+| Nộp ít bài đánh giá | 83 | Liên hệ nhắc nộp bài còn thiếu; xem xét gia hạn |
+| Không có lý do nổi bật | 5 | Cố vấn học tập trao đổi với học viên |
+
+487 học viên chỉ có 1 lý do, 79 có 2 và 39 có 3. Kết quả phản ánh dữ liệu mô phỏng (điểm số được sinh theo `final_result`).
+
+**Lưu ý:** lý do là tương quan mà mô hình học được, không phải quan hệ nhân quả. Gợi ý can thiệp cần cố vấn học tập xác nhận trước khi áp dụng.
+
 ## 7. Tích hợp hệ thống
 
 | Thành phần | Nội dung |
@@ -130,7 +151,8 @@ Mức Medium chỉ có 13 học viên vì dữ liệu mô phỏng gần như tá
 | Data Warehouse | Bảng `dw.fact_risk_prediction` định nghĩa trong [dw_star_schema.sql](../src/database/dw_star_schema.sql). [dw_ml_risk_predictions.sql](../src/database/dw_ml_risk_predictions.sql) tạo view `dw.v_bi_ml_risk_predictions` (dự báo kèm kết quả thực tế để đối chiếu) và `dw.v_bi_ml_risk_summary` (phân bố mức nguy cơ theo học phần); tệp này chỉ tạo view, chạy lại không xóa dữ liệu |
 | Danh sách cảnh báo sớm | `dw.v_bi_high_risk_students` và các cột `high/medium/low_risk_students` của `dw.v_bi_academic_kpi` ([dw_views_academic.sql](../src/database/dw_views_academic.sql)) lấy mức nguy cơ từ mô hình ML (phiên bản mới nhất), không lấy từ `fact_ket_qua_hoc_tap.risk_level` vì cột đó gán từ `final_result` cuối khóa. Lượt học chưa có dự báo hiển thị `Not Predicted` |
 | ETL | [etl_warehouse.py](../src/database/etl_warehouse.py): hàm `load_risk_predictions_to_dw()` chạy ở cuối pipeline |
-| Backend Django | `GET /api/ml/risk-predictions/?level=High&module=AAA&limit=100` và `GET /api/ml/risk-model-report/` (yêu cầu đăng nhập). Thẻ "Học viên nguy cơ cao" ở trang chủ đếm theo dự báo ML |
+| Backend Django | `GET /api/ml/risk-predictions/?level=High&module=AAA&limit=100` (kèm các cột `reason_*` và `suggested_action` nếu đã chạy `explain_risk.py`) và `GET /api/ml/risk-model-report/` (yêu cầu đăng nhập). Thẻ "Học viên nguy cơ cao" ở trang chủ đếm theo dự báo ML |
+| Trang web Dự báo nguy cơ (`/dashboard/du-bao-nguy-co/`) | Thẻ tổng quan 4 mức nguy cơ (bấm để lọc); khung "Vì sao học viên bị cảnh báo?" (lý do chính và gợi ý can thiệp, bấm để lọc); khung "Mô hình đáng tin đến đâu?" (recall, precision, F1, ROC-AUC diễn giải bằng lời, cảnh báo về dữ liệu mô phỏng, phần "Chi tiết kỹ thuật" thu gọn gồm ma trận nhầm lẫn, early-warning curve, hiệu chỉnh xác suất); bảng học viên có cột "Lý do chính", bấm vào dòng để xem toàn bộ lý do và gợi ý can thiệp. CSS riêng trong `static/css/ml_risk.css` |
 | Superset (Dashboard 1) | Dataset `v_bi_ml_risk_predictions`, `v_bi_ml_risk_summary`. Biểu đồ: KPI số lượt học nguy cơ cao (ML), donut phân bố mức nguy cơ, cột chồng mức nguy cơ theo học phần, cột đối chiếu dự báo với kết quả thực tế. Bảng cảnh báo sớm lọc `High`/`Medium` và sắp theo xác suất |
 
 Kiểm thử:
@@ -148,13 +170,41 @@ Thứ tự chạy:
 python src/data_pipeline/run_pipeline.py     # dữ liệu sạch
 python src/ml/train_risk_model.py            # huấn luyện + đánh giá
 python src/ml/predict_risk.py                # dự báo
+python src/ml/explain_risk.py                # lý do cảnh báo + gợi ý can thiệp
 python src/database/etl_warehouse.py         # nạp DW + views
 ```
 
 ## 8. Hạn chế
 
-1. **Dữ liệu OULAD hiện là dữ liệu mô phỏng** (`src/data_pipeline/collect_data.py`). Khi sinh dữ liệu, điểm số và số click đã được gán theo `final_result` (Pass/Distinction quanh 78 điểm, Fail/Withdrawn quanh 38 điểm; Withdrawn có 0–8 click). Vì vậy F1 ≈ 0.98 phản ánh cách sinh dữ liệu, **không** phản ánh hiệu năng trên dữ liệu thật. Trên OULAD gốc (Open University), mức hiệu năng thực tế thường thấp hơn đáng kể.
+1. **Dữ liệu OULAD trong hệ thống là dữ liệu mô phỏng** (`src/data_pipeline/collect_data.py`). Khi sinh dữ liệu, điểm số và số click đã được gán theo `final_result` (Pass/Distinction quanh 78 điểm, Fail/Withdrawn quanh 38 điểm; Withdrawn có 0–8 click). Vì vậy F1 ≈ 0.98 phản ánh cách sinh dữ liệu, **không** phản ánh hiệu năng thật. Trên OULAD gốc, F1 tại ngày 90 chỉ đạt 0,718 (mục 9).
 2. 1.520/3.000 học viên chưa có dữ liệu hành vi đến ngày 90 nên không được dự báo.
-3. Hướng tiếp theo: thay bằng OULAD gốc (tải từ analyse.kmi.open.ac.uk) và chạy lại toàn bộ pipeline; thử XGBoost (`pip install xgboost`; script tự động đưa vào so sánh).
+3. Trên dữ liệu thật, chỉ tiêu F1 ≥ 0,75 chỉ đạt từ ngày 120 trở đi; tại ngày 90 cần chấp nhận F1 ≈ 0,72 hoặc bổ sung đặc trưng.
+4. Hướng tiếp theo: thêm đặc trưng xu hướng theo tuần (click và điểm tăng/giảm), số ngày kể từ lần truy cập cuối; thử XGBoost (`pip install xgboost`; script tự động đưa vào so sánh).
+
+## 9. Thí nghiệm trên OULAD gốc ([real_oulad_experiment.py](../src/ml/experiments/real_oulad_experiment.py))
+
+Mục đích: có con số hiệu năng trung thực, vì dữ liệu mô phỏng cho F1 quá cao. Thí nghiệm dùng đúng đặc trưng, cách chọn mô hình, chọn ngưỡng và hiệu chỉnh xác suất của mô hình đang triển khai. Thí nghiệm **không** thay mô hình, file dự báo hay Data Warehouse.
+
+- **Dữ liệu:** OULAD gốc (Kuzilek et al., 2017; CC BY 4.0; UCI ML Repository id 349), 32.593 lượt đăng ký, 10,6 triệu bản ghi VLE. Dữ liệu (khoảng 450 MB) không đưa vào repo; cách tải ghi ở đầu script.
+- **Khác biệt xử lý:** `activity_type` ghép từ `vle.csv`; học viên đã hủy đăng ký trước hoặc đúng ngày dự báo bị loại (tại thời điểm đó nhà trường đã biết họ rút, giữ lại sẽ làm kết quả đẹp giả).
+- **Kết quả:** `src/ml/reports/real_oulad/real_oulad_summary.csv` và `real_oulad_evaluation.json`.
+
+| Ngày dự báo | Học viên trong phạm vi | Tỷ lệ không hoàn thành | Mô hình tốt nhất | F1 | Precision | Recall | ROC-AUC | Brier | F1 luật đơn giản* | Đạt F1 ≥ 0,75 |
+| :-: | :-: | :-: | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 30 | 26.741 | 42,9% | HistGradientBoosting + isotonic | 0,684 | 0,594 | 0,808 | 0,788 | 0,182 | 0,444 | Không |
+| 60 | 25.879 | 40,6% | HistGradientBoosting + sigmoid | 0,700 | 0,680 | 0,720 | 0,829 | 0,161 | 0,383 | Không |
+| **90** | **25.130** | **38,8%** | **HistGradientBoosting + sigmoid** | **0,718** | **0,682** | **0,757** | **0,852** | **0,146** | **0,396** | **Không** |
+| 120 | 24.375 | 36,9% | RandomForest + isotonic | 0,758 | 0,747 | 0,769 | 0,888 | 0,123 | 0,437 | Có |
+
+\* Luật đơn giản: nguy cơ nếu nộp dưới 50% số bài đến hạn hoặc điểm TB dưới 40.
+
+So với dữ liệu mô phỏng tại ngày 90 (F1 0,980; ROC-AUC 0,999), trên dữ liệu thật:
+
+1. **F1 giảm còn 0,718**, chưa đạt chỉ tiêu 0,75. Ma trận nhầm lẫn trên 5.026 học viên test: bắt đúng 1.477 ca, bỏ sót 474, báo nhầm 688.
+2. **Mô hình vẫn có giá trị:** F1 gần gấp đôi luật đơn giản (0,396). Luật đơn giản có precision cao (0,861) nhưng chỉ bắt được 26% ca thật.
+3. **Ba mô hình gần như ngang nhau** (F1 test 0,716–0,719). Giới hạn nằm ở đặc trưng, không phải ở thuật toán.
+4. **Hiệu chỉnh xác suất vẫn có ích:** sigmoid giảm Brier từ 0,153 xuống 0,146 và log-loss từ 0,466 xuống 0,449.
+5. **Tỷ lệ phát hiện theo kết quả thực tế (ngày 90):** Fail 78%, Withdrawn 70%; nhưng 27% học viên Pass cũng bị cảnh báo. Giảng viên cần coi đây là danh sách cần kiểm tra, không phải kết luận.
+6. **Cảnh báo càng muộn càng chính xác:** F1 tăng từ 0,684 (ngày 30) lên 0,758 (ngày 120). Nhà trường phải đánh đổi giữa cảnh báo sớm và độ chính xác.
 
 Đã khắc phục: dự báo in-sample (nay là out-of-fold, mục 6.1); xác suất chưa hiệu chỉnh và mức Medium trống (nay hiệu chỉnh sigmoid, mục 5.2); phạm vi mô hình từng xét log của cả khóa, nay chỉ xét dữ liệu đến ngày 90 (20 học viên chỉ có hoạt động sau ngày 90 chuyển sang Insufficient Data).

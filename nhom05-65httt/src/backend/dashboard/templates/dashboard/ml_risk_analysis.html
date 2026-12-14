@@ -5,16 +5,84 @@
 {% block content %}
 <div
     id="ml-risk-dashboard"
-    data-predictions-url="{% url 'api_risk_predictions' %}">
+    data-predictions-url="{% url 'api_risk_predictions' %}"
+    data-report-url="{% url 'api_risk_model_report' %}">
     <div id="ml-prediction-error" class="ml-alert" role="alert" hidden></div>
     <div id="ml-loading-status" class="ml-loading" role="status">Đang tải kết quả dự báo…</div>
+
+    <section class="ml-level-cards" aria-label="Tổng quan mức nguy cơ">
+        <button type="button" class="ml-level-card high" data-level="High">
+            <span class="ml-level-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <span class="ml-level-text"><span>Nguy cơ cao</span><strong id="ml-count-High">—</strong><small id="ml-share-High">&nbsp;</small></span>
+        </button>
+        <button type="button" class="ml-level-card medium" data-level="Medium">
+            <span class="ml-level-icon"><i class="fa-solid fa-circle-exclamation"></i></span>
+            <span class="ml-level-text"><span>Nguy cơ trung bình</span><strong id="ml-count-Medium">—</strong><small id="ml-share-Medium">&nbsp;</small></span>
+        </button>
+        <button type="button" class="ml-level-card low" data-level="Low">
+            <span class="ml-level-icon"><i class="fa-solid fa-circle-check"></i></span>
+            <span class="ml-level-text"><span>Nguy cơ thấp</span><strong id="ml-count-Low">—</strong><small id="ml-share-Low">&nbsp;</small></span>
+        </button>
+        <button type="button" class="ml-level-card unknown" data-level="Insufficient Data">
+            <span class="ml-level-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+            <span class="ml-level-text"><span>Chưa đủ dữ liệu</span><strong id="ml-count-Insufficient Data">—</strong><small id="ml-share-Insufficient Data">&nbsp;</small></span>
+        </button>
+    </section>
+
+    <div class="ml-insight-grid">
+        <section class="ml-panel ml-reasons-panel">
+            <div class="ml-panel-heading">
+                <div>
+                    <span class="eyebrow">NGUYÊN NHÂN CẢNH BÁO</span>
+                    <h3>Vì sao học viên bị cảnh báo?</h3>
+                    <p>Lý do chính của học viên nguy cơ cao và trung bình. Bấm vào một lý do để lọc danh sách.</p>
+                </div>
+            </div>
+            <div id="ml-reason-summary" class="ml-reason-list"><p class="ml-muted">Đang tải…</p></div>
+            <p class="ml-note"><i class="fa-solid fa-circle-info"></i> Lý do là yếu tố làm mô hình đánh giá nguy cơ cao hơn so với một học viên hoàn thành điển hình. Đây là tương quan, không phải quan hệ nhân quả; cố vấn học tập cần xác nhận trước khi can thiệp.</p>
+        </section>
+
+        <section class="ml-panel ml-quality-panel">
+            <div class="ml-panel-heading">
+                <div>
+                    <span class="eyebrow">CHẤT LƯỢNG MÔ HÌNH</span>
+                    <h3>Mô hình đáng tin đến đâu?</h3>
+                    <p id="ml-model-meta">Đang tải báo cáo đánh giá…</p>
+                </div>
+            </div>
+            <div id="ml-report-error" class="ml-alert" role="alert" hidden></div>
+            <div id="ml-trust-tiles" class="ml-trust-tiles"></div>
+            <div id="ml-data-warning" class="ml-warning" hidden></div>
+            <details class="ml-tech">
+                <summary>Chi tiết kỹ thuật</summary>
+                <div class="ml-tech-body">
+                    <div>
+                        <h4 class="ml-subheading">Kết quả trên tập kiểm thử</h4>
+                        <div id="ml-confusion" class="ml-confusion-grid"></div>
+                    </div>
+                    <div>
+                        <h4 class="ml-subheading">Cảnh báo càng sớm, độ chính xác (F1) càng thấp</h4>
+                        <div id="ml-early-warning" class="ml-bars"></div>
+                    </div>
+                    <div>
+                        <h4 class="ml-subheading">Hiệu chỉnh xác suất</h4>
+                        <table class="ml-table ml-compact-table">
+                            <thead><tr><th>Phương pháp</th><th>Brier</th><th>Log-loss</th><th>F1</th></tr></thead>
+                            <tbody id="ml-calibration-rows"><tr><td colspan="4" class="ml-muted">—</td></tr></tbody>
+                        </table>
+                    </div>
+                    <p class="ml-note" id="ml-data-note"></p>
+                </div>
+            </details>
+        </section>
+    </div>
 
     <section class="ml-panel ml-predictions-panel">
         <div class="ml-panel-heading">
             <div>
                 <span class="eyebrow">DANH SÁCH CẢNH BÁO</span>
                 <h3>Dự báo theo học viên</h3>
-                <p>Xác suất được sắp xếp từ cao xuống thấp; dữ liệu được lọc ngay trên trang.</p>
+                <p>Xác suất được sắp xếp từ cao xuống thấp. Bấm vào một dòng để xem lý do và gợi ý can thiệp.</p>
             </div>
         </div>
         <div class="ml-filters">
@@ -31,6 +99,10 @@
             <label>
                 <span>Học phần</span>
                 <select id="ml-module-filter"><option value="">Tất cả học phần</option></select>
+            </label>
+            <label>
+                <span>Lý do chính</span>
+                <select id="ml-reason-filter"><option value="">Tất cả lý do</option></select>
             </label>
             <label class="ml-search-field">
                 <span>Tìm mã học viên</span>
@@ -51,9 +123,11 @@
                         <th>Bài nộp</th>
                         <th>Điểm trung bình</th>
                         <th>Lượt tương tác</th>
+                        <th>Lý do chính</th>
+                        <th aria-label="Mở chi tiết"></th>
                     </tr>
                 </thead>
-                <tbody id="ml-prediction-rows"><tr><td colspan="9" class="ml-muted">Đang tải dự báo…</td></tr></tbody>
+                <tbody id="ml-prediction-rows"><tr><td colspan="11" class="ml-muted">Đang tải dự báo…</td></tr></tbody>
             </table>
         </div>
         <div class="ml-pagination">
@@ -64,4 +138,5 @@
     </section>
 </div>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'js/ml_risk.js' %}?v=5"></script>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ml_risk.css' %}?v=2">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/ml_risk.js' %}?v=8"></script>{% endblock %}

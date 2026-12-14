@@ -1,0 +1,116 @@
+/* Trang Dự báo nguy cơ ML: thẻ tổng quan, nguyên nhân cảnh báo, độ tin cậy mô hình, chi tiết học viên */
+
+/* ---- Thẻ tổng quan mức nguy cơ ---- */
+.ml-level-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 4px 0 16px; }
+.ml-level-card {
+    display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid #e8ecf3; border-radius: 14px;
+    background: #fff; box-shadow: 0 4px 14px rgba(23,43,77,.035); font: inherit; text-align: left; cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.ml-level-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(23,43,77,.07); }
+.ml-level-card.active { border-color: currentColor; box-shadow: 0 0 0 2px currentColor inset; }
+.ml-level-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 12px; font-size: 18px; }
+.ml-level-text { display: grid; gap: 2px; }
+.ml-level-text span { color: #6b7587; font-size: 12px; font-weight: 600; }
+.ml-level-text strong { color: #162033; font-size: 24px; line-height: 1.15; }
+.ml-level-text small { color: #8a94a5; font-size: 11px; }
+.ml-level-card.high { color: #c94343; }
+.ml-level-card.high .ml-level-icon { background: #fff0ef; }
+.ml-level-card.medium { color: #b67a17; }
+.ml-level-card.medium .ml-level-icon { background: #fff6e8; }
+.ml-level-card.low { color: #178356; }
+.ml-level-card.low .ml-level-icon { background: #eaf8f0; }
+.ml-level-card.unknown { color: #667287; }
+.ml-level-card.unknown .ml-level-icon { background: #eef1f5; }
+
+/* ---- Hai khung: nguyên nhân + độ tin cậy ---- */
+.ml-insight-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 16px; margin-bottom: 16px; }
+.ml-insight-grid .ml-panel-heading h3 { font-size: 16px; }
+.ml-insight-grid .ml-panel-heading p { font-size: 12px; }
+.ml-note { display: flex; gap: 8px; margin: 14px 0 0; color: #7d899d; font-size: 11px; line-height: 1.55; }
+.ml-note i { margin-top: 2px; color: #0069ba; }
+
+.ml-reason-list { display: grid; gap: 10px; }
+.ml-reason-item {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%;
+    padding: 12px 14px; border: 1px solid #e8ecf3; border-radius: 12px; background: #fff; font: inherit; text-align: left; cursor: pointer;
+}
+.ml-reason-item:hover { border-color: #b9cbe6; background: #fafcff; }
+.ml-reason-item.active { border-color: #0069ba; background: #f2f8fd; }
+.ml-reason-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #e8f2fb; color: #0069ba; font-size: 16px; }
+.ml-reason-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ml-reason-head strong { color: #1d2b43; font-size: 13px; }
+.ml-reason-head span { color: #000080; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ml-reason-head small { color: #8a94a5; font-size: 11px; font-weight: 500; }
+.ml-reason-bar { height: 6px; margin: 7px 0; border-radius: 999px; background: #eef1f5; overflow: hidden; }
+.ml-reason-bar div { height: 100%; border-radius: 999px; background: #0069ba; }
+.ml-reason-action { color: #4c5d78; font-size: 11.5px; line-height: 1.45; }
+.ml-reason-action i { margin-right: 5px; color: #1fba00; }
+
+/* ---- Độ tin cậy ---- */
+.ml-trust-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ml-trust-tile { padding: 12px 14px; border: 1px solid #e8ecf3; border-radius: 12px; background: #f9fbfe; }
+.ml-trust-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ml-trust-top span { color: #4c5d78; font-size: 12px; font-weight: 600; }
+.ml-trust-top span small { display: block; color: #9aa4b5; font-size: 10px; font-weight: 500; }
+.ml-trust-top strong { color: #000080; font-size: 20px; }
+.ml-trust-meter { height: 6px; margin: 8px 0 6px; border-radius: 999px; background: #e6ebf2; overflow: hidden; }
+.ml-trust-meter div { height: 100%; border-radius: 999px; background: #0069ba; }
+.ml-trust-meter.good div { background: #1fba00; }
+.ml-trust-tile p { margin: 0; color: #7d899d; font-size: 11px; line-height: 1.45; }
+.ml-warning { display: flex; gap: 9px; margin-top: 12px; padding: 10px 12px; border: 1px solid #f3dfb8; border-radius: 10px; background: #fffaf0; color: #8a5a0b; font-size: 11.5px; line-height: 1.5; }
+.ml-warning[hidden] { display: none; }
+.ml-warning i { margin-top: 2px; }
+
+.ml-tech { margin-top: 12px; border-top: 1px solid #eef1f5; padding-top: 10px; }
+.ml-tech summary { color: #0069ba; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ml-tech-body { display: grid; gap: 16px; margin-top: 12px; }
+.ml-subheading { margin: 0 0 8px; color: #1d2b43; font-size: 12px; font-weight: 700; }
+.ml-confusion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ml-confusion-cell { padding: 10px 12px; border-radius: 10px; font-size: 11px; line-height: 1.4; }
+.ml-confusion-cell strong { display: block; font-size: 18px; }
+.ml-confusion-cell.ok { background: #eef9eb; color: #2b6e1f; }
+.ml-confusion-cell.bad { background: #fff3f2; color: #a63b3b; }
+.ml-bars { display: grid; gap: 7px; }
+.ml-bar-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) 44px; align-items: center; gap: 10px; color: #566277; font-size: 11px; }
+.ml-bar-track { height: 10px; border-radius: 999px; background: #eef1f5; overflow: hidden; }
+.ml-bar-fill { height: 100%; border-radius: 999px; background: #0069ba; }
+.ml-bar-row.selected { color: #1d2b43; font-weight: 700; }
+.ml-bar-row.selected .ml-bar-fill { background: #1fba00; }
+.ml-bar-row > span:last-child { text-align: right; }
+.ml-compact-table td, .ml-compact-table th { padding: 8px 10px; font-size: 11px; }
+
+/* ---- Bảng học viên ---- */
+.ml-prediction-table td { font-size: 11px; }
+.ml-prediction-table tbody tr.ml-row { cursor: pointer; }
+.ml-prediction-table tbody tr.ml-row:hover td { background: #f8fafd; }
+.ml-prediction-table tbody tr.ml-row.open td { background: #f2f8fd; border-bottom-color: transparent; }
+.ml-prob { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+.ml-prob-track { flex: 0 0 56px; height: 6px; border-radius: 999px; background: #eef1f5; overflow: hidden; }
+.ml-prob-track div { height: 100%; border-radius: 999px; }
+.ml-prob-track.high div { background: #d65252; }
+.ml-prob-track.medium div { background: #e0a134; }
+.ml-prob-track.low div { background: #2fae6f; }
+.ml-reason-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: #e8f2fb; color: #0069ba; font-size: 10.5px; font-weight: 600; }
+.ml-reason-chip.more { margin-left: 4px; background: #eef1f5; color: #667287; }
+.ml-expand { color: #9aa4b5; text-align: center; }
+.ml-row.open .ml-expand i { transform: rotate(180deg); color: #0069ba; }
+.ml-detail-row td { padding: 0 11px 14px !important; background: #f2f8fd; white-space: normal; }
+.ml-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid #dbe7f4; }
+.ml-detail h5 { margin: 0 0 10px; color: #1d2b43; font-size: 12px; }
+.ml-detail-reason { display: grid; grid-template-columns: 22px minmax(0, 1fr) 150px; gap: 10px; align-items: center; padding: 6px 0; font-size: 11.5px; color: #4c5d78; }
+.ml-detail-reason i { color: #0069ba; text-align: center; }
+.ml-detail-reason strong { display: block; color: #1d2b43; }
+.ml-impact { display: grid; gap: 4px; font-size: 10.5px; color: #7d899d; }
+.ml-impact .ml-bar-track { height: 7px; }
+.ml-action-box { padding: 12px 14px; border-radius: 10px; background: #effaeb; color: #23561a; font-size: 12px; line-height: 1.5; }
+.ml-action-box h5 { color: #1c6b10; }
+.ml-action-box i { margin-right: 6px; }
+
+@media (max-width: 1200px) {
+    .ml-insight-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+    .ml-level-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ml-detail { grid-template-columns: 1fr; }
+}

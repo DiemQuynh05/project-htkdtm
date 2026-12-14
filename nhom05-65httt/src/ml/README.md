@@ -9,6 +9,8 @@ Phụ trách: Nguyễn Anh Quân (2351160541). Tài liệu chi tiết: [docs/AI_
 | `features.py` | Tạo đặc trưng từ `data/processed/oulad/` theo mốc ngày `cutoff_day` |
 | `train_risk_model.py` | Huấn luyện, so sánh, chọn mô hình, hiệu chỉnh xác suất (calibration), đánh giá, lưu model và báo cáo |
 | `predict_risk.py` | Chấm điểm toàn bộ học viên (mặc định out-of-fold), xuất `data/processed/ml/student_risk_predictions.csv` |
+| `explain_risk.py` | Lý do cảnh báo (tối đa 3 nhóm đặc trưng) và gợi ý can thiệp cho từng học viên, xuất `data/processed/ml/student_risk_explanations.csv` |
+| `experiments/real_oulad_experiment.py` | Chạy lại toàn bộ đánh giá trên OULAD gốc (tải riêng), kết quả trong `reports/real_oulad/` |
 | `tests/` | Kiểm thử pytest: chống rò rỉ, phân mức, out-of-fold, cột đầu ra, calibration |
 | `models/` | `risk_model.joblib` + `model_metadata.json` |
 | `reports/` | `model_evaluation.json`, `model_comparison.csv`, `early_warning_curve.csv`, `feature_importance.csv` |
@@ -22,6 +24,7 @@ pip install -r src/ml/requirements.txt
 python src/ml/train_risk_model.py            # mặc định cutoff = ngày 90
 python src/ml/predict_risk.py                # out-of-fold cho học viên đã có kết quả
 # python src/ml/predict_risk.py --mode deploy  # chấm điểm khóa mới bằng mô hình triển khai
+python src/ml/explain_risk.py                # lý do cảnh báo + gợi ý can thiệp
 python -m pytest src/ml/tests -v
 python src/database/etl_warehouse.py         # nạp dự báo vào dw.fact_risk_prediction (cần PostgreSQL)
 ```
@@ -30,7 +33,7 @@ Tham số: `--cutoff 60` để huấn luyện mô hình cảnh báo sớm hơn; 
 
 `risk_model.joblib` phụ thuộc phiên bản scikit-learn đã dùng khi huấn luyện (ghi trong `model_metadata.json`). Nếu khác phiên bản, hãy chạy lại `train_risk_model.py`.
 
-**Sau mỗi lần chạy lại `train_risk_model.py`:** `model_version` đổi theo thời gian huấn luyện, nên phải chạy lại `predict_risk.py` rồi `etl_warehouse.py`. Nếu không, Data Warehouse/Superset vẫn hiển thị phiên bản dự báo cũ.
+**Sau mỗi lần chạy lại `train_risk_model.py`:** `model_version` đổi theo thời gian huấn luyện, nên phải chạy lại `predict_risk.py`, `explain_risk.py` rồi `etl_warehouse.py`. Nếu không, Data Warehouse/Superset vẫn hiển thị phiên bản dự báo cũ.
 
 ## Kiểm thử
 

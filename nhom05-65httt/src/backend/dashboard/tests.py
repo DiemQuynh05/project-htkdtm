@@ -1,3 +1,4 @@
+import os
 import json
 import re
 
@@ -121,6 +122,74 @@ class MLRiskDashboardTests(TestCase):
         self.assertNotContains(response, "GIẢI THÍCH MÔ HÌNH")
         self.assertNotContains(response, "LỰA CHỌN MÔ HÌNH")
         self.assertNotContains(response, "Độ chính xác trên tập kiểm thử")
+
+    def test_ml_dashboard_has_reasons_and_model_quality_panels(self):
+        response = self.client.get(reverse("ml_risk"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, reverse("api_risk_model_report"))
+        self.assertContains(response, "CHẤT LƯỢNG MÔ HÌNH")
+        self.assertContains(response, "Vì sao học viên bị cảnh báo?")
+        self.assertContains(response, "không phải quan hệ nhân quả")
+        self.assertContains(response, "ml_risk.css")
+        self.assertContains(response, "ml-reason-filter")
+
+    def _write_risk_files(self, directory, with_explanations=True):
+        import pandas as pd
+
+        pred = pd.DataFrame({
+            "code_module": ["AAA", "AAA", "BBB"],
+            "code_presentation": ["2026J"] * 3,
+            "id_student": [1, 2, 3],
+            "predicted_risk_level": ["High", "Low", "Medium"],
+            "risk_probability": [0.9, 0.1, 0.4],
+        })
+        pred_path = os.path.join(directory, "pred.csv")
+        pred.to_csv(pred_path, index=False)
+        expl_path = os.path.join(directory, "expl.csv")
+        if with_explanations:
+            pd.DataFrame({
+                "code_module": ["AAA", "BBB"],
+                "code_presentation": ["2026J", "2026J"],
+                "id_student": [1, 3],
+                "risk_probability_check": [0.9, 0.4],
+                "reason_1": ["low_scores", "few_submissions"],
+                "reason_1_label": ["Điểm bài đánh giá thấp", "Nộp ít bài đánh giá"],
+                "reason_1_detail": ["Điểm TB 40/100", "Nộp 1/4 bài"],
+                "reason_1_contribution": [0.8, 0.3],
+                "suggested_action": ["Phụ đạo", "Nhắc nộp bài"],
+            }).to_csv(expl_path, index=False)
+        return pred_path, expl_path
+
+    def test_risk_predictions_api_merges_explanations(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            pred_path, expl_path = self._write_risk_files(directory)
+            with patch("dashboard.views.RISK_PREDICTIONS_CSV", pred_path), \
+                    patch("dashboard.views.RISK_EXPLANATIONS_CSV", expl_path):
+                data = self.client.get(reverse("api_risk_predictions")).json()
+
+        self.assertEqual(data["total"], 3)
+        by_id = {row["id_student"]: row for row in data["results"]}
+        self.assertEqual(by_id[1]["reason_1_label"], "Điểm bài đánh giá thấp")
+        self.assertEqual(by_id[3]["suggested_action"], "Nhắc nộp bài")
+        self.assertIsNone(by_id[2]["reason_1_label"])
+        self.assertNotIn("risk_probability_check", by_id[1])
+        self.assertEqual([row["id_student"] for row in data["results"]], [1, 3, 2])
+
+    def test_risk_predictions_api_works_without_explanations(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            pred_path, _ = self._write_risk_files(directory, with_explanations=False)
+            missing = os.path.join(directory, "missing.csv")
+            with patch("dashboard.views.RISK_PREDICTIONS_CSV", pred_path), \
+                    patch("dashboard.views.RISK_EXPLANATIONS_CSV", missing):
+                data = self.client.get(reverse("api_risk_predictions") + "?level=High").json()
+
+        self.assertEqual(data["total"], 1)
+        self.assertNotIn("reason_1_label", data["results"][0])
 
 
 @override_settings(

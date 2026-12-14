@@ -1,0 +1,514 @@
+{
+  "dataset": "OULAD gốc (Kuzilek et al., 2017), CC BY 4.0, UCI ML Repository id 349",
+  "exclusion_rule": "Loại học viên có date_unregistration <= cutoff_day (đã rút trước thời điểm dự báo)",
+  "f1_target": 0.75,
+  "simulated_data_reference": {
+    "cutoff_day": 90,
+    "n_scope": 1480,
+    "test_metrics": {
+      "threshold": 0.28,
+      "f1": 0.9796,
+      "precision": 0.9677,
+      "recall": 0.9917,
+      "accuracy": 0.9831,
+      "roc_auc": 0.9986,
+      "pr_auc": 0.9982,
+      "brier": 0.0105,
+      "log_loss": 0.0526,
+      "confusion_matrix": {
+        "tn": 171,
+        "fp": 4,
+        "fn": 1,
+        "tp": 120
+      },
+      "n": 296,
+      "positive_rate": 0.4088
+    }
+  },
+  "results": [
+    {
+      "cutoff_day": 30,
+      "n_registrations": 32593,
+      "n_withdrawn_before_cutoff_excluded": 5127,
+      "n_scope": 26741,
+      "n_no_behaviour_data": 725,
+      "positive_rate": 0.4285,
+      "best_model": "HistGradientBoosting",
+      "calibration": "isotonic",
+      "final_test_metrics": {
+        "threshold": 0.34,
+        "f1": 0.6844,
+        "precision": 0.5938,
+        "recall": 0.8076,
+        "accuracy": 0.6809,
+        "roc_auc": 0.7881,
+        "pr_auc": 0.7597,
+        "brier": 0.1824,
+        "log_loss": 0.5418,
+        "confusion_matrix": {
+          "tn": 1791,
+          "fp": 1266,
+          "fn": 441,
+          "tp": 1851
+        },
+        "n": 5349,
+        "positive_rate": 0.4285
+      },
+      "test_detection_rate_by_final_result": {
+        "Distinction": 0.1829,
+        "Fail": 0.8187,
+        "Pass": 0.4714,
+        "Withdrawn": 0.7926
+      },
+      "rule_baseline_test_f1": 0.4435,
+      "model_comparison": [
+        {
+          "model": "LogisticRegression",
+          "cv_f1": 0.6783,
+          "cv_roc_auc": 0.7805,
+          "cv_pr_auc": 0.75,
+          "threshold": 0.43,
+          "test_f1": 0.6834,
+          "test_precision": 0.6162,
+          "test_recall": 0.767,
+          "test_roc_auc": 0.7824,
+          "test_pr_auc": 0.7514
+        },
+        {
+          "model": "RandomForest",
+          "cv_f1": 0.6784,
+          "cv_roc_auc": 0.7808,
+          "cv_pr_auc": 0.749,
+          "threshold": 0.41,
+          "test_f1": 0.6794,
+          "test_precision": 0.6057,
+          "test_recall": 0.7736,
+          "test_roc_auc": 0.7814,
+          "test_pr_auc": 0.7501
+        },
+        {
+          "model": "HistGradientBoosting",
+          "cv_f1": 0.6829,
+          "cv_roc_auc": 0.7846,
+          "cv_pr_auc": 0.7547,
+          "threshold": 0.4,
+          "test_f1": 0.6807,
+          "test_precision": 0.5945,
+          "test_recall": 0.7962,
+          "test_roc_auc": 0.7844,
+          "test_pr_auc": 0.7578
+        },
+        {
+          "model": "RuleBaseline (submit<50% | score<40)",
+          "cv_f1": null,
+          "cv_roc_auc": null,
+          "cv_pr_auc": null,
+          "threshold": null,
+          "test_f1": 0.4435,
+          "test_precision": 0.5351,
+          "test_recall": 0.3787,
+          "test_roc_auc": null,
+          "test_pr_auc": null
+        }
+      ],
+      "calibration_comparison": [
+        {
+          "method": "none",
+          "threshold": 0.4,
+          "cv_brier": 0.1865,
+          "cv_log_loss": 0.5514,
+          "cv_f1": 0.6829,
+          "test_brier": 0.1872,
+          "test_log_loss": 0.5527,
+          "test_f1": 0.6807,
+          "test_roc_auc": 0.7844
+        },
+        {
+          "method": "sigmoid",
+          "threshold": 0.31,
+          "cv_brier": 0.1829,
+          "cv_log_loss": 0.5432,
+          "cv_f1": 0.685,
+          "test_brier": 0.1823,
+          "test_log_loss": 0.5419,
+          "test_f1": 0.6794,
+          "test_roc_auc": 0.7878
+        },
+        {
+          "method": "isotonic",
+          "threshold": 0.34,
+          "cv_brier": 0.1828,
+          "cv_log_loss": 0.5427,
+          "cv_f1": 0.6847,
+          "test_brier": 0.1824,
+          "test_log_loss": 0.5418,
+          "test_f1": 0.6844,
+          "test_roc_auc": 0.7881
+        }
+      ]
+    },
+    {
+      "cutoff_day": 60,
+      "n_registrations": 32593,
+      "n_withdrawn_before_cutoff_excluded": 6232,
+      "n_scope": 25879,
+      "n_no_behaviour_data": 482,
+      "positive_rate": 0.4062,
+      "best_model": "HistGradientBoosting",
+      "calibration": "sigmoid",
+      "final_test_metrics": {
+        "threshold": 0.39,
+        "f1": 0.6995,
+        "precision": 0.6803,
+        "recall": 0.7198,
+        "accuracy": 0.7488,
+        "roc_auc": 0.8288,
+        "pr_auc": 0.798,
+        "brier": 0.1609,
+        "log_loss": 0.4874,
+        "confusion_matrix": {
+          "tn": 2363,
+          "fp": 711,
+          "fn": 589,
+          "tp": 1513
+        },
+        "n": 5176,
+        "positive_rate": 0.4061
+      },
+      "test_detection_rate_by_final_result": {
+        "Distinction": 0.0392,
+        "Fail": 0.7312,
+        "Pass": 0.2792,
+        "Withdrawn": 0.7009
+      },
+      "rule_baseline_test_f1": 0.383,
+      "model_comparison": [
+        {
+          "model": "LogisticRegression",
+          "cv_f1": 0.7057,
+          "cv_roc_auc": 0.8281,
+          "cv_pr_auc": 0.7987,
+          "threshold": 0.43,
+          "test_f1": 0.6886,
+          "test_precision": 0.6349,
+          "test_recall": 0.7521,
+          "test_roc_auc": 0.8207,
+          "test_pr_auc": 0.7878
+        },
+        {
+          "model": "RandomForest",
+          "cv_f1": 0.7072,
+          "cv_roc_auc": 0.8286,
+          "cv_pr_auc": 0.7997,
+          "threshold": 0.43,
+          "test_f1": 0.7047,
+          "test_precision": 0.6629,
+          "test_recall": 0.7521,
+          "test_roc_auc": 0.825,
+          "test_pr_auc": 0.791
+        },
+        {
+          "model": "HistGradientBoosting",
+          "cv_f1": 0.7122,
+          "cv_roc_auc": 0.8313,
+          "cv_pr_auc": 0.8036,
+          "threshold": 0.44,
+          "test_f1": 0.7035,
+          "test_precision": 0.6655,
+          "test_recall": 0.746,
+          "test_roc_auc": 0.8274,
+          "test_pr_auc": 0.7972
+        },
+        {
+          "model": "RuleBaseline (submit<50% | score<40)",
+          "cv_f1": null,
+          "cv_roc_auc": null,
+          "cv_pr_auc": null,
+          "threshold": null,
+          "test_f1": 0.383,
+          "test_precision": 0.6117,
+          "test_recall": 0.2788,
+          "test_roc_auc": null,
+          "test_pr_auc": null
+        }
+      ],
+      "calibration_comparison": [
+        {
+          "method": "none",
+          "threshold": 0.44,
+          "cv_brier": 0.163,
+          "cv_log_loss": 0.4938,
+          "cv_f1": 0.7122,
+          "test_brier": 0.1653,
+          "test_log_loss": 0.4987,
+          "test_f1": 0.7035,
+          "test_roc_auc": 0.8274
+        },
+        {
+          "method": "sigmoid",
+          "threshold": 0.39,
+          "cv_brier": 0.1579,
+          "cv_log_loss": 0.4812,
+          "cv_f1": 0.711,
+          "test_brier": 0.1609,
+          "test_log_loss": 0.4874,
+          "test_f1": 0.6995,
+          "test_roc_auc": 0.8288
+        },
+        {
+          "method": "isotonic",
+          "threshold": 0.38,
+          "cv_brier": 0.158,
+          "cv_log_loss": 0.4814,
+          "cv_f1": 0.7102,
+          "test_brier": 0.1608,
+          "test_log_loss": 0.4867,
+          "test_f1": 0.6997,
+          "test_roc_auc": 0.8286
+        }
+      ]
+    },
+    {
+      "cutoff_day": 90,
+      "n_registrations": 32593,
+      "n_withdrawn_before_cutoff_excluded": 7031,
+      "n_scope": 25130,
+      "n_no_behaviour_data": 432,
+      "positive_rate": 0.3881,
+      "best_model": "HistGradientBoosting",
+      "calibration": "sigmoid",
+      "final_test_metrics": {
+        "threshold": 0.35,
+        "f1": 0.7177,
+        "precision": 0.6822,
+        "recall": 0.757,
+        "accuracy": 0.7688,
+        "roc_auc": 0.8521,
+        "pr_auc": 0.8223,
+        "brier": 0.1458,
+        "log_loss": 0.4489,
+        "confusion_matrix": {
+          "tn": 2387,
+          "fp": 688,
+          "fn": 474,
+          "tp": 1477
+        },
+        "n": 5026,
+        "positive_rate": 0.3882
+      },
+      "test_detection_rate_by_final_result": {
+        "Distinction": 0.0378,
+        "Fail": 0.7819,
+        "Pass": 0.2696,
+        "Withdrawn": 0.7045
+      },
+      "rule_baseline_test_f1": 0.3962,
+      "model_comparison": [
+        {
+          "model": "LogisticRegression",
+          "cv_f1": 0.7211,
+          "cv_roc_auc": 0.8546,
+          "cv_pr_auc": 0.8244,
+          "threshold": 0.47,
+          "test_f1": 0.7175,
+          "test_precision": 0.6912,
+          "test_recall": 0.7458,
+          "test_roc_auc": 0.8487,
+          "test_pr_auc": 0.819
+        },
+        {
+          "model": "RandomForest",
+          "cv_f1": 0.7226,
+          "cv_roc_auc": 0.854,
+          "cv_pr_auc": 0.824,
+          "threshold": 0.44,
+          "test_f1": 0.7193,
+          "test_precision": 0.6916,
+          "test_recall": 0.7494,
+          "test_roc_auc": 0.8513,
+          "test_pr_auc": 0.8182
+        },
+        {
+          "model": "HistGradientBoosting",
+          "cv_f1": 0.727,
+          "cv_roc_auc": 0.8582,
+          "cv_pr_auc": 0.8296,
+          "threshold": 0.47,
+          "test_f1": 0.7155,
+          "test_precision": 0.6898,
+          "test_recall": 0.7432,
+          "test_roc_auc": 0.8497,
+          "test_pr_auc": 0.8194
+        },
+        {
+          "model": "RuleBaseline (submit<50% | score<40)",
+          "cv_f1": null,
+          "cv_roc_auc": null,
+          "cv_pr_auc": null,
+          "threshold": null,
+          "test_f1": 0.3962,
+          "test_precision": 0.8611,
+          "test_recall": 0.2573,
+          "test_roc_auc": null,
+          "test_pr_auc": null
+        }
+      ],
+      "calibration_comparison": [
+        {
+          "method": "none",
+          "threshold": 0.47,
+          "cv_brier": 0.1472,
+          "cv_log_loss": 0.4521,
+          "cv_f1": 0.727,
+          "test_brier": 0.1527,
+          "test_log_loss": 0.4659,
+          "test_f1": 0.7155,
+          "test_roc_auc": 0.8497
+        },
+        {
+          "method": "sigmoid",
+          "threshold": 0.35,
+          "cv_brier": 0.1415,
+          "cv_log_loss": 0.4374,
+          "cv_f1": 0.7281,
+          "test_brier": 0.1458,
+          "test_log_loss": 0.4489,
+          "test_f1": 0.7177,
+          "test_roc_auc": 0.8521
+        },
+        {
+          "method": "isotonic",
+          "threshold": 0.33,
+          "cv_brier": 0.1416,
+          "cv_log_loss": 0.4389,
+          "cv_f1": 0.7285,
+          "test_brier": 0.1459,
+          "test_log_loss": 0.4497,
+          "test_f1": 0.7147,
+          "test_roc_auc": 0.852
+        }
+      ]
+    },
+    {
+      "cutoff_day": 120,
+      "n_registrations": 32593,
+      "n_withdrawn_before_cutoff_excluded": 7816,
+      "n_scope": 24375,
+      "n_no_behaviour_data": 402,
+      "positive_rate": 0.3689,
+      "best_model": "RandomForest",
+      "calibration": "isotonic",
+      "final_test_metrics": {
+        "threshold": 0.36,
+        "f1": 0.7577,
+        "precision": 0.7465,
+        "recall": 0.7693,
+        "accuracy": 0.8185,
+        "roc_auc": 0.8881,
+        "pr_auc": 0.8591,
+        "brier": 0.1225,
+        "log_loss": 0.3864,
+        "confusion_matrix": {
+          "tn": 2606,
+          "fp": 470,
+          "fn": 415,
+          "tp": 1384
+        },
+        "n": 4875,
+        "positive_rate": 0.369
+      },
+      "test_detection_rate_by_final_result": {
+        "Distinction": 0.0235,
+        "Fail": 0.79,
+        "Pass": 0.1839,
+        "Withdrawn": 0.7093
+      },
+      "rule_baseline_test_f1": 0.4372,
+      "model_comparison": [
+        {
+          "model": "LogisticRegression",
+          "cv_f1": 0.7444,
+          "cv_roc_auc": 0.8818,
+          "cv_pr_auc": 0.8496,
+          "threshold": 0.51,
+          "test_f1": 0.7533,
+          "test_precision": 0.7522,
+          "test_recall": 0.7543,
+          "test_roc_auc": 0.8837,
+          "test_pr_auc": 0.8531
+        },
+        {
+          "model": "RandomForest",
+          "cv_f1": 0.7486,
+          "cv_roc_auc": 0.8823,
+          "cv_pr_auc": 0.8526,
+          "threshold": 0.46,
+          "test_f1": 0.7539,
+          "test_precision": 0.7443,
+          "test_recall": 0.7638,
+          "test_roc_auc": 0.8881,
+          "test_pr_auc": 0.8598
+        },
+        {
+          "model": "HistGradientBoosting",
+          "cv_f1": 0.7475,
+          "cv_roc_auc": 0.8841,
+          "cv_pr_auc": 0.8554,
+          "threshold": 0.52,
+          "test_f1": 0.762,
+          "test_precision": 0.7733,
+          "test_recall": 0.751,
+          "test_roc_auc": 0.8882,
+          "test_pr_auc": 0.8602
+        },
+        {
+          "model": "RuleBaseline (submit<50% | score<40)",
+          "cv_f1": null,
+          "cv_roc_auc": null,
+          "cv_pr_auc": null,
+          "threshold": null,
+          "test_f1": 0.4372,
+          "test_precision": 0.9361,
+          "test_recall": 0.2852,
+          "test_roc_auc": null,
+          "test_pr_auc": null
+        }
+      ],
+      "calibration_comparison": [
+        {
+          "method": "none",
+          "threshold": 0.46,
+          "cv_brier": 0.1304,
+          "cv_log_loss": 0.4091,
+          "cv_f1": 0.7486,
+          "test_brier": 0.1269,
+          "test_log_loss": 0.4005,
+          "test_f1": 0.7539,
+          "test_roc_auc": 0.8881
+        },
+        {
+          "method": "sigmoid",
+          "threshold": 0.34,
+          "cv_brier": 0.1267,
+          "cv_log_loss": 0.4017,
+          "cv_f1": 0.7484,
+          "test_brier": 0.1228,
+          "test_log_loss": 0.3921,
+          "test_f1": 0.755,
+          "test_roc_auc": 0.8883
+        },
+        {
+          "method": "isotonic",
+          "threshold": 0.36,
+          "cv_brier": 0.1257,
+          "cv_log_loss": 0.3953,
+          "cv_f1": 0.7485,
+          "test_brier": 0.1225,
+          "test_log_loss": 0.3864,
+          "test_f1": 0.7577,
+          "test_roc_auc": 0.8881
+        }
+      ]
+    }
+  ]
+}

@@ -4,11 +4,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const levelFilter = document.getElementById("ml-level-filter");
     const moduleFilter = document.getElementById("ml-module-filter");
+    const reasonFilter = document.getElementById("ml-reason-filter");
     const studentSearch = document.getElementById("ml-student-search");
     const tableBody = document.getElementById("ml-prediction-rows");
     const previousButton = document.getElementById("ml-previous-page");
     const nextButton = document.getElementById("ml-next-page");
     const pageSize = 25;
+    const columnCount = 11;
     let predictions = [];
     let filteredPredictions = [];
     let currentPage = 1;
@@ -19,6 +21,19 @@ document.addEventListener("DOMContentLoaded", function () {
         Low: "Thấp",
         "Insufficient Data": "Chưa đủ dữ liệu"
     };
+    const levelClass = { High: "high", Medium: "medium", Low: "low" };
+    // Tên ngắn + biểu tượng cho từng nhóm lý do (mã nhóm sinh bởi src/ml/explain_risk.py)
+    const reasonInfo = {
+        low_scores: { short: "Điểm thấp", icon: "fa-arrow-trend-down" },
+        few_submissions: { short: "Nộp ít bài", icon: "fa-file-circle-xmark" },
+        late_submissions: { short: "Nộp bài trễ", icon: "fa-clock" },
+        low_engagement: { short: "Ít tương tác", icon: "fa-computer-mouse" },
+        inactive_recently: { short: "Ngừng truy cập", icon: "fa-user-clock" },
+        study_history: { short: "Lịch sử học tập", icon: "fa-clock-rotate-left" },
+        demographics: { short: "Nhân khẩu học", icon: "fa-users" },
+        course: { short: "Đặc thù học phần", icon: "fa-book" }
+    };
+    const NO_REASON = "__none__";
     const numberFormat = new Intl.NumberFormat("vi-VN");
 
     function setText(id, value) {
@@ -37,6 +52,13 @@ document.addEventListener("DOMContentLoaded", function () {
         return Number.isFinite(number)
             ? `${(number * 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%`
             : "—";
+    }
+
+    function formatMetric(value, digits) {
+        const number = Number(value);
+        return value === null || value === undefined || !Number.isFinite(number)
+            ? "—"
+            : number.toLocaleString("vi-VN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
     }
 
     function showError(id, message) {
@@ -62,12 +84,235 @@ document.addEventListener("DOMContentLoaded", function () {
         return data;
     }
 
+    function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function icon(name) {
+        return element("i", `fa-solid ${name}`);
+    }
+
     function appendTextCell(row, value) {
         const cell = document.createElement("td");
         cell.textContent = value;
         row.append(cell);
         return cell;
     }
+
+    function reasonsOf(prediction) {
+        return [1, 2, 3]
+            .filter((n) => prediction[`reason_${n}`])
+            .map((n) => ({
+                code: prediction[`reason_${n}`],
+                label: prediction[`reason_${n}_label`],
+                detail: prediction[`reason_${n}_detail`],
+                contribution: Number(prediction[`reason_${n}_contribution`]) || 0
+            }));
+    }
+
+    function isFlagged(prediction) {
+        return prediction.predicted_risk_level === "High" || prediction.predicted_risk_level === "Medium";
+    }
+
+    // ------------------------------------------------------------------ thẻ tổng quan
+
+    function renderLevelCards(rows) {
+        const total = rows.length || 1;
+        Object.keys(levelNames).forEach((level) => {
+            const count = rows.filter((row) => row.predicted_risk_level === level).length;
+            setText(`ml-count-${level}`, formatNumber(count));
+            setText(`ml-share-${level}`, `${formatPercent(count / total)} số lượt học`);
+        });
+    }
+
+    function syncActiveControls() {
+        document.querySelectorAll(".ml-level-card").forEach((card) => {
+            card.classList.toggle("active", card.dataset.level === levelFilter.value);
+        });
+        document.querySelectorAll(".ml-reason-item").forEach((item) => {
+            item.classList.toggle("active", item.dataset.reason === reasonFilter.value);
+        });
+    }
+
+    document.querySelectorAll(".ml-level-card").forEach((card) => {
+        card.addEventListener("click", function () {
+            levelFilter.value = levelFilter.value === card.dataset.level ? "" : card.dataset.level;
+            applyFilters();
+        });
+    });
+
+    // ------------------------------------------------------------------ nguyên nhân cảnh báo
+
+    function renderReasonSummary(rows) {
+        const flagged = rows.filter(isFlagged);
+        const groups = {};
+        flagged.forEach((row) => {
+            const code = row.reason_1 || NO_REASON;
+            if (!groups[code]) {
+                groups[code] = {
+                    code,
+                    label: row.reason_1_label || "Không có lý do nổi bật",
+                    action: row.suggested_action,
+                    count: 0
+                };
+            }
+            groups[code].count += 1;
+        });
+        const items = Object.values(groups).sort((left, right) => right.count - left.count);
+
+        const container = document.getElementById("ml-reason-summary");
+        container.replaceChildren();
+        if (!items.length) {
+            container.append(element("p", "ml-muted", "Chưa có dữ liệu lý do. Chạy src/ml/explain_risk.py."));
+            return;
+        }
+        items.forEach((item) => {
+            const share = item.count / (flagged.length || 1);
+            const button = element("button", "ml-reason-item");
+            button.type = "button";
+            button.dataset.reason = item.code;
+
+            const iconBox = element("span", "ml-reason-icon");
+            iconBox.append(icon((reasonInfo[item.code] || {}).icon || "fa-circle-question"));
+
+            const body = element("span");
+            const head = element("span", "ml-reason-head");
+            const count = element("span", "", `${formatNumber(item.count)} `);
+            count.append(element("small", "", `học viên · ${formatPercent(share)}`));
+            head.append(element("strong", "", item.label), count);
+            const bar = element("div", "ml-reason-bar");
+            const fill = element("div");
+            fill.style.width = `${Math.max(share * 100, 1.5)}%`;
+            bar.append(fill);
+            body.append(head, bar);
+            if (item.action) {
+                const action = element("div", "ml-reason-action");
+                action.append(icon("fa-hand-holding-heart"), document.createTextNode(item.action));
+                body.append(action);
+            }
+            button.append(iconBox, body);
+            button.addEventListener("click", function () {
+                reasonFilter.value = reasonFilter.value === item.code ? "" : item.code;
+                applyFilters();
+            });
+            container.append(button);
+
+            const option = document.createElement("option");
+            option.value = item.code;
+            option.textContent = item.label;
+            reasonFilter.append(option);
+        });
+    }
+
+    // ------------------------------------------------------------------ độ tin cậy mô hình
+
+    function renderReport(report) {
+        const meta = report.metadata || {};
+        const metrics = report.test_metrics || {};
+        const cm = metrics.confusion_matrix || {};
+        const caught = (cm.tp || 0) + (cm.fn || 0);
+        const flagged = (cm.tp || 0) + (cm.fp || 0);
+
+        setText(
+            "ml-model-meta",
+            `${report.selected_model || meta.model_name || "Mô hình"}, dự báo tại ngày ${meta.cutoff_day ?? "—"} của khóa học. `
+            + `Đánh giá trên ${formatNumber(metrics.n)} học viên mô hình chưa từng thấy.`
+        );
+
+        const tiles = document.getElementById("ml-trust-tiles");
+        tiles.replaceChildren();
+        [
+            {
+                name: "Bắt được ca thật", term: "Recall", value: metrics.recall,
+                text: `Phát hiện ${formatNumber(cm.tp)}/${formatNumber(caught)} học viên thực sự không hoàn thành.`
+            },
+            {
+                name: "Cảnh báo đúng", term: "Precision", value: metrics.precision,
+                text: `${formatNumber(cm.tp)}/${formatNumber(flagged)} học viên bị cảnh báo đúng là có nguy cơ.`
+            },
+            {
+                name: "Điểm tổng hợp", term: "F1-score", value: metrics.f1,
+                text: report.f1_target
+                    ? `Chỉ tiêu dự án ≥ ${formatMetric(report.f1_target, 2)}: ${report.f1_target_met ? "đạt" : "chưa đạt"}.`
+                    : "Cân bằng giữa bắt đúng và cảnh báo nhầm."
+            },
+            {
+                name: "Khả năng phân biệt", term: "ROC-AUC", value: metrics.roc_auc,
+                text: "Xác suất mô hình xếp một học viên có nguy cơ cao hơn một học viên an toàn."
+            }
+        ].forEach((tile) => {
+            const box = element("div", "ml-trust-tile");
+            const top = element("div", "ml-trust-top");
+            const label = element("span", "", tile.name);
+            label.append(element("small", "", tile.term));
+            top.append(label, element("strong", "", formatPercent(tile.value)));
+            const meter = element("div", `ml-trust-meter${Number(tile.value) >= 0.75 ? " good" : ""}`);
+            const fill = element("div");
+            fill.style.width = `${Math.min(100, (Number(tile.value) || 0) * 100)}%`;
+            meter.append(fill);
+            box.append(top, meter, element("p", "", tile.text));
+            tiles.append(box);
+        });
+
+        const warning = document.getElementById("ml-data-warning");
+        warning.replaceChildren(
+            icon("fa-triangle-exclamation"),
+            element("span", "", "Các chỉ số trên tính trên dữ liệu mô phỏng nên cao hơn thực tế. "
+                + "Trên bộ OULAD gốc (25.130 học viên), cùng phương pháp đạt F1 ≈ 72% và ROC-AUC ≈ 85% tại ngày 90.")
+        );
+        warning.hidden = false;
+
+        const confusion = document.getElementById("ml-confusion");
+        confusion.replaceChildren();
+        [
+            ["ok", cm.tp, "Cảnh báo đúng", "có nguy cơ và được cảnh báo"],
+            ["bad", cm.fn, "Bỏ sót", "có nguy cơ nhưng không được cảnh báo"],
+            ["bad", cm.fp, "Cảnh báo nhầm", "hoàn thành nhưng bị cảnh báo"],
+            ["ok", cm.tn, "Đúng là an toàn", "hoàn thành và không bị cảnh báo"]
+        ].forEach(([kind, value, title, hint]) => {
+            const cell = element("div", `ml-confusion-cell ${kind}`);
+            cell.append(element("strong", "", formatNumber(value)), element("span", "", `${title}: ${hint}`));
+            confusion.append(cell);
+        });
+
+        const curve = document.getElementById("ml-early-warning");
+        curve.replaceChildren();
+        (report.early_warning_curve || []).forEach((point) => {
+            const row = element("div", `ml-bar-row${point.cutoff_day === meta.cutoff_day ? " selected" : ""}`);
+            row.title = `Mô hình tốt nhất: ${point.best_model}`;
+            const track = element("div", "ml-bar-track");
+            const fill = element("div", "ml-bar-fill");
+            fill.style.width = `${Math.max(0, Number(point.f1) || 0) * 100}%`;
+            track.append(fill);
+            row.append(element("span", "", `Ngày ${point.cutoff_day}`), track, element("span", "", formatMetric(point.f1, 2)));
+            curve.append(row);
+        });
+
+        const calibrationNames = { none: "Không hiệu chỉnh", sigmoid: "Sigmoid (Platt)", isotonic: "Isotonic" };
+        const calibrationBody = document.getElementById("ml-calibration-rows");
+        calibrationBody.replaceChildren();
+        const selected = (report.calibration || {}).selected;
+        ((report.calibration || {}).comparison || []).forEach((item) => {
+            const row = calibrationBody.insertRow();
+            const name = appendTextCell(row, `${calibrationNames[item.method] || item.method}${item.method === selected ? " (đang dùng)" : ""}`);
+            if (item.method === selected) name.style.fontWeight = "700";
+            appendTextCell(row, formatMetric(item.test_brier, 4));
+            appendTextCell(row, formatMetric(item.test_log_loss, 4));
+            appendTextCell(row, formatMetric(item.test_f1, 3));
+        });
+
+        setText(
+            "ml-data-note",
+            `Phiên bản ${meta.model_version || "—"}, ngưỡng quyết định ${formatMetric(meta.decision_threshold, 2)}. `
+            + "Chỉ số tính trên tập test tách riêng (20%). Xác suất trong danh sách là out-of-fold: mỗi học viên được dự báo "
+            + "bởi mô hình chưa từng thấy học viên đó. Chi tiết: docs/AI_ML_DU_BAO_NGUY_CO.md (mục 5, 6 và 9)."
+        );
+    }
+
+    // ------------------------------------------------------------------ bảng học viên
 
     function fillModuleFilter(rows) {
         const modules = [...new Set(rows.map((row) => row.code_module).filter(Boolean))]
@@ -80,30 +325,102 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    function buildDetailRow(prediction) {
+        const row = element("tr", "ml-detail-row");
+        const cell = row.insertCell();
+        cell.colSpan = columnCount;
+        const box = element("div", "ml-detail");
+
+        const left = element("div");
+        left.append(element("h5", "", "Vì sao mô hình cảnh báo?"));
+        const reasons = reasonsOf(prediction);
+        if (!reasons.length) {
+            left.append(element("p", "ml-muted", "Không có yếu tố nào làm tăng nguy cơ đáng kể so với học viên hoàn thành điển hình."));
+        }
+        reasons.forEach((reason) => {
+            const line = element("div", "ml-detail-reason");
+            const text = element("div");
+            text.append(element("strong", "", reason.label), element("span", "", reason.detail || ""));
+            const impact = element("div", "ml-impact");
+            const track = element("div", "ml-bar-track");
+            const fill = element("div", "ml-bar-fill");
+            fill.style.width = `${Math.min(100, reason.contribution * 100)}%`;
+            track.append(fill);
+            impact.append(track, element("span", "", `làm tăng nguy cơ ${formatPercent(reason.contribution)}`));
+            line.append(icon((reasonInfo[reason.code] || {}).icon || "fa-circle-question"), text, impact);
+            left.append(line);
+        });
+
+        const right = element("div", "ml-action-box");
+        right.append(element("h5", "", "Gợi ý can thiệp"));
+        const action = element("div");
+        if (prediction.suggested_action) {
+            action.append(icon("fa-hand-holding-heart"), document.createTextNode(prediction.suggested_action));
+        } else {
+            action.textContent = isFlagged(prediction)
+                ? "Chưa có gợi ý."
+                : "Học viên không thuộc nhóm cần can thiệp.";
+        }
+        right.append(action);
+
+        box.append(left, right);
+        cell.append(box);
+        return row;
+    }
+
+    function toggleDetail(row, prediction) {
+        const next = row.nextElementSibling;
+        const isOpen = row.classList.contains("open");
+        tableBody.querySelectorAll(".ml-detail-row").forEach((detail) => detail.remove());
+        tableBody.querySelectorAll(".ml-row.open").forEach((openRow) => {
+            openRow.classList.remove("open");
+            openRow.setAttribute("aria-expanded", "false");
+        });
+        if (isOpen && next) return;
+        row.classList.add("open");
+        row.setAttribute("aria-expanded", "true");
+        row.after(buildDetailRow(prediction));
+    }
+
     function renderPredictions(rows) {
         tableBody.replaceChildren();
         if (!rows.length) {
             const row = tableBody.insertRow();
             const cell = row.insertCell();
-            cell.colSpan = 9;
+            cell.colSpan = columnCount;
             cell.className = "ml-muted";
             cell.textContent = "Không tìm thấy dự báo phù hợp với bộ lọc.";
         } else {
             const first = (currentPage - 1) * pageSize;
             rows.slice(first, first + pageSize).forEach((prediction) => {
                 const row = tableBody.insertRow();
+                row.className = "ml-row";
+                row.tabIndex = 0;
+                row.setAttribute("aria-expanded", "false");
                 appendTextCell(row, formatNumber(prediction.id_student));
                 appendTextCell(row, prediction.code_module || "—");
                 appendTextCell(row, prediction.code_presentation || "—");
 
-                const riskCell = row.insertCell();
-                const badge = document.createElement("span");
                 const level = prediction.predicted_risk_level || "";
-                badge.className = `ml-risk-badge ${level === "High" ? "high" : level === "Medium" ? "medium" : level === "Low" ? "low" : "unknown"}`;
-                badge.textContent = levelNames[level] || level || "Không xác định";
+                const riskCell = row.insertCell();
+                const badge = element("span", `ml-risk-badge ${levelClass[level] || "unknown"}`,
+                    levelNames[level] || level || "Không xác định");
                 riskCell.append(badge);
 
-                appendTextCell(row, formatPercent(prediction.risk_probability));
+                const probCell = row.insertCell();
+                const probability = Number(prediction.risk_probability);
+                if (Number.isFinite(probability) && prediction.risk_probability !== null) {
+                    const wrap = element("div", "ml-prob");
+                    const track = element("div", `ml-prob-track ${levelClass[level] || ""}`);
+                    const fill = element("div");
+                    fill.style.width = `${probability * 100}%`;
+                    track.append(fill);
+                    wrap.append(track, element("span", "", formatPercent(probability)));
+                    probCell.append(wrap);
+                } else {
+                    probCell.textContent = "—";
+                }
+
                 appendTextCell(row, formatNumber(prediction.vle_active_days));
                 appendTextCell(
                     row,
@@ -111,6 +428,36 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
                 appendTextCell(row, formatNumber(prediction.asm_avg_score));
                 appendTextCell(row, formatNumber(prediction.vle_total_clicks));
+
+                const reasonCell = row.insertCell();
+                const reasons = reasonsOf(prediction);
+                if (reasons.length) {
+                    const info = reasonInfo[reasons[0].code] || {};
+                    const chip = element("span", "ml-reason-chip");
+                    chip.title = reasons[0].label || "";
+                    chip.append(icon(info.icon || "fa-circle-question"),
+                        document.createTextNode(info.short || reasons[0].label));
+                    reasonCell.append(chip);
+                    if (reasons.length > 1) {
+                        const more = element("span", "ml-reason-chip more", `+${reasons.length - 1}`);
+                        more.title = reasons.slice(1).map((reason) => reason.label).join(", ");
+                        reasonCell.append(more);
+                    }
+                } else {
+                    reasonCell.textContent = "—";
+                }
+
+                const expandCell = row.insertCell();
+                expandCell.className = "ml-expand";
+                expandCell.append(icon("fa-chevron-down"));
+
+                row.addEventListener("click", () => toggleDetail(row, prediction));
+                row.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        toggleDetail(row, prediction);
+                    }
+                });
             });
         }
 
@@ -127,20 +474,26 @@ document.addEventListener("DOMContentLoaded", function () {
     function applyFilters() {
         const level = levelFilter.value;
         const module = moduleFilter.value;
+        const reason = reasonFilter.value;
         const query = studentSearch.value.trim().toLowerCase();
         filteredPredictions = predictions.filter((prediction) => {
             const matchesLevel = !level || prediction.predicted_risk_level === level;
             const matchesModule = !module || prediction.code_module === module;
+            const matchesReason = !reason || (reason === NO_REASON
+                ? isFlagged(prediction) && !prediction.reason_1
+                : prediction.reason_1 === reason);
             const matchesStudent = !query
                 || String(prediction.id_student || "").toLowerCase().includes(query);
-            return matchesLevel && matchesModule && matchesStudent;
+            return matchesLevel && matchesModule && matchesReason && matchesStudent;
         });
         currentPage = 1;
+        syncActiveControls();
         renderPredictions(filteredPredictions);
     }
 
     levelFilter.addEventListener("change", applyFilters);
     moduleFilter.addEventListener("change", applyFilters);
+    reasonFilter.addEventListener("change", applyFilters);
     studentSearch.addEventListener("input", applyFilters);
     previousButton.addEventListener("click", function () {
         if (currentPage > 1) {
@@ -162,10 +515,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error("API không trả về danh sách dự báo hợp lệ.");
             }
             fillModuleFilter(predictions);
+            renderLevelCards(predictions);
+            renderReasonSummary(predictions);
             applyFilters();
         })
         .catch((error) => showError("ml-prediction-error", `Không tải được danh sách dự báo: ${error.message}`))
         .finally(() => {
             document.getElementById("ml-loading-status").hidden = true;
         });
+
+    if (root.dataset.reportUrl) {
+        fetchJson(root.dataset.reportUrl)
+            .then(renderReport)
+            .catch((error) => {
+                setText("ml-model-meta", "Chưa có báo cáo đánh giá.");
+                showError("ml-report-error", `Không tải được báo cáo mô hình: ${error.message}`);
+            });
+    }
 });

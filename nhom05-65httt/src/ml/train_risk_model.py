@@ -202,8 +202,8 @@ def rule_baseline(df: pd.DataFrame) -> np.ndarray:
     return (low_submit | low_score).astype(float).values
 
 
-def prepare(cutoff: int):
-    df = build_feature_table(cutoff_day=cutoff)
+def prepare(cutoff: int, oulad_dir: str = None):
+    df = build_feature_table(cutoff_day=cutoff, **({"oulad_dir": oulad_dir} if oulad_dir else {}))
     scope = df[df["has_behaviour_data"] == 1].reset_index(drop=True)
     return df, scope
 

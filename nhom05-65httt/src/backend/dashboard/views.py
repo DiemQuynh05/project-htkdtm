@@ -57,6 +57,9 @@ def _render_superset_dashboard(request, dashboard_key, page_title, active_menu):
 _GROUP_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 RISK_PREDICTIONS_CSV = os.path.join(_GROUP_DIR, "data", "processed", "ml", "student_risk_predictions.csv")
 RISK_MODEL_REPORT = os.path.join(_GROUP_DIR, "src", "ml", "reports", "model_evaluation.json")
+# Lý do cảnh báo & gợi ý can thiệp cho từng học viên - sinh bởi src/ml/explain_risk.py
+RISK_EXPLANATIONS_CSV = os.path.join(_GROUP_DIR, "data", "processed", "ml", "student_risk_explanations.csv")
+RISK_KEY_COLUMNS = ["code_module", "code_presentation", "id_student"]
 # Kết quả phân tích khoảng trống đào tạo - sinh bởi src/skill_gap/run_skill_gap.py
 SKILL_GAP_DIR = os.path.join(_GROUP_DIR, "data", "processed", "skill_gap")
 
@@ -371,6 +374,12 @@ def api_risk_predictions(request):
         return JsonResponse({"error": "Chưa có kết quả dự báo. Chạy src/ml/predict_risk.py."}, status=404)
 
     df = pd.read_csv(RISK_PREDICTIONS_CSV)
+    if os.path.exists(RISK_EXPLANATIONS_CSV):
+        # Ghép lý do cảnh báo + gợi ý can thiệp (nếu đã chạy src/ml/explain_risk.py)
+        expl = pd.read_csv(RISK_EXPLANATIONS_CSV)
+        expl_cols = [c for c in expl.columns
+                     if c.startswith("reason_") or c == "suggested_action"]
+        df = df.merge(expl[RISK_KEY_COLUMNS + expl_cols], on=RISK_KEY_COLUMNS, how="left")
     level = request.GET.get("level")
     module = request.GET.get("module")
     if level:

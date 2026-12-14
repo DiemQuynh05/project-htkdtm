@@ -1,0 +1,5 @@
+cutoff_day,n_scope,positive_rate,best_model,calibration,threshold,test_f1,test_precision,test_recall,test_roc_auc,test_brier,rule_baseline_test_f1,f1_target_met
+30,26741,0.4285,HistGradientBoosting,isotonic,0.34,0.6844,0.5938,0.8076,0.7881,0.1824,0.4435,False
+60,25879,0.4062,HistGradientBoosting,sigmoid,0.39,0.6995,0.6803,0.7198,0.8288,0.1609,0.383,False
+90,25130,0.3881,HistGradientBoosting,sigmoid,0.35,0.7177,0.6822,0.757,0.8521,0.1458,0.3962,False
+120,24375,0.3689,RandomForest,isotonic,0.36,0.7577,0.7465,0.7693,0.8881,0.1225,0.4372,True
