@@ -212,3 +212,12 @@ SUPERSET_EMBEDDED_DASHBOARDS = {
     "quality": os.getenv("SUPERSET_EMBED_QUALITY_ID", "").strip(),
     "careers": os.getenv("SUPERSET_EMBED_CAREERS_ID", "").strip(),
 }
+SUPERSET_DASHBOARD_IDS = {
+    "learning": os.getenv("SUPERSET_DASHBOARD_LEARNING_PK", "1").strip(),
+    "quality": os.getenv("SUPERSET_DASHBOARD_QUALITY_PK", "2").strip(),
+    "careers": os.getenv("SUPERSET_DASHBOARD_CAREERS_PK", "3").strip(),
+}
+
+AI_API_BASE_URL = os.getenv("AI_API_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+AI_API_KEY = os.getenv("AI_API_KEY", "")
+AI_MODEL = os.getenv("AI_MODEL", "gpt-4o-mini")

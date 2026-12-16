@@ -68,3 +68,21 @@ SUPERSET_EMBED_CAREERS_ID=<embed_id_dashboard_xu_hướng_ngành_nghề>
 ```
 
 `SUPERSET_API_URL` là địa chỉ backend Django dùng để gọi API; `SUPERSET_URL` là địa chỉ trình duyệt truy cập Superset. Không đưa thông tin tài khoản hoặc guest token vào mã frontend. Backend chỉ cấp guest token cho người dùng Django đã đăng nhập và giới hạn token vào dashboard tương ứng.
+
+## Trợ lý phân tích AI qua MCP
+
+Ba trang học tập, chất lượng và xu hướng nghề nghiệp có khung chat dùng trợ lý AI để gọi các công cụ MCP của Superset: liệt kê/tìm dataset, xem cấu trúc dataset, tạo biểu đồ và tạo dashboard. Backend phục vụ MCP JSON-RPC tại `/api/mcp/` và điều phối yêu cầu chat tại `/api/assistant/chat/`; cả hai yêu cầu đăng nhập. Tài khoản Superset cần quyền đọc dataset và tạo chart/dashboard.
+
+Trợ lý kiểm tra cột và độ chi tiết thời gian trước khi tạo biểu đồ. Dataset học tập hiện có dữ liệu theo học kỳ (`semester_label`), chưa có trục đăng ký theo tháng; khi được yêu cầu theo tháng, trợ lý sẽ báo giới hạn và hỏi có muốn dùng biểu đồ theo học kỳ thay thế hay không.
+
+Biểu đồ cột dùng loại `echarts_timeseries_bar`, tương thích với Superset đang cấu hình. Biểu đồ được liên kết với dashboard Superset tương ứng và thêm vào bố cục; dashboard nhúng trên trang sẽ tự làm mới để hiển thị kết quả. Nếu các dashboard Superset có ID số khác mặc định `1`, `2`, `3`, cấu hình `SUPERSET_DASHBOARD_LEARNING_PK`, `SUPERSET_DASHBOARD_QUALITY_PK` và `SUPERSET_DASHBOARD_CAREERS_PK` trong `.env`.
+
+Thêm thông tin nhà cung cấp LLM tương thích OpenAI Chat Completions vào `src/backend/.env` (không commit khóa API):
+
+```text
+AI_API_BASE_URL=https://api.openai.com/v1
+AI_API_KEY=<khoa_api>
+AI_MODEL=gpt-4o-mini
+```
+
+Có thể thay `AI_API_BASE_URL` và `AI_MODEL` bằng thông tin nhà cung cấp OpenAI-compatible khác. Chat hoạt động khi đã cấu hình kết nối Superset ở phần trên. Giao diện sẽ báo rõ nếu thiếu cấu hình LLM hoặc Superset.

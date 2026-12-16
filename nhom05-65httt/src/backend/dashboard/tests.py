@@ -264,3 +264,407 @@ class SupersetGuestTokenTests(TestCase):
 
         self.assertEqual(response.status_code, 503)
         self.assertIn("chưa được cấu hình", response.json()["error"])
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    },
+)
+class MCPAssistantTests(TestCase):
+    def setUp(self):
+        user = get_user_model().objects.create_user(
+            username="mcp-user",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+    def test_chat_assistant_is_available_on_all_three_analysis_pages(self):
+        for page_name, dashboard_key in (
+            ("learning", "learning"),
+            ("quality", "quality"),
+            ("careers", "careers"),
+        ):
+            with self.subTest(page=page_name):
+                response = self.client.get(reverse(page_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'class="assistant-panel"')
+                self.assertContains(response, f'data-dashboard-key="{dashboard_key}"')
+                self.assertContains(response, "assistant.js")
+                self.assertContains(response, 'class="assistant-form" novalidate')
+                self.assertContains(response, "assistant-suggestion")
+                self.assertNotRegex(
+                    response.content.decode(),
+                    r'<textarea id="assistant-prompt"[^>]*\brequired\b',
+                )
+
+    def test_mcp_endpoint_lists_superset_tools(self):
+        response = self.client.post(
+            reverse("api_mcp"),
+            data=json.dumps({
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/list",
+            }),
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["jsonrpc"], "2.0")
+        self.assertEqual(
+            {tool["name"] for tool in response.json()["result"]["tools"]},
+            {"list_datasets", "get_dataset", "create_chart", "create_dashboard"},
+        )
+
+    @override_settings(AI_API_KEY="")
+    def test_chat_reports_missing_ai_configuration(self):
+        response = self.client.post(
+            reverse("api_assistant_chat"),
+            data=json.dumps({
+                "prompt": "Tìm dataset việc làm",
+                "dashboard_key": "careers",
+            }),
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("AI_API_KEY", response.json()["error"])
+
+    @override_settings(AI_API_KEY="test-key")
+    @patch("dashboard.superset_mcp.SupersetClient")
+    @patch("dashboard.mcp_views._request_ai")
+    def test_chat_uses_mcp_tools_before_answering(self, request_ai, superset_client):
+        request_ai.side_effect = [
+            {
+                "role": "assistant",
+                "tool_calls": [{
+                    "id": "tool-call-1",
+                    "function": {"name": "list_datasets", "arguments": "{}"},
+                }],
+            },
+            {"role": "assistant", "content": "Đã tìm thấy dataset việc làm."},
+        ]
+        superset_client.return_value.list_datasets.return_value = [
+            {"id": 7, "name": "job_trends", "schema": "dw", "database": "Training DW"}
+        ]
+
+        response = self.client.post(
+            reverse("api_assistant_chat"),
+            data=json.dumps({
+                "prompt": "Tìm dataset việc làm",
+                "dashboard_key": "careers",
+            }),
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["reply"], "Đã tìm thấy dataset việc làm.")
+        self.assertEqual(response.json()["tool_calls"], [
+            {"name": "list_datasets", "is_error": False}
+        ])
+        superset_client.return_value.list_datasets.assert_called_once_with(
+            search="", limit=20
+        )
+
+    @override_settings(AI_API_KEY="test-key")
+    def test_chat_allows_eight_tool_rounds_and_then_returns_the_answer(self):
+        from dashboard.mcp_views import MAX_TOOL_ROUNDS
+
+        tool_responses = [
+            {
+                "role": "assistant",
+                "tool_calls": [{
+                    "id": f"tool-call-{index}",
+                    "function": {"name": "list_datasets", "arguments": "{}"},
+                }],
+            }
+            for index in range(MAX_TOOL_ROUNDS)
+        ]
+        with patch("dashboard.mcp_views.call_tool", return_value=[]), \
+                patch(
+                    "dashboard.mcp_views._request_ai",
+                    side_effect=tool_responses + [
+                        {"role": "assistant", "content": "Không có dữ liệu theo tháng."}
+                    ],
+                ) as request_ai:
+            response = self.client.post(
+                reverse("api_assistant_chat"),
+                data=json.dumps({
+                    "prompt": "Tạo biểu đồ đăng ký theo tháng",
+                    "dashboard_key": "learning",
+                }),
+                content_type="application/json",
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["reply"],
+            "Không có dữ liệu theo tháng.",
+        )
+        self.assertEqual(request_ai.call_count, MAX_TOOL_ROUNDS + 1)
+        self.assertEqual(
+            request_ai.call_args_list[-1].kwargs,
+            {"allow_tools": False},
+        )
+
+    @override_settings(AI_API_KEY="test-key")
+    def test_chat_marks_created_charts_for_inline_dashboard_refresh(self):
+        tool_request = {
+            "role": "assistant",
+            "tool_calls": [{
+                "id": "chart-call",
+                "function": {
+                    "name": "create_chart",
+                    "arguments": json.dumps({
+                        "dataset_id": 8,
+                        "chart_name": "Học viên theo học kỳ",
+                        "viz_type": "echarts_timeseries_bar",
+                        "groupby_column": "semester_label",
+                        "metric_column": "student_count",
+                        "dashboard_key": "learning",
+                    }),
+                },
+            }],
+        }
+        with patch(
+            "dashboard.mcp_views.call_tool",
+            return_value={
+                "id": 41,
+                "name": "Học viên theo học kỳ",
+                "dashboard_key": "learning",
+                "inline": True,
+            },
+        ) as call_tool, patch(
+            "dashboard.mcp_views._request_ai",
+            side_effect=[
+                tool_request,
+                {"role": "assistant", "content": "Đã thêm biểu đồ."},
+            ],
+        ):
+            response = self.client.post(
+                reverse("api_assistant_chat"),
+                data=json.dumps({
+                    "prompt": "Tạo biểu đồ số lượng học viên theo học kỳ",
+                    "dashboard_key": "learning",
+                }),
+                content_type="application/json",
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["tool_calls"][0]["inline_dashboard_key"],
+            "learning",
+        )
+        self.assertEqual(
+            call_tool.call_args.kwargs["dashboard_key"],
+            "learning",
+        )
+
+    @override_settings(
+        SUPERSET_USERNAME="superset-user",
+        SUPERSET_PASSWORD="superset-password",
+        SUPERSET_URL="http://superset.test",
+    )
+    @patch("dashboard.superset_mcp.SupersetClient._request")
+    def test_create_chart_uses_columns_from_the_selected_dataset(self, request_superset):
+        from dashboard.superset_mcp import SupersetClient
+
+        request_superset.side_effect = [
+            {"result": {
+                "columns": [
+                    {"column_name": "month", "type": "STRING"},
+                    {"column_name": "revenue", "type": "DOUBLE"},
+                ],
+            }},
+            {"result": {"id": 41, "slice_name": "Doanh thu theo tháng"}},
+        ]
+
+        result = SupersetClient().create_chart(
+            dataset_id=7,
+            chart_name="Doanh thu theo tháng",
+            viz_type="echarts_timeseries_bar",
+            groupby_column="month",
+            metric_column="revenue",
+            aggregate="SUM",
+            filter_column="month",
+            filter_value="October",
+        )
+
+        self.assertEqual(result["id"], 41)
+        self.assertEqual(
+            result["url"],
+            "http://superset.test/explore/?slice_id=41",
+        )
+        post_call = request_superset.call_args_list[1]
+        self.assertEqual(post_call.args[:2], ("POST", "/api/v1/chart/"))
+        params = json.loads(post_call.args[2]["params"])
+        self.assertEqual(params["x_axis"], "month")
+        self.assertEqual(params["metrics"][0]["column"]["column_name"], "revenue")
+        self.assertEqual(params["adhoc_filters"][0]["comparator"], "October")
+
+    @override_settings(
+        SUPERSET_USERNAME="superset-user",
+        SUPERSET_PASSWORD="superset-password",
+    )
+    @patch("dashboard.superset_mcp.SupersetClient._request")
+    def test_create_chart_rejects_columns_not_in_the_dataset(self, request_superset):
+        from dashboard.superset_mcp import SupersetClient, SupersetToolError
+
+        request_superset.return_value = {"result": {"columns": [
+            {"column_name": "month", "type": "STRING"},
+            {"column_name": "revenue", "type": "DOUBLE"},
+        ]}}
+
+        with self.assertRaisesMessage(SupersetToolError, "không tồn tại"):
+            SupersetClient().create_chart(
+                dataset_id=7,
+                chart_name="Doanh thu",
+                viz_type="echarts_timeseries_bar",
+                groupby_column="month",
+                metric_column="missing_metric",
+                aggregate="SUM",
+            )
+        request_superset.assert_called_once()
+
+    @override_settings(
+        SUPERSET_USERNAME="superset-user",
+        SUPERSET_PASSWORD="superset-password",
+    )
+    @patch("dashboard.superset_mcp.SupersetClient._request")
+    def test_create_chart_rejects_unsupported_superset_visualization(
+        self, request_superset
+    ):
+        from dashboard.superset_mcp import SupersetClient, SupersetToolError
+
+        request_superset.return_value = {"result": {"columns": [
+            {"column_name": "semester_label", "type": "VARCHAR"},
+            {"column_name": "student_count", "type": "BIGINT"},
+        ]}}
+
+        with self.assertRaisesMessage(SupersetToolError, "không được hỗ trợ"):
+            SupersetClient().create_chart(
+                dataset_id=8,
+                chart_name="Học viên theo học kỳ",
+                viz_type="echarts_bar",
+                groupby_column="semester_label",
+                metric_column="student_count",
+                aggregate="SUM",
+            )
+
+        request_superset.assert_called_once()
+
+    @override_settings(
+        SUPERSET_USERNAME="superset-user",
+        SUPERSET_PASSWORD="superset-password",
+        SUPERSET_EMBEDDED_DASHBOARDS={"learning": "embed-id"},
+        SUPERSET_DASHBOARD_IDS={"learning": "1"},
+    )
+    @patch("dashboard.superset_mcp.SupersetClient._request")
+    def test_create_chart_links_chart_to_dashboard_before_adding_layout(
+        self, request_superset
+    ):
+        from dashboard.superset_mcp import SupersetClient
+
+        request_superset.side_effect = [
+            {"result": {"columns": [
+                {"column_name": "semester_label", "type": "VARCHAR"},
+                {"column_name": "student_count", "type": "BIGINT"},
+            ]}},
+            {"result": {"id": 41, "slice_name": "Học viên theo học kỳ"}},
+            {"result": {
+                "id": 1,
+                "dashboard_title": "Dashboard học tập",
+                "charts": [],
+                "position_json": json.dumps({
+                    "ROOT_ID": {"type": "ROOT", "id": "ROOT_ID", "children": ["GRID_ID"]},
+                    "GRID_ID": {"type": "GRID", "id": "GRID_ID", "children": []},
+                }),
+                "json_metadata": "{}",
+                "published": False,
+                "slug": "hoc-tap",
+            }},
+            {"result": {"id": 1}},
+        ]
+
+        result = SupersetClient().create_chart(
+            dataset_id=8,
+            chart_name="Học viên theo học kỳ",
+            viz_type="echarts_timeseries_bar",
+            groupby_column="semester_label",
+            metric_column="student_count",
+            aggregate="SUM",
+            dashboard_key="learning",
+        )
+
+        self.assertTrue(result["inline"])
+        chart_payload = request_superset.call_args_list[1].args[2]
+        self.assertEqual(chart_payload["dashboards"], [1])
+
+    @override_settings(
+        SUPERSET_USERNAME="superset-user",
+        SUPERSET_PASSWORD="superset-password",
+    )
+    @patch("dashboard.superset_mcp.SupersetClient._request")
+    def test_dataset_schema_exposes_its_time_granularity(self, request_superset):
+        from dashboard.superset_mcp import SupersetClient
+
+        request_superset.return_value = {"result": {
+            "table_name": "v_bi_learning_outcomes_by_course",
+            "description": "Thống kê theo học kỳ",
+            "main_dttm_col": None,
+            "columns": [
+                {"column_name": "semester_label", "type": "VARCHAR"},
+                {"column_name": "student_count", "type": "BIGINT"},
+            ],
+        }}
+
+        dataset = SupersetClient().get_dataset(8)
+
+        self.assertEqual(dataset["description"], "Thống kê theo học kỳ")
+        self.assertIsNone(dataset["time_column"])
+        self.assertEqual(dataset["columns"][0]["name"], "semester_label")
+
+    @override_settings(
+        SUPERSET_EMBEDDED_DASHBOARDS={"learning": "embed-id"},
+        SUPERSET_DASHBOARD_IDS={"learning": "1"},
+    )
+    @patch("dashboard.superset_mcp.SupersetClient._request")
+    def test_created_chart_is_added_to_the_page_dashboard(self, request_superset):
+        from dashboard.superset_mcp import SupersetClient
+
+        request_superset.side_effect = [
+            {"result": {
+                "id": 1,
+                "dashboard_title": "Dashboard 1: Quản lý học vụ",
+                "position_json": json.dumps({
+                    "ROOT_ID": {"type": "ROOT", "id": "ROOT_ID", "children": ["GRID_ID"]},
+                    "GRID_ID": {"type": "GRID", "id": "GRID_ID", "children": ["ROW-OLD"]},
+                    "ROW-OLD": {"type": "ROW", "id": "ROW-OLD", "children": []},
+                }),
+                "json_metadata": "{}",
+                "published": False,
+                "slug": "quan-ly-hoc-vu",
+            }},
+            {"result": {"id": 1}},
+        ]
+
+        dashboard_id = SupersetClient().add_chart_to_dashboard(
+            "learning", 41, "Học viên theo học kỳ"
+        )
+
+        self.assertEqual(dashboard_id, 1)
+        update_call = request_superset.call_args_list[1]
+        self.assertEqual(
+            update_call.args[:2],
+            ("PUT", "/api/v1/dashboard/1"),
+        )
+        self.assertTrue(update_call.kwargs["csrf"])
+        updated_layout = json.loads(update_call.args[2]["position_json"])
+        self.assertIn("ROW-ASSISTANT-41", updated_layout["GRID_ID"]["children"])
+        self.assertEqual(
+            updated_layout["CHART-ASSISTANT-41"]["meta"]["chartId"],
+            41,
+        )
