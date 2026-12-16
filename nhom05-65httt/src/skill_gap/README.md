@@ -33,3 +33,7 @@ Cột khuyến nghị:
 - `is_sample`: 1 nếu là dữ liệu mẫu.
 
 File `data/reference/curriculum/curriculum_sample.csv` hiện có là **dữ liệu mẫu minh họa**, không phải đề cương thật.
+
+## Hiển thị trên web
+
+Trang `/dashboard/skill-gap/` (giao diện: Diễm Quỳnh) đọc `GET /api/skill-gap/` (bảng `skill_gap_analysis.csv`) và `GET /api/skill-gap/details/` (`vn_skill_monthly.csv`, `vn_skill_by_industry.csv`, `global_trend_items.csv`, cảnh báo và phạm vi trong `skill_gap_summary.json`). Phần bổ sung trong `static/js/skill_gap_insights.js` hiển thị: nhu cầu kỹ năng theo tháng, kỹ năng theo ngành, xu hướng toàn cầu (WEF), và chi tiết từng kỹ năng khi bấm vào dòng (lý do độ tin cậy, phạm vi khảo sát, xu hướng, học phần đang dạy, ngành tuyển nhiều).

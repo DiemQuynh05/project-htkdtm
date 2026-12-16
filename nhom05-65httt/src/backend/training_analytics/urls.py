@@ -37,6 +37,7 @@ urlpatterns = [
     path("api/ml/risk-predictions/", dashboard_views.api_risk_predictions, name="api_risk_predictions"),
     path("api/ml/risk-model-report/", dashboard_views.api_risk_model_report, name="api_risk_model_report"),
     path("api/skill-gap/", dashboard_views.api_skill_gap, name="api_skill_gap"),
+    path("api/skill-gap/details/", dashboard_views.api_skill_gap_details, name="api_skill_gap_details"),
     path(
         "api/training-recommendations/",
         dashboard_views.api_training_recommendations,

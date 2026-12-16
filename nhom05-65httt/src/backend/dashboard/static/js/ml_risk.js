@@ -312,6 +312,197 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    // ------------------------------------------------------------------ kiểm chứng mô hình
+
+    const featureNames = {
+        asm_avg_score: "Điểm trung bình bài đánh giá",
+        asm_min_score: "Điểm thấp nhất",
+        asm_weighted_score: "Điểm có trọng số",
+        asm_submitted: "Số bài đã nộp",
+        asm_submit_rate: "Tỷ lệ nộp bài",
+        asm_late_count: "Số bài nộp trễ",
+        asm_avg_delay_days: "Số ngày trễ trung bình",
+        vle_total_clicks: "Tổng lượt truy cập",
+        vle_active_days: "Số ngày hoạt động",
+        vle_n_records: "Số bản ghi truy cập",
+        vle_clicks_per_day: "Lượt truy cập mỗi ngày hoạt động",
+        vle_last_active_day: "Ngày truy cập gần nhất",
+        num_of_prev_attempts: "Số lần học lại",
+        studied_credits: "Số tín chỉ đang học",
+        gender: "Giới tính",
+        region: "Khu vực",
+        highest_education: "Trình độ học vấn",
+        imd_band: "Mức thu nhập khu vực (IMD)",
+        age_band: "Nhóm tuổi",
+        disability: "Khuyết tật",
+        code_module: "Học phần"
+    };
+    const outcomeNames = {
+        Fail: ["Không đạt (Fail)", "positive"],
+        Withdrawn: ["Bỏ học (Withdrawn)", "positive"],
+        Pass: ["Đạt (Pass)", "negative"],
+        Distinction: ["Xuất sắc (Distinction)", "negative"]
+    };
+
+    function featureLabel(code) {
+        if (featureNames[code]) return featureNames[code];
+        if (code.startsWith("vle_clicks_")) return `Lượt truy cập loại "${code.slice(11)}"`;
+        return code;
+    }
+
+    function inlineBar(value, max) {
+        const wrap = element("div", "ml-inline-bar");
+        const track = element("div", "ml-bar-track");
+        const fill = element("div", "ml-bar-fill");
+        fill.style.width = `${Math.max(0, Math.min(100, ((Number(value) || 0) / (max || 1)) * 100))}%`;
+        track.append(fill);
+        wrap.append(track, element("span", "", formatMetric(value, 3)));
+        return wrap;
+    }
+
+    function renderRealOulad(report) {
+        const real = report.real_oulad;
+        const target = Number(report.f1_target) || 0.75;
+        const chart = document.getElementById("ml-real-chart");
+        const body = document.getElementById("ml-real-rows");
+        chart.replaceChildren();
+        body.replaceChildren();
+        if (!real || !Array.isArray(real.results) || !real.results.length) {
+            const row = body.insertRow();
+            const cell = row.insertCell();
+            cell.colSpan = 8;
+            cell.className = "ml-muted";
+            cell.textContent = "Chưa chạy thí nghiệm. Chạy src/ml/experiments/real_oulad_experiment.py.";
+            return;
+        }
+        // Trục F1 từ 0,6 đến 0,8 (giới hạn trên tự nới ra nếu có giá trị lớn hơn)
+        const base = 0.6;
+        const ceiling = Math.max(0.8, ...real.results.map((item) => Number((item.final_test_metrics || {}).f1) || 0));
+        const toHeight = (value) => Math.max(14, Math.min(100, (value - base) / (ceiling - base) * 90));
+        real.results.forEach((item) => {
+            const metrics = item.final_test_metrics || {};
+            const f1 = Number(metrics.f1) || 0;
+            const met = f1 >= target;
+            const column = element("div", `ml-column${met ? " met" : ""}${item.cutoff_day === 90 ? " selected" : ""}`);
+            const bar = element("div", "ml-column-bar");
+            bar.style.height = `${toHeight(f1)}%`;
+            bar.append(element("span", "ml-column-value", formatMetric(f1, 3)));
+            column.append(bar,
+                element("span", "ml-column-label", `Ngày ${item.cutoff_day}`));
+            column.title = `${item.best_model} + ${item.calibration}`;
+            chart.append(column);
+
+            const row = body.insertRow();
+            if (item.cutoff_day === 90) row.className = "highlight";
+            appendTextCell(row, String(item.cutoff_day));
+            appendTextCell(row, formatNumber(item.n_scope));
+            appendTextCell(row, formatMetric(metrics.f1, 3));
+            appendTextCell(row, formatMetric(metrics.precision, 3));
+            appendTextCell(row, formatMetric(metrics.recall, 3));
+            appendTextCell(row, formatMetric(metrics.roc_auc, 3));
+            appendTextCell(row, formatMetric(item.rule_baseline_test_f1, 3));
+            const pillCell = row.insertCell();
+            pillCell.append(element("span", `ml-pill ${met ? "ok" : "no"}`, met ? "Đạt" : "Chưa đạt"));
+        });
+        const line = element("div", "ml-target-line");
+        line.style.bottom = `${toHeight(target)}%`;
+        line.append(element("span", "", `F1 ${formatMetric(target, 2)}`));
+        chart.append(line);
+
+        const day90 = real.results.find((item) => item.cutoff_day === 90);
+        const simulated = (report.test_metrics || {}).f1;
+        setText(
+            "ml-real-note",
+            day90
+                ? `${real.dataset || "OULAD gốc"}. Tại ngày 90: F1 ${formatMetric(day90.final_test_metrics.f1, 3)} trên dữ liệu thật, `
+                  + `so với ${formatMetric(simulated, 3)} trên dữ liệu mô phỏng; mô hình vẫn gần gấp đôi luật đơn giản `
+                  + `(${formatMetric(day90.rule_baseline_test_f1, 3)}). Học viên đã rút trước ngày dự báo được loại khỏi đánh giá. `
+                  + "Trục F1 của biểu đồ bắt đầu từ 0,6."
+                : real.dataset || ""
+        );
+    }
+
+    function renderModelComparison(report) {
+        const body = document.getElementById("ml-model-rows");
+        body.replaceChildren();
+        const rows = report.model_comparison || [];
+        const max = Math.max(...rows.map((row) => Number(row.test_f1) || 0), 0.01);
+        rows.forEach((item) => {
+            const row = body.insertRow();
+            const name = String(item.model || "");
+            if (name.includes("mô hình cuối")) row.className = "highlight";
+            if (name.startsWith("RuleBaseline")) row.className = "baseline";
+            appendTextCell(row, name.startsWith("RuleBaseline") ? "Luật đơn giản (không dùng ML)" : name);
+            appendTextCell(row, formatMetric(item.cv_f1, 3));
+            row.insertCell().append(inlineBar(item.test_f1, max));
+            appendTextCell(row, formatMetric(item.test_precision, 3));
+            appendTextCell(row, formatMetric(item.test_recall, 3));
+            appendTextCell(row, formatMetric(item.test_roc_auc, 3));
+        });
+    }
+
+    function renderFeatures(report) {
+        const container = document.getElementById("ml-feature-bars");
+        container.replaceChildren();
+        const features = (report.top_features || []).slice(0, 10);
+        const max = Math.max(...features.map((item) => Number(item.importance_mean) || 0), 1e-6);
+        features.forEach((item) => {
+            const row = element("div", "ml-bar-row");
+            const label = element("span", "", featureLabel(item.feature));
+            label.append(element("small", "", item.feature));
+            const track = element("div", "ml-bar-track");
+            const fill = element("div", "ml-bar-fill");
+            fill.style.width = `${Math.max(1, (Number(item.importance_mean) || 0) / max * 100)}%`;
+            track.append(fill);
+            row.append(label, track, element("span", "", formatMetric(item.importance_mean, 4)));
+            container.append(row);
+        });
+    }
+
+    function renderOutcomes(report) {
+        const container = document.getElementById("ml-outcome-bars");
+        container.replaceChildren();
+        const simulated = report.test_recall_by_final_result || {};
+        const realDay90 = ((report.real_oulad || {}).results || []).find((item) => item.cutoff_day === 90) || {};
+        const real = realDay90.test_detection_rate_by_final_result || {};
+        Object.entries(outcomeNames).forEach(([key, [label, kind]]) => {
+            const box = element("div", `ml-outcome ${kind}`);
+            box.append(element("h5", "", label),
+                element("small", "", kind === "positive" ? "Cần được cảnh báo" : "Không nên bị cảnh báo"));
+            [["Mô phỏng", simulated[key]], ["OULAD gốc", real[key]]].forEach(([name, value]) => {
+                if (value === undefined || value === null) return;
+                const row = element("div", "ml-bar-row");
+                const track = element("div", "ml-bar-track");
+                const fill = element("div", "ml-bar-fill");
+                fill.style.width = `${Math.max(0, Number(value) * 100)}%`;
+                track.append(fill);
+                row.append(element("span", "", name), track, element("span", "", formatPercent(value)));
+                box.append(row);
+            });
+            container.append(box);
+        });
+    }
+
+    function renderValidation(report) {
+        renderRealOulad(report);
+        renderModelComparison(report);
+        renderFeatures(report);
+        renderOutcomes(report);
+    }
+
+    document.querySelectorAll(".ml-tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+            document.querySelectorAll(".ml-tab").forEach((other) => {
+                const active = other === tab;
+                other.classList.toggle("active", active);
+                other.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            document.querySelectorAll(".ml-tab-panel").forEach((panel) => {
+                panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+            });
+        });
+    });
+
     // ------------------------------------------------------------------ bảng học viên
 
     function fillModuleFilter(rows) {
@@ -331,11 +522,19 @@ document.addEventListener("DOMContentLoaded", function () {
         cell.colSpan = columnCount;
         const box = element("div", "ml-detail");
 
+        const level = prediction.predicted_risk_level;
+        const unscored = level === "Insufficient Data" || Number(prediction.has_behaviour_data) === 0;
         const left = element("div");
-        left.append(element("h5", "", "Vì sao mô hình cảnh báo?"));
-        const reasons = reasonsOf(prediction);
-        if (!reasons.length) {
-            left.append(element("p", "ml-muted", "Không có yếu tố nào làm tăng nguy cơ đáng kể so với học viên hoàn thành điển hình."));
+        left.append(element("h5", "", unscored
+            ? "Vì sao chưa có dự báo?"
+            : isFlagged(prediction) ? "Vì sao mô hình cảnh báo?" : "Yếu tố làm tăng nguy cơ (chưa đến mức cảnh báo)"));
+        const reasons = unscored ? [] : reasonsOf(prediction);
+        if (unscored) {
+            left.append(element("p", "ml-detail-text",
+                `Đến ngày ${prediction.cutoff_day ?? 90} của khóa học, học viên chưa có lượt truy cập hệ thống học tập `
+                + "và chưa nộp bài đánh giá nào, nên mô hình không đủ dữ liệu để dự báo."));
+        } else if (!reasons.length) {
+            left.append(element("p", "ml-detail-text", "Không có yếu tố nào làm tăng nguy cơ đáng kể so với học viên hoàn thành điển hình."));
         }
         reasons.forEach((reason) => {
             const line = element("div", "ml-detail-reason");
@@ -354,12 +553,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const right = element("div", "ml-action-box");
         right.append(element("h5", "", "Gợi ý can thiệp"));
         const action = element("div");
-        if (prediction.suggested_action) {
+        if (unscored) {
+            action.append(icon("fa-phone"), document.createTextNode(
+                "Kiểm tra học viên còn theo học không: xác nhận tài khoản và tình trạng đăng ký, liên hệ nếu chưa bắt đầu học."));
+        } else if (prediction.suggested_action) {
             action.append(icon("fa-hand-holding-heart"), document.createTextNode(prediction.suggested_action));
         } else {
             action.textContent = isFlagged(prediction)
                 ? "Chưa có gợi ý."
-                : "Học viên không thuộc nhóm cần can thiệp.";
+                : "Nguy cơ thấp: chưa cần can thiệp, tiếp tục theo dõi định kỳ.";
         }
         right.append(action);
 
@@ -526,7 +728,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (root.dataset.reportUrl) {
         fetchJson(root.dataset.reportUrl)
-            .then(renderReport)
+            .then((report) => {
+                renderReport(report);
+                renderValidation(report);
+            })
             .catch((error) => {
                 setText("ml-model-meta", "Chưa có báo cáo đánh giá.");
                 showError("ml-report-error", `Không tải được báo cáo mô hình: ${error.message}`);

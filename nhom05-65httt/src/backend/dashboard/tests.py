@@ -134,6 +134,51 @@ class MLRiskDashboardTests(TestCase):
         self.assertContains(response, "ml_risk.css")
         self.assertContains(response, "ml-reason-filter")
 
+    def test_model_report_includes_real_oulad_results(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = os.path.join(directory, "report.json")
+            real_path = os.path.join(directory, "real.json")
+            with open(report_path, "w", encoding="utf-8") as f:
+                json.dump({"test_metrics": {"f1": 0.98}}, f)
+            with patch("dashboard.views.RISK_MODEL_REPORT", report_path), \
+                    patch("dashboard.views.RISK_REAL_OULAD_REPORT", real_path):
+                missing = self.client.get(reverse("api_risk_model_report")).json()
+                with open(real_path, "w", encoding="utf-8") as f:
+                    json.dump({"dataset": "OULAD", "results": [
+                        {"cutoff_day": 90, "n_scope": 10, "final_test_metrics": {"f1": 0.71},
+                         "model_comparison": [{"model": "x"}]}]}, f)
+                data = self.client.get(reverse("api_risk_model_report")).json()
+
+        self.assertIsNone(missing["real_oulad"])
+        self.assertEqual(data["test_metrics"]["f1"], 0.98)
+        self.assertEqual(data["real_oulad"]["dataset"], "OULAD")
+        result = data["real_oulad"]["results"][0]
+        self.assertEqual(result["final_test_metrics"]["f1"], 0.71)
+        self.assertNotIn("model_comparison", result)
+
+    def test_ml_dashboard_has_validation_tabs(self):
+        response = self.client.get(reverse("ml_risk"))
+        self.assertContains(response, "KIỂM CHỨNG MÔ HÌNH")
+        self.assertContains(response, "Dữ liệu thật (OULAD gốc)")
+        self.assertContains(response, 'data-panel="features"')
+
+    def test_skill_gap_details_api_returns_trends_and_warnings(self):
+        response = self.client.get(reverse("api_skill_gap_details"))
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        for key in ("monthly", "by_industry", "global_trends", "warnings", "survey_scope"):
+            self.assertIn(key, data)
+        if data["monthly"]:
+            self.assertEqual(set(data["monthly"][0]), {"skill", "month", "frequency", "jobs_in_month", "share"})
+
+    def test_skill_gap_page_loads_insights(self):
+        response = self.client.get(reverse("skill_gap"))
+        self.assertContains(response, reverse("api_skill_gap_details"))
+        self.assertContains(response, "skill_gap_insights.js")
+        self.assertContains(response, "Nhu cầu kỹ năng theo tháng")
+
     def _write_risk_files(self, directory, with_explanations=True):
         import pandas as pd
 

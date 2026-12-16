@@ -77,6 +77,52 @@
         </section>
     </div>
 
+    <section class="ml-panel ml-validation-panel">
+        <div class="ml-panel-heading">
+            <div>
+                <span class="eyebrow">KIỂM CHỨNG MÔ HÌNH</span>
+                <h3>Mô hình hoạt động thế nào trên dữ liệu thật?</h3>
+                <p>Kết quả trên bộ OULAD gốc, so sánh các thuật toán và những yếu tố mô hình dựa vào nhiều nhất.</p>
+            </div>
+        </div>
+        <div class="ml-tabs" role="tablist">
+            <button type="button" class="ml-tab active" role="tab" data-tab="real" aria-selected="true">Dữ liệu thật (OULAD gốc)</button>
+            <button type="button" class="ml-tab" role="tab" data-tab="models" aria-selected="false">So sánh mô hình</button>
+            <button type="button" class="ml-tab" role="tab" data-tab="features" aria-selected="false">Yếu tố quan trọng</button>
+            <button type="button" class="ml-tab" role="tab" data-tab="outcomes" aria-selected="false">Phát hiện theo kết quả</button>
+        </div>
+        <div class="ml-tab-panel" data-panel="real">
+            <div class="ml-real-grid">
+                <div>
+                    <h4 class="ml-subheading">F1 theo ngày dự báo (vạch đỏ: chỉ tiêu dự án)</h4>
+                    <div id="ml-real-chart" class="ml-column-chart"></div>
+                </div>
+                <div>
+                    <table class="ml-table ml-compact-table">
+                        <thead><tr><th>Ngày</th><th>Học viên</th><th>F1</th><th>Precision</th><th>Recall</th><th>ROC-AUC</th><th>Luật đơn giản</th><th>Chỉ tiêu</th></tr></thead>
+                        <tbody id="ml-real-rows"><tr><td colspan="8" class="ml-muted">Đang tải…</td></tr></tbody>
+                    </table>
+                    <p class="ml-note" id="ml-real-note"></p>
+                </div>
+            </div>
+        </div>
+        <div class="ml-tab-panel" data-panel="models" hidden>
+            <table class="ml-table ml-compact-table">
+                <thead><tr><th>Mô hình</th><th>F1 kiểm định chéo</th><th>F1 trên tập test</th><th>Precision</th><th>Recall</th><th>ROC-AUC</th></tr></thead>
+                <tbody id="ml-model-rows"><tr><td colspan="6" class="ml-muted">Đang tải…</td></tr></tbody>
+            </table>
+            <p class="ml-note"><i class="fa-solid fa-circle-info"></i> Số liệu trên dữ liệu mô phỏng (tập test tách riêng). Luật đơn giản: cảnh báo nếu học viên nộp dưới 50% số bài đến hạn hoặc điểm trung bình dưới 40. Mô hình được chọn theo F1 kiểm định chéo 5-fold trên tập huấn luyện, sau đó hiệu chỉnh xác suất.</p>
+        </div>
+        <div class="ml-tab-panel" data-panel="features" hidden>
+            <div id="ml-feature-bars" class="ml-bars ml-feature-bars"></div>
+            <p class="ml-note"><i class="fa-solid fa-circle-info"></i> Tính trên dữ liệu mô phỏng. Độ quan trọng hoán vị (permutation importance): F1 giảm bao nhiêu khi xáo trộn ngẫu nhiên giá trị của đặc trưng đó trên tập test.</p>
+        </div>
+        <div class="ml-tab-panel" data-panel="outcomes" hidden>
+            <div id="ml-outcome-bars" class="ml-outcome-grid"></div>
+            <p class="ml-note"><i class="fa-solid fa-circle-info"></i> Tỷ lệ học viên bị cảnh báo theo kết quả cuối khóa thực tế, tại ngày 90. Với Fail và Withdrawn, tỷ lệ càng cao càng tốt; với Pass và Distinction, đây là tỷ lệ cảnh báo nhầm.</p>
+        </div>
+    </section>
+
     <section class="ml-panel ml-predictions-panel">
         <div class="ml-panel-heading">
             <div>
@@ -138,5 +184,5 @@
     </section>
 </div>
 {% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ml_risk.css' %}?v=2">{% endblock %}
-{% block extra_js %}<script src="{% static 'js/ml_risk.js' %}?v=8"></script>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ml_risk.css' %}?v=6">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/ml_risk.js' %}?v=12"></script>{% endblock %}

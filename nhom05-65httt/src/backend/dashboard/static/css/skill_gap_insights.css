@@ -1,0 +1,44 @@
+/* Bổ sung trang Skill Gap: xu hướng theo tháng, theo ngành, xu hướng toàn cầu, chi tiết kỹ năng */
+.sgi-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(270px, .9fr); gap: 14px; margin-top: 15px; }
+.sgi-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.sgi-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid #e0e5ed; border-radius: 999px; background: #fff; color: #8a94a5; font: inherit; font-size: 10.5px; cursor: pointer; }
+.sgi-chip .sgi-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #d4d9e2; }
+.sgi-chip.active { border-color: var(--chip-color); color: #1d2b43; font-weight: 600; }
+.sgi-chip.active .sgi-chip-dot { background: var(--chip-color); }
+.sgi-line-chart { width: 100%; }
+.sgi-svg { display: block; width: 100%; height: auto; }
+.sgi-grid-line { stroke: #eef1f5; stroke-width: 1; }
+.sgi-axis { fill: #8a94a5; font-size: 10px; }
+.sgi-select { width: 100%; min-height: 34px; margin-bottom: 12px; padding: 0 10px; border: 1px solid #e0e5ed; border-radius: 8px; background: #fff; color: #34425a; font: inherit; font-size: 11px; }
+.sgi-industry-fill { background: linear-gradient(90deg, #0069ba, #000080) !important; }
+
+.sgi-global-panel { margin-top: 15px; }
+.sgi-global-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; max-height: 430px; overflow-y: auto; padding-right: 4px; }
+.sgi-global-card { padding: 12px 14px; border: 1px solid #e8ecf3; border-left: 4px solid #1fba00; border-radius: 10px; background: #fff; }
+.sgi-global-card.down { border-left-color: #d65252; }
+.sgi-global-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sgi-global-head strong { display: block; color: #1d2b43; font-size: 12px; line-height: 1.35; }
+.sgi-global-head small { color: #8a94a5; font-size: 10px; }
+.sgi-growth { flex: 0 0 auto; color: #1c8a06; font-size: 12px; font-weight: 700; }
+.sgi-global-card.down .sgi-growth { color: #c94343; }
+.sgi-global-meta { margin-top: 6px; color: #6b7587; font-size: 10.5px; }
+.sgi-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.sgi-tag { padding: 3px 8px; border-radius: 999px; background: #edf3ff; color: #0069ba; font-size: 10px; }
+
+#sg-table-rows tr:not(.sgi-detail-row) { cursor: pointer; }
+#sg-table-rows tr:not(.sgi-detail-row):hover td { background: #f8fafd; }
+#sg-table-rows tr.sgi-open td { background: #f2f8fd; }
+.sgi-detail-row td { padding: 0 10px 14px !important; background: #f2f8fd; white-space: normal; }
+.sgi-detail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 14px; border: 1px solid #dbe7f4; border-radius: 12px; background: #fff; }
+.sgi-detail-block h5 { margin: 0 0 8px; color: #1d2b43; font-size: 12px; }
+.sgi-detail-block h5 i { color: #0069ba; }
+.sgi-detail-block p, .sgi-detail-block li { margin: 0 0 6px; color: #4c5d78; font-size: 11px; line-height: 1.5; }
+.sgi-detail-block ul { margin: 0 0 6px; padding-left: 18px; }
+.sgi-muted { color: #8a94a5 !important; font-size: 10.5px !important; }
+.sgi-subtitle { margin-top: 8px !important; font-weight: 600; }
+.sgi-recommend { margin-top: 8px !important; padding: 8px 10px; border-radius: 8px; background: #effaeb; color: #23561a !important; font-weight: 600; }
+.sgi-sparkline { margin: 4px 0 6px; }
+
+@media (max-width: 1100px) {
+    .sgi-grid, .sgi-detail { grid-template-columns: 1fr; }
+}

@@ -3,7 +3,7 @@
 {% block title %}Phân tích Skill Gap | Training Analytics{% endblock %}
 {% block page_title %}Phân tích Skill Gap{% endblock %}
 {% block content %}
-<div id="skill-gap-dashboard" data-api-url="{% url 'api_skill_gap' %}">
+<div id="skill-gap-dashboard" data-api-url="{% url 'api_skill_gap' %}" data-details-url="{% url 'api_skill_gap_details' %}">
     <section class="sg-hero">
         <div class="sg-hero-copy">
             <span class="sg-eyebrow">PHÂN TÍCH NHU CẦU & CHƯƠNG TRÌNH ĐÀO TẠO</span>
@@ -67,9 +67,39 @@
             </section>
         </div>
 
+        <div class="sgi-grid">
+            <section class="sg-panel">
+                <div class="sg-panel-heading">
+                    <div><span class="sg-eyebrow">XU HƯỚNG TUYỂN DỤNG VIỆT NAM</span><h3>Nhu cầu kỹ năng theo tháng</h3></div>
+                    <span class="sg-heading-icon"><i class="fa-solid fa-chart-line"></i></span>
+                </div>
+                <p class="sg-panel-description">Tỷ lệ tin tuyển dụng có nhắc tới kỹ năng trong từng tháng. Bấm vào tên kỹ năng để bật/tắt đường.</p>
+                <div id="sgi-trend-chips" class="sgi-chips"></div>
+                <div id="sgi-trend-chart" class="sgi-line-chart"></div>
+            </section>
+            <section class="sg-panel">
+                <div class="sg-panel-heading">
+                    <div><span class="sg-eyebrow">THEO NGÀNH</span><h3>Kỹ năng được tìm nhiều nhất</h3></div>
+                    <span class="sg-heading-icon violet"><i class="fa-solid fa-industry"></i></span>
+                </div>
+                <p class="sg-panel-description">Tỷ lệ tin tuyển dụng trong ngành có yêu cầu kỹ năng.</p>
+                <select id="sgi-industry" class="sgi-select" aria-label="Chọn ngành"></select>
+                <div id="sgi-industry-bars" class="sg-priority-chart"></div>
+            </section>
+        </div>
+
+        <section class="sg-panel sgi-global-panel">
+            <div class="sg-panel-heading">
+                <div><span class="sg-eyebrow">XU HƯỚNG TOÀN CẦU</span><h3>Lĩnh vực và kỹ năng tăng trưởng (Báo cáo WEF)</h3></div>
+                <span class="sg-heading-icon"><i class="fa-solid fa-earth-asia"></i></span>
+            </div>
+            <p class="sg-panel-description">Xếp theo tốc độ tăng trưởng dự báo; kèm mức liên quan tới Việt Nam và các kỹ năng tương ứng trong danh mục.</p>
+            <div id="sgi-global-list" class="sgi-global-list"></div>
+        </section>
+
         <section class="sg-panel sg-results-panel">
             <div class="sg-panel-heading sg-results-heading">
-                <div><span class="sg-eyebrow">DANH MỤC CHI TIẾT</span><h3>Phân tích kỹ năng & khuyến nghị</h3><p class="sg-panel-description">Lọc theo nhóm kỹ năng, mức độ ưu tiên và độ tin cậy của kết quả.</p></div>
+                <div><span class="sg-eyebrow">DANH MỤC CHI TIẾT</span><h3>Phân tích kỹ năng & khuyến nghị</h3><p class="sg-panel-description">Lọc theo nhóm kỹ năng, mức độ ưu tiên và độ tin cậy của kết quả. Bấm vào một dòng để xem chi tiết và lý do độ tin cậy.</p></div>
                 <span id="sg-results-count" class="sg-results-count">—</span>
             </div>
             <div class="sg-filters">
@@ -99,5 +129,5 @@
     </section>
 </div>
 {% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/skill_gap.css' %}?v=1">{% endblock %}
-{% block extra_js %}<script src="{% static 'js/skill_gap.js' %}?v=1"></script>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/skill_gap.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/skill_gap_insights.css' %}?v=1">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/skill_gap.js' %}?v=1"></script><script src="{% static 'js/skill_gap_insights.js' %}?v=3"></script>{% endblock %}

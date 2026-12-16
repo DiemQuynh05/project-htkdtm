@@ -84,6 +84,8 @@ RISK_MODEL_REPORT = os.path.join(_GROUP_DIR, "src", "ml", "reports", "model_eval
 # Lý do cảnh báo & gợi ý can thiệp cho từng học viên - sinh bởi src/ml/explain_risk.py
 RISK_EXPLANATIONS_CSV = os.path.join(_GROUP_DIR, "data", "processed", "ml", "student_risk_explanations.csv")
 RISK_KEY_COLUMNS = ["code_module", "code_presentation", "id_student"]
+# Kiểm chứng trên OULAD gốc - sinh bởi src/ml/experiments/real_oulad_experiment.py
+RISK_REAL_OULAD_REPORT = os.path.join(_GROUP_DIR, "src", "ml", "reports", "real_oulad", "real_oulad_evaluation.json")
 # Kết quả phân tích khoảng trống đào tạo - sinh bởi src/skill_gap/run_skill_gap.py
 SKILL_GAP_DIR = os.path.join(_GROUP_DIR, "data", "processed", "skill_gap")
 
@@ -461,7 +463,55 @@ def api_risk_model_report(request):
     if not os.path.exists(RISK_MODEL_REPORT):
         return JsonResponse({"error": "Chưa có báo cáo. Chạy src/ml/train_risk_model.py."}, status=404)
     with open(RISK_MODEL_REPORT, encoding="utf-8") as f:
-        return JsonResponse(json.load(f), json_dumps_params={"ensure_ascii": False})
+        report = json.load(f)
+    report["real_oulad"] = None
+    if os.path.exists(RISK_REAL_OULAD_REPORT):
+        with open(RISK_REAL_OULAD_REPORT, encoding="utf-8") as f:
+            real = json.load(f)
+        keep = ["cutoff_day", "n_scope", "positive_rate", "best_model", "calibration",
+                "final_test_metrics", "rule_baseline_test_f1", "test_detection_rate_by_final_result"]
+        report["real_oulad"] = {
+            "dataset": real.get("dataset"),
+            "exclusion_rule": real.get("exclusion_rule"),
+            "results": [{k: item.get(k) for k in keep} for item in real.get("results", [])],
+        }
+    return JsonResponse(report, json_dumps_params={"ensure_ascii": False})
+
+
+@login_required
+def api_skill_gap_details(request):
+    """API JSON: dữ liệu bổ sung của Skill Gap cho giao diện.
+
+    Gồm chuỗi thời gian nhu cầu kỹ năng theo tháng, nhu cầu theo ngành, các xu hướng toàn cầu
+    (WEF) và các cảnh báo về phạm vi dữ liệu.
+    """
+    import pandas as pd
+
+    def read(name, columns=None):
+        path = os.path.join(SKILL_GAP_DIR, name)
+        if not os.path.exists(path):
+            return []
+        df = pd.read_csv(path, encoding="utf-8-sig")
+        if columns:
+            df = df[[c for c in columns if c in df.columns]]
+        return json.loads(df.to_json(orient="records", force_ascii=False))
+
+    summary_path = os.path.join(SKILL_GAP_DIR, "skill_gap_summary.json")
+    summary = {}
+    if os.path.exists(summary_path):
+        with open(summary_path, encoding="utf-8") as f:
+            summary = json.load(f)
+    return JsonResponse({
+        "monthly": read("vn_skill_monthly.csv"),
+        "by_industry": read("vn_skill_by_industry.csv"),
+        "global_trends": read("global_trend_items.csv", [
+            "item_name", "category", "growth_rate_pct", "global_demand_level", "direction",
+            "primary_sector", "vietnam_relevance", "mapped_skills", "is_emerging_field",
+        ]),
+        "warnings": summary.get("warnings", []),
+        "survey_scope": summary.get("survey_scope", {}),
+        "generated_at": summary.get("generated_at"),
+    }, json_dumps_params={"ensure_ascii": False})
 
 
 @login_required
