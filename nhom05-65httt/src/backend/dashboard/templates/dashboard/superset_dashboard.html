@@ -1,7 +1,9 @@
 {% extends "dashboard/base_dashboard.html" %}
+{% load static %}
 {% block title %}{{ page_title }} | Training Analytics{% endblock %}
 {% block page_title %}{{ page_title }}{% endblock %}
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/assistant.css' %}?v=2">
 <style>
     .superset-embed-panel { padding: 0; overflow: hidden; }
     .superset-embed-status { padding: 20px; margin: 0; }
@@ -10,6 +12,43 @@
 </style>
 {% endblock %}
 {% block content %}
+<section class="assistant-panel" aria-labelledby="assistant-title"
+    data-chat-url="{% url 'api_assistant_chat' %}"
+    data-dashboard-key="{{ dashboard_key }}"
+    data-superset-url="{{ superset_url }}">
+    <div class="assistant-heading">
+        <div class="assistant-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div>
+            <h2 id="assistant-title">Trợ lý phân tích AI</h2>
+            <p>Hỏi dữ liệu hoặc yêu cầu tạo biểu đồ, dashboard qua MCP và Superset.</p>
+        </div>
+    </div>
+    <div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite">
+        <p class="assistant-message assistant-message-system">
+            Chọn gợi ý bên dưới hoặc nhập yêu cầu phân tích của bạn.
+        </p>
+        {% if not ai_assistant_configured %}
+        <p class="assistant-setup-note">Cần cấu hình AI_API_KEY, AI_MODEL và AI_API_BASE_URL trong .env để bật trợ lý.</p>
+        {% endif %}
+    </div>
+    <div class="assistant-suggestions" aria-label="Gợi ý câu lệnh">
+        <span>Gợi ý:</span>
+        {% for suggestion in assistant_suggestions %}
+        <button class="assistant-suggestion" type="button" data-assistant-prompt="{{ suggestion }}">
+            {{ suggestion }}
+        </button>
+        {% endfor %}
+    </div>
+    <form id="assistant-form" class="assistant-form" novalidate>
+        {% csrf_token %}
+        <label class="visually-hidden" for="assistant-prompt">Nhập câu hỏi hoặc yêu cầu</label>
+        <textarea id="assistant-prompt" name="prompt" rows="2" maxlength="2000"
+            placeholder="Nhập câu hỏi hoặc yêu cầu phân tích…"></textarea>
+        <button id="assistant-submit" type="submit" aria-label="Gửi yêu cầu">
+            <i class="fa-solid fa-paper-plane"></i><span>Gửi</span>
+        </button>
+    </form>
+</section>
 <section class="panel superset-embed-panel">
     {% if dashboard_configured %}
     <p id="superset-embed-status" class="superset-embed-status" role="status">Đang kết nối dashboard…</p>
@@ -29,6 +68,7 @@
 </section>
 {% endblock %}
 {% block extra_js %}
+<script src="{% static 'js/assistant.js' %}?v=2"></script>
 {% if dashboard_configured %}
 <script src="https://unpkg.com/@superset-ui/embedded-sdk@0.4.0"></script>
 <script>
@@ -54,26 +94,39 @@
             return data.token;
         }
 
-        try {
+        async function renderSupersetDashboard() {
+            status.hidden = false;
+            status.setAttribute("role", "status");
+            status.textContent = "Đang tải dashboard…";
             if (!window.supersetEmbeddedSdk) {
-                throw new Error("Không tải được Superset Embedded SDK.");
+                status.setAttribute("role", "alert");
+                status.textContent = "Không tải được Superset Embedded SDK.";
+                return false;
             }
-            await window.supersetEmbeddedSdk.embedDashboard({
-                id: container.dataset.dashboardId,
-                supersetDomain: container.dataset.supersetUrl,
-                mountPoint: container,
-                fetchGuestToken,
-                dashboardUiConfig: {
-                    hideTitle: true,
-                    filters: { visible: false },
-                },
-                referrerPolicy: "strict-origin-when-cross-origin",
-            });
-            status.hidden = true;
-        } catch (error) {
-            status.setAttribute("role", "alert");
-            status.textContent = `Không thể tải dashboard: ${error.message}`;
+            container.replaceChildren();
+            try {
+                await window.supersetEmbeddedSdk.embedDashboard({
+                    id: container.dataset.dashboardId,
+                    supersetDomain: container.dataset.supersetUrl,
+                    mountPoint: container,
+                    fetchGuestToken,
+                    dashboardUiConfig: {
+                        hideTitle: true,
+                        filters: { visible: false },
+                    },
+                    referrerPolicy: "strict-origin-when-cross-origin",
+                });
+                status.hidden = true;
+                return true;
+            } catch (error) {
+                status.setAttribute("role", "alert");
+                status.textContent = `Không thể tải dashboard: ${error.message}`;
+                return false;
+            }
         }
+
+        window.refreshSupersetDashboard = renderSupersetDashboard;
+        await renderSupersetDashboard();
     })();
 </script>
 {% endif %}

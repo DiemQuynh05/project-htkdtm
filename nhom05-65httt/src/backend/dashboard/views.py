@@ -44,6 +44,23 @@ def _post_superset_json(path, payload, bearer_token=None):
 
 def _render_superset_dashboard(request, dashboard_key, page_title, active_menu):
     embed_id = settings.SUPERSET_EMBEDDED_DASHBOARDS.get(dashboard_key, "")
+    assistant_suggestions = {
+        "learning": [
+            "Tạo biểu đồ số lượng học viên theo học kỳ",
+            "So sánh điểm trung bình theo học kỳ",
+            "Phân bố kết quả học tập theo học phần",
+        ],
+        "quality": [
+            "So sánh điểm đánh giá trung bình giữa các nhà cung cấp",
+            "Vẽ tỷ lệ đánh giá tích cực và tiêu cực",
+            "Hiển thị các vấn đề được phản ánh nhiều nhất",
+        ],
+        "careers": [
+            "Tạo biểu đồ xu hướng tin tuyển dụng theo tháng",
+            "Tạo biểu đồ top 10 ngành có nhu cầu tuyển dụng",
+            "So sánh nhu cầu kỹ năng Việt Nam và toàn cầu",
+        ],
+    }
     return render(request, "dashboard/superset_dashboard.html", {
         "active_menu": active_menu,
         "page_title": page_title,
@@ -51,6 +68,8 @@ def _render_superset_dashboard(request, dashboard_key, page_title, active_menu):
         "superset_url": settings.SUPERSET_URL,
         "superset_embed_id": embed_id,
         "dashboard_configured": bool(embed_id),
+        "ai_assistant_configured": bool(settings.AI_API_KEY),
+        "assistant_suggestions": assistant_suggestions[dashboard_key],
     })
 
 # Kết quả mô hình ML dự báo nguy cơ (Nguyễn Anh Quân) - sinh bởi src/ml/predict_risk.py

@@ -9,6 +9,7 @@ from wagtail.documents import urls as wagtaildocs_urls
 from search import views as search_views
 from django.contrib.auth import views as auth_views
 from dashboard import views as dashboard_views
+from dashboard import mcp_views
 
 urlpatterns = [
     path("", dashboard_views.home_redirect, name="home"),
@@ -26,6 +27,8 @@ urlpatterns = [
         dashboard_views.api_superset_guest_token,
         name="superset_guest_token",
     ),
+    path("api/mcp/", mcp_views.api_mcp, name="api_mcp"),
+    path("api/assistant/chat/", mcp_views.api_assistant_chat, name="api_assistant_chat"),
     path("api/ml/risk-predictions/", dashboard_views.api_risk_predictions, name="api_risk_predictions"),
     path("api/ml/risk-model-report/", dashboard_views.api_risk_model_report, name="api_risk_model_report"),
     path("api/skill-gap/", dashboard_views.api_skill_gap, name="api_skill_gap"),
