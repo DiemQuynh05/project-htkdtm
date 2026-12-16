@@ -149,7 +149,24 @@ def _request_ai(messages, allow_tools=True):
             except (json.JSONDecodeError, UnicodeDecodeError) as exc:
                 raise AIServiceError("Nhà cung cấp AI trả về dữ liệu không hợp lệ.") from exc
     except HTTPError as exc:
-        raise AIServiceError(f"Nhà cung cấp AI từ chối yêu cầu (HTTP {exc.code}).") from exc
+        try:
+            error_data = json.loads(exc.read(4096).decode("utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+            error_data = {}
+        provider_error = error_data.get("error") if isinstance(error_data, dict) else None
+        detail = provider_error.get("message") if isinstance(provider_error, dict) else None
+        if isinstance(detail, str):
+            detail = " ".join(detail.split())[:300]
+        else:
+            detail = None
+
+        if exc.code == 503:
+            message = "Nhà cung cấp AI tạm thời không khả dụng (HTTP 503). Hãy thử lại sau."
+        else:
+            message = f"Nhà cung cấp AI từ chối yêu cầu (HTTP {exc.code})."
+        if detail:
+            message = f"{message} Chi tiết: {detail}"
+        raise AIServiceError(message) from exc
     except (URLError, TimeoutError) as exc:
         raise AIServiceError("Không thể kết nối nhà cung cấp AI.") from exc
 

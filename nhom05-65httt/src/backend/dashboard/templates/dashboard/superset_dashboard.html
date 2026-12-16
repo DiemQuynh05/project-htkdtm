@@ -4,6 +4,9 @@
 {% block page_title %}{{ page_title }}{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/assistant.css' %}?v=2">
+{% if dashboard_key == "learning" %}
+<link rel="stylesheet" href="{% static 'css/learning_bottlenecks.css' %}?v=1">
+{% endif %}
 <style>
     .superset-embed-panel { padding: 0; overflow: hidden; }
     .superset-embed-status { padding: 20px; margin: 0; }
@@ -49,6 +52,61 @@
         </button>
     </form>
 </section>
+{% if dashboard_key == "learning" %}
+<section class="learning-bottlenecks-panel" aria-labelledby="learning-bottlenecks-title">
+    <div class="learning-bottlenecks-heading">
+        <div>
+            <span class="eyebrow">PHÂN TÍCH NLP / LLM</span>
+            <h2 id="learning-bottlenecks-title">Điểm nghẽn chất lượng bài giảng</h2>
+            <p>Đối chiếu phản hồi học viên với kết quả các bài đánh giá để ưu tiên nội dung cần cải thiện.</p>
+        </div>
+        <form id="learning-bottlenecks-form" data-analysis-url="{% url 'api_learning_bottlenecks' %}">
+            {% csrf_token %}
+            <button id="learning-bottlenecks-submit" class="learning-bottlenecks-submit" type="submit"
+                {% if not ai_assistant_configured %}disabled{% endif %}>
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span>Phân tích điểm nghẽn</span>
+            </button>
+        </form>
+    </div>
+    <p class="learning-bottlenecks-privacy">
+        Khi bấm phân tích, tối đa 60 phản hồi dưới 4 sao (đã lọc email, liên kết và số điện thoại) được gửi đến nhà cung cấp AI đã cấu hình.
+        Kết quả bài đánh giá được tính trực tiếp từ điểm số trong kho dữ liệu.
+    </p>
+    {% if not ai_assistant_configured %}
+    <p class="learning-bottlenecks-notice" role="status">Cần cấu hình AI_API_KEY, AI_MODEL và AI_API_BASE_URL để bật phân tích.</p>
+    {% endif %}
+    <p id="learning-bottlenecks-status" class="learning-bottlenecks-status" role="status" aria-live="polite">
+        Chạy phân tích để xem các chủ đề phản hồi và bài đánh giá có tỷ lệ không đạt cao.
+    </p>
+    <div class="learning-bottlenecks-grid">
+        <section class="learning-bottlenecks-source" aria-labelledby="feedback-bottlenecks-title">
+            <div class="learning-bottlenecks-source-heading">
+                <span class="learning-bottlenecks-icon feedback"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i></span>
+                <div>
+                    <h3 id="feedback-bottlenecks-title">Điểm nghẽn từ phản hồi</h3>
+                    <p>LLM phân loại các chủ đề học viên đề cập trong đánh giá dưới 4 sao.</p>
+                </div>
+            </div>
+            <div id="feedback-bottlenecks-results" class="learning-bottlenecks-results">
+                <p class="learning-bottlenecks-empty">Chưa có kết quả phân tích.</p>
+            </div>
+        </section>
+        <section class="learning-bottlenecks-source" aria-labelledby="assessment-bottlenecks-title">
+            <div class="learning-bottlenecks-source-heading">
+                <span class="learning-bottlenecks-icon assessment"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                <div>
+                    <h3 id="assessment-bottlenecks-title">Điểm nghẽn từ kết quả học tập</h3>
+                    <p>Tỷ lệ điểm dưới 40 theo học phần và loại bài đánh giá; chỉ tính bài đã có điểm.</p>
+                </div>
+            </div>
+            <div id="assessment-bottlenecks-results" class="learning-bottlenecks-results">
+                <p class="learning-bottlenecks-empty">Chưa có kết quả phân tích.</p>
+            </div>
+        </section>
+    </div>
+</section>
+{% endif %}
 <section class="panel superset-embed-panel">
     {% if dashboard_configured %}
     <p id="superset-embed-status" class="superset-embed-status" role="status">Đang kết nối dashboard…</p>
@@ -69,6 +127,9 @@
 {% endblock %}
 {% block extra_js %}
 <script src="{% static 'js/assistant.js' %}?v=2"></script>
+{% if dashboard_key == "learning" %}
+<script src="{% static 'js/learning_bottlenecks.js' %}?v=1"></script>
+{% endif %}
 {% if dashboard_configured %}
 <script src="https://unpkg.com/@superset-ui/embedded-sdk@0.4.0"></script>
 <script>

@@ -27,6 +27,11 @@ urlpatterns = [
         dashboard_views.api_superset_guest_token,
         name="superset_guest_token",
     ),
+    path(
+        "api/learning/bottlenecks/",
+        dashboard_views.api_learning_bottlenecks,
+        name="api_learning_bottlenecks",
+    ),
     path("api/mcp/", mcp_views.api_mcp, name="api_mcp"),
     path("api/assistant/chat/", mcp_views.api_assistant_chat, name="api_assistant_chat"),
     path("api/ml/risk-predictions/", dashboard_views.api_risk_predictions, name="api_risk_predictions"),
