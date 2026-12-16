@@ -1,300 +1,237 @@
-# Hướng Dẫn Nộp Mã Nguồn Và Báo Cáo Đồ Án (Hệ Thống Kinh Doanh Thông Minh)
+# Hệ Thống Quản Lý Đào Tạo Thông Minh (Nhóm 05 - 65HTTT)
 
-Kho lưu trữ này được thiết lập để quản lý và thu thập mã nguồn, báo cáo đồ án của các nhóm sinh viên học phần Hệ Thống Kinh Doanh Thông Minh (HTKDTM). Sinh viên thực hiện tham gia, phát triển và nộp bài thông qua hệ thống Git và GitHub theo đúng các quy chuẩn kỹ thuật được mô tả dưới đây.
-
----
-
-## 1. Quy Chuẩn Đặt Tên Thư Mục Nhóm
-
-Mỗi nhóm sinh viên bắt buộc phải tạo duy nhất một thư mục riêng biệt tại cấp cao nhất (root) của kho lưu trữ.
-
-### 1.1. Cấu trúc định danh thư mục
-- **Cú pháp quy định:** `<ten-nhom>-<ten-lop>`
-- **Ví dụ chuẩn:**
-  - Nhóm 01 lớp DHTI15A1HN: `nhom01-dhti15a1hn`
-  - Nhóm 02 lớp DHTI15A2HN: `nhom02-dhti15a2hn`
-  - Nhóm 05 lớp CNTT1: `nhom05-cntt1`
-
-### 1.2. Ràng buộc kỹ thuật về tên thư mục
-- Toàn bộ ký tự viết thường (lowercase).
-- Không sử dụng ký tự tiếng Việt có dấu.
-- Không sử dụng dấu khoảng trắng (space).
-- Các thành phần được phân tách duy nhất bằng dấu gạch ngang (`-`).
-- Không sử dụng các ký tự đặc biệt khác (`@`, `#`, `$`, `%`, `&`, `_`, `/`, `\`).
+Ứng dụng **AI (Machine Learning & NLP)** và **Business Intelligence (Data Warehouse & Apache Superset)** trong phân tích dữ liệu học tập, đánh giá chất lượng đào tạo, xu hướng thị trường lao động và hỗ trợ ra quyết định nâng cao chất lượng đào tạo.
 
 ---
 
-## 2. Quy Chuẩn Tạo Và Quản Lý Nhánh Riêng Biệt Cho Từng Nhóm (Branching Strategy)
+## 1. Thông Tin Chung & Thành Viên Nhóm
 
-Để đảm bảo tính độc lập và tránh xung đột mã nguồn giữa các nhóm, quy định về phân nhánh (branching) được áp dụng bắt buộc như sau:
+- **Tên nhóm:** `nhom05-65httt`
+- **Lớp học phần:** Hệ thống kinh doanh thông minh – 65HTTT
+- **Giảng viên hướng dẫn:** ThS. Đỗ Oanh Cường
 
-### 2.1. Quy tắc phân nhánh cốt lõi
-- **Tuyệt đối cấm commit hoặc push trực tiếp vào nhánh `main`:** Nhánh `main` là nhánh tích hợp cuối cùng của học phần, chỉ được cập nhật thông qua Pull Request sau khi giảng viên kiểm duyệt và nghiệm thu.
-- **Mỗi nhóm bắt buộc phải có một nhánh làm việc riêng:** Toàn bộ quá trình phát triển mã nguồn, tải tài liệu và cập nhật tiến độ của nhóm phải được thực hiện trên nhánh riêng của nhóm đó.
+| STT | Họ và Tên | Mã Sinh Viên | Vai Trò | Nhiệm Vụ Phân Công |
+| :-: | :--- | :-: | :--- | :--- |
+| 1 | Nguyễn Thị Diễm Quỳnh | 2351160544 | Nhóm trưởng | NLP & phân tích xu hướng nghề nghiệp |
+| 2 | Đinh Thị Lan Anh | 2351160500 | Thành viên | Thu thập & xử lý dữ liệu |
+| 3 | Nguyễn Quang Đức | 2351160512 | Thành viên | Data Warehouse & BI |
+| 4 | Nguyễn Anh Quân | 2351160541 | Thành viên | AI & Machine Learning |
 
-### 2.2. Cú pháp định danh nhánh nhóm
-- **Cú pháp chuẩn:** `<ten-nhom>-<ten-lop>` (trùng khớp với tên thư mục của nhóm để đồng bộ quản lý).
-- **Ví dụ chuẩn:**
-  - Nhóm 01 lớp DHTI15A1HN: `nhom01-dhti15a1hn`
-  - Nhóm 02 lớp DHTI15A2HN: `nhom02-dhti15a2hn`
-  - Nhóm 05 lớp CNTT1: `nhom05-cntt1`
-
-### 2.3. Quy trình Fork và tạo nhánh nhóm
-Sinh viên không có quyền ghi (Write) trực tiếp vào kho lưu trữ gốc. Mỗi nhóm thực hiện theo mô hình Fork và Pull Request:
-1. Nhóm trưởng thực hiện **Fork** kho lưu trữ gốc `https://github.com/oanhcuongdo/project-htkdtm` về tài khoản GitHub cá nhân (nút **Fork** trên giao diện GitHub).
-2. Nhóm trưởng thêm các thành viên làm Collaborator của kho Fork (Settings, Collaborators) để cùng đẩy mã nguồn lên nhánh nhóm.
-3. Nhóm trưởng clone kho Fork, khai báo kho gốc là `upstream` và tạo nhánh riêng của nhóm:
-```bash
-# 1. Clone kho Fork của nhóm trưởng
-git clone https://github.com/<github-nhom-truong>/project-htkdtm.git
-cd project-htkdtm
-
-# 2. Khai báo kho gốc là upstream
-git remote add upstream https://github.com/oanhcuongdo/project-htkdtm.git
-
-# 3. Tạo và chuyển sang nhánh riêng của nhóm từ main mới nhất
-git checkout main
-git pull upstream main
-git checkout -b <ten-nhom>-<ten-lop>
-
-# 4. Đẩy nhánh riêng của nhóm lên kho Fork
-git push -u origin <ten-nhom>-<ten-lop>
-```
-*Ví dụ cụ thể:*
-```bash
-git checkout -b nhom01-dhti15a1hn
-git push -u origin nhom01-dhti15a1hn
-```
-*Lưu ý:* Trong mô hình này, `origin` là kho Fork của nhóm, `upstream` là kho gốc của giảng viên. Lệnh `git push` tới `upstream` bị từ chối (403) và không được sử dụng.
-
-### 2.4. Quy trình đồng bộ giữa các thành viên trong cùng một nhóm
-Các thành viên trong cùng một nhóm cộng tác trên nhánh của nhóm mình theo các bước:
-1. Lấy danh sách nhánh mới nhất từ GitHub:
-   ```bash
-   git fetch origin
-   ```
-2. Chuyển sang làm việc trên nhánh của nhóm:
-   ```bash
-   git checkout --track origin/<ten-nhom>-<ten-lop>
-   ```
-   *(Trường hợp đã có nhánh cục bộ, chỉ cần chạy: `git checkout <ten-nhom>-<ten-lop>`)*
-3. Trước khi bắt đầu viết mã hoặc thêm tệp, luôn kéo dữ liệu mới nhất của nhóm về:
-   ```bash
-   git pull origin <ten-nhom>-<ten-lop>
-   ```
-4. Đẩy kết quả công việc sau khi commit lên nhánh nhóm:
-   ```bash
-   git push origin <ten-nhom>-<ten-lop>
-   ```
+Chi tiết phân công xem tại [danhsachnhom.md](danhsachnhom.md).
 
 ---
 
-## 3. Quy Chuẩn Cấu Trúc Thư Mục Của Nhóm
-
-Toàn bộ tài liệu, thông tin thành viên và mã nguồn của nhóm phải nằm trọn vẹn bên trong thư mục của nhóm mình. Cấu trúc tổ chức tệp tin yêu cầu như sau:
+## 2. Kiến Trúc & Cấu Trúc Dự Án
 
 ```text
-project-htkdtm/
-├── .gitignore
-├── README.md
-├── _template_nhom/
-│   └── danhsachnhom.md
-└── <tennhom-tenlop>/
-    ├── danhsachnhom.md        # Tệp bắt buộc: Thông tin thành viên và phân công
-    ├── README.md              # (Tùy chọn) Hướng dẫn cài đặt, chạy hệ thống của nhóm
-    ├── docs/                  # Thư mục chứa tài liệu đặc tả, báo cáo đồ án (PDF/DOCX)
-    │   └── baocao_doan.pdf
-    └── src/                   # Thư mục chứa toàn bộ mã nguồn của dự án
-        ├── backend/
-        ├── frontend/
-        └── database/
-```
-
-### Yêu cầu bắt buộc đối với tệp tin `danhsachnhom.md`:
-- Tệp tin phải được đặt trực tiếp tại cấp cao nhất của thư mục nhóm: `<tennhom-tenlop>/danhsachnhom.md`.
-- Sử dụng mẫu có sẵn tại thư mục `_template_nhom/danhsachnhom.md`.
-- Nội dung tệp tin phải bao gồm đầy đủ:
-  - Thông tin tên đề tài, lớp học phần.
-  - Bảng danh sách thành viên: Số thứ tự, Họ và tên, Mã sinh viên, Lớp sinh hoạt, Vai trò (Nhóm trưởng / Thành viên), Nhiệm vụ phân công, Tỷ lệ đóng góp (%), Email.
-  - Hướng dẫn thiết lập môi trường và các bước khởi chạy mã nguồn của nhóm.
-
----
-
-## 4. Quy Định Về Quản Lý Mã Nguồn Và Tệp Tin
-
-1. **Phạm vi thao tác:**
-   - Mỗi nhóm chỉ được phép thêm mới, chỉnh sửa các tệp tin nằm trong thư mục của nhóm mình (`<tennhom-tenlop>/`).
-   - Nghiêm cấm chỉnh sửa, đổi tên hoặc xóa các tệp tin, thư mục của các nhóm khác.
-   - Không chỉnh sửa tệp tin gốc của kho lưu trữ (`README.md`, `.gitignore`, `_template_nhom/`), trừ trường hợp có thông báo từ giảng viên.
-
-2. **Các tệp tin tuyệt đối không đưa lên kho lưu trữ (đã được cấu hình trong `.gitignore`):**
-   - Thư mục thư viện, gói phụ thuộc: `node_modules/`, `venv/`, `env/`, `vendor/`, `packages/`.
-   - Tệp tin cấu hình bảo mật cục bộ: `.env`, `.env.local`, file chứa mật khẩu, API key cá nhân.
-   - Thư mục biên dịch và tệp nhị phân: `dist/`, `build/`, `bin/`, `obj/`, `target/`, `out/`, `*.exe`, `*.dll`.
-   - Tệp bộ nhớ tạm của IDE/OS: `.vscode/`, `.idea/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `Thumbs.db`.
-   - Tệp nén dung lượng lớn: `*.zip`, `*.rar`, `*.tar.gz`, `*.7z` (nếu cần chia sẻ tài nguyên lớn, hãy sử dụng Google Drive/OneDrive và đính kèm liên kết trong tài liệu).
-
----
-
-## 5. Hướng Dẫn Cấu Hình Và Tham Gia Dự Án Dành Cho Sinh Viên
-
-Mọi sinh viên trước khi thực hiện thao tác mã nguồn cần hoàn tất các bước chuẩn bị sau:
-
-### 5.1. Chuẩn bị tài khoản GitHub
-- Mỗi sinh viên cần có một tài khoản GitHub cá nhân đang hoạt động.
-- Gửi tài khoản GitHub (Username) cho nhóm trưởng để được thêm làm Collaborator của kho Fork nhóm (xem mục 2.3).
-
-### 5.2. Cấu hình định danh tác giả trên máy cục bộ
-Để lịch sử commit ghi nhận chính xác danh tính sinh viên, mở Terminal / Git Bash và thiết lập:
-```bash
-git config --global user.name "Họ và Tên Sinh Viên"
-git config --global user.email "email_sinh_vien@example.com"
-```
-*Lưu ý:* `email_sinh_vien@example.com` phải trùng khớp với email đã đăng ký trên tài khoản GitHub.
-
-### 5.3. Lấy mã nguồn dự án về máy cục bộ
-- **Nhóm trưởng:** thực hiện theo mục 2.3 (Fork, clone kho Fork, thêm `upstream`).
-- **Thành viên:** clone kho Fork của nhóm trưởng sau khi chấp nhận lời mời Collaborator:
-```bash
-git clone https://github.com/<github-nhom-truong>/project-htkdtm.git
-cd project-htkdtm
-git checkout --track origin/<ten-nhom>-<ten-lop>
-```
-
----
-
-## 6. Quy Chuẩn Commit Và Push Mã Nguồn Vào Đúng Thư Mục Nhóm
-
-Để đảm bảo không ảnh hưởng đến mã nguồn của nhóm khác và giữ cấu trúc kho lưu trữ chuẩn xác, sinh viên phải tuân thủ nghiêm ngặt quy trình dưới đây.
-
-### 6.1. Quy tắc an toàn bắt buộc khi thao tác tệp
-- **Chỉ làm việc bên trong thư mục nhóm:** Mọi tệp tin mới tạo hoặc sửa đổi bắt buộc phải nằm trong đường dẫn `<tennhom-tenlop>/`.
-- **Không sử dụng lệnh `git add .` ở thư mục gốc:** Thao tác này dễ vô tình đưa cả các tệp ngoài ý muốn hoặc tệp của nhóm khác vào commit.
-- **Luôn chỉ định cụ thể thư mục nhóm khi `git add`:**
-  ```bash
-  git add <tennhom-tenlop>/
-  ```
-
-### 6.2. Trình tự các bước thực hiện commit và push
-
-#### Bước 1: Chuyển sang nhánh riêng của nhóm và đồng bộ mới nhất
-```bash
-git checkout <ten-nhom>-<ten-lop>
-git pull origin <ten-nhom>-<ten-lop>   # origin = kho Fork của nhóm
-```
-
-#### Bước 2: Tạo thư mục nhóm và sao chép biểu mẫu danh sách (nếu chưa có)
-Nếu nhóm chưa có thư mục trên kho lưu trữ:
-1. Tạo thư mục:
-   ```bash
-   mkdir nhom01-dhti15a1hn
-   ```
-2. Sao chép tệp `danhsachnhom.md` từ thư mục mẫu:
-   - Trên Linux/macOS:
-     ```bash
-     cp _template_nhom/danhsachnhom.md nhom01-dhti15a1hn/danhsachnhom.md
-     ```
-   - Trên Windows PowerShell:
-     ```powershell
-     Copy-Item -Path _template_nhom\danhsachnhom.md -Destination nhom01-dhti15a1hn\danhsachnhom.md
-     ```
-3. Mở tệp `nhom01-dhti15a1hn/danhsachnhom.md`, điền đầy đủ và chính xác thông tin các thành viên.
-
-#### Bước 3: Thêm mã nguồn và tài liệu vào thư mục nhóm
-Sao chép toàn bộ thư mục `src/`, `docs/` vào đúng vị trí:
-```text
-nhom01-dhti15a1hn/
-├── danhsachnhom.md
-├── docs/
+nhom05-65httt/
+├── danhsachnhom.md              # Thông tin nhóm và phân công nhiệm vụ
+├── README.md                    # Tài liệu hướng dẫn cài đặt và vận hành hệ thống
+├── data/
+│   ├── raw/                     # Dữ liệu thô (VietJobs, OULAD, Course Reviews, WEF)
+│   ├── processed/               # Dữ liệu đã làm sạch, kết quả ML & Skill Gap
+│   └── reference/curriculum/    # Dữ liệu chương trình đào tạo tham chiếu
+├── docs/                        # Báo cáo, đặc tả kỹ thuật từng phân hệ
 └── src/
-```
-
-#### Bước 4: Kiểm tra trạng thái tệp tin bằng `git status`
-Trước khi đưa tệp vào staging, chạy lệnh kiểm tra:
-```bash
-git status
-```
-*Yêu cầu kiểm tra:* Danh sách tệp hiển thị ở mục `Untracked files` hoặc `Changes not staged for commit` bắt buộc chỉ bắt đầu bằng `<tennhom-tenlop>/`. Nếu xuất hiện tệp ở ngoài thư mục nhóm, phải di chuyển tệp về đúng vị trí trước khi tiếp tục.
-
-#### Bước 5: Đưa tệp vào khu vực theo dõi (Staging Area)
-Chỉ định rõ ràng thư mục nhóm:
-```bash
-git add nhom01-dhti15a1hn/
-```
-
-Kiểm tra lại lần nữa để đảm bảo chỉ có tệp của nhóm được stage:
-```bash
-git status
-```
-
-#### Bước 6: Thực hiện commit
-Commit với thông điệp rõ ràng, tuân thủ cấu trúc chuẩn:
-```bash
-git commit -m "feat(nhom01-dhti15a1hn): nop ma nguon backend va danh sach nhom"
-```
-Cú pháp thông điệp commit: `<loại-thay-đổi>(<tennhom-tenlop>): <mô-tả-ngắn-gọn>`
-- `feat`: Thêm chức năng mới, mã nguồn mới.
-- `fix`: Sửa lỗi mã nguồn.
-- `docs`: Cập nhật tài liệu, tệp danhsachnhom.md.
-
-#### Bước 7: Đẩy nhánh lên GitHub (Push)
-Đẩy nhánh lên kho Fork của nhóm (`origin`):
-```bash
-git push origin <ten-nhom>-<ten-lop>
-```
-*Ví dụ:* `git push origin nhom01-dhti15a1hn`
-
-#### Bước 8: Mở Pull Request (PR) từ kho Fork về nhánh `main` của kho gốc khi nộp bài
-1. Truy cập kho Fork của nhóm trên GitHub, chọn nhánh `<ten-nhom>-<ten-lop>`.
-2. Chọn **Contribute** rồi **Open pull request** (hoặc **Compare & pull request**). Thiết lập:
-   - base repository: `oanhcuongdo/project-htkdtm`, base: `main`.
-   - head repository: kho Fork của nhóm, compare: `<ten-nhom>-<ten-lop>`.
-3. Kiểm tra mục **Files changed** (Các tệp thay đổi): Đảm bảo 100% đường dẫn tệp đều có tiền tố `<tennhom-tenlop>/...`.
-4. Đặt tiêu đề Pull Request:
-   ```text
-   [Nộp bài] <tennhom-tenlop> - <Tên đề tài>
-   ```
-5. Nhấn **Create pull request** để giảng viên đánh giá và phê duyệt.
-
----
-
-## 7. Xử Lý Các Sự Cố Kỹ Thuật Thường Gặp
-
-### 7.1. Xử lý khi lỡ thêm (add) tệp nhầm ngoài thư mục nhóm
-Nếu chạy `git status` và thấy có tệp nằm ngoài thư mục nhóm đã bị đưa vào Staging:
-```bash
-# Hủy staging tệp bị nhầm
-git reset HEAD <duong-dan-tep-bi-nham>
-
-# Di chuyển tệp về đúng thư mục nhóm
-mv <duong-dan-tep> <tennhom-tenlop>/
-```
-
-### 7.2. Xử lý khi bị từ chối push (rejected - non-fast-forward)
-Khi có thành viên khác trong nhóm đã đẩy commit lên nhánh trước bạn:
-```bash
-git pull --rebase origin <ten-nhom>-<ten-lop>
-git push origin <ten-nhom>-<ten-lop>
-```
-
-### 7.3. Giữ nhánh nhóm luôn cập nhật với nhánh `main` của kho gốc
-```bash
-git checkout <ten-nhom>-<ten-lop>
-git fetch upstream
-git merge upstream/main
-git push origin <ten-nhom>-<ten-lop>
+    ├── data_pipeline/           # Pipeline thu thập, làm sạch, chuẩn hóa & kiểm định dữ liệu
+    ├── skill_gap/               # Phân tích khoảng trống kỹ năng đào tạo (Skill Gap)
+    ├── ml/                      # Mô hình AI/ML dự báo nguy cơ không hoàn thành khóa học
+    ├── database/                # Schema PostgreSQL 16, Star Schema (dw.*) & ETL Python
+    ├── bi/                      # Apache Superset 4.0.2 + PostgreSQL 16 + Redis 7 (Docker)
+    └── backend/                 # Web App Django 5.2.8 + Wagtail CMS 6.4.2 + MCP Assistant
 ```
 
 ---
 
-## 8. Danh Sách Kiểm Tra Trước Khi Nộp Bài (Checklist)
+## 3. Yêu Cầu Môi Trường
 
-| STT | Tiêu chí kiểm tra | Yêu cầu kỹ thuật | Trạng thái |
-| :-: | :--- | :--- | :-: |
-| 1 | Nhánh làm việc riêng | Làm việc 100% trên nhánh riêng `<ten-nhom>-<ten-lop>` của kho Fork, không commit trực tiếp vào `main`. | Bắt buộc |
-| 2 | Cú pháp tên thư mục | Đúng định dạng `<tennhom-tenlop>`, toàn bộ chữ thường, không dấu, không khoảng trắng. | Bắt buộc |
-| 3 | Vị trí tệp tin | 100% tệp tin của nhóm nằm trọn vẹn trong thư mục `<tennhom-tenlop>/`. | Bắt buộc |
-| 4 | Tệp `danhsachnhom.md` | Có mặt tại thư mục gốc của nhóm, điền đầy đủ thông tin thành viên và phân công. | Bắt buộc |
-| 5 | Kiểm soát tệp tin rác | Không commit `node_modules/`, `venv/`, `.env`, tệp tạm IDE, tệp nhị phân nén lớn. | Bắt buộc |
-| 6 | Lệnh `git add` | Luôn sử dụng `git add <tennhom-tenlop>/`, không `git add .` tại thư mục gốc. | Bắt buộc |
-| 7 | Tính toàn vẹn nhánh chung | Không sửa đổi, không xóa thư mục hoặc mã nguồn của các nhóm khác. | Bắt buộc |
+- **Hệ điều hành:** Windows 10/11 64-bit (hoặc Linux/macOS tương thích).
+- **Python:** Python `3.12` (khuyến nghị `3.12.3`).
+- **Docker:** Docker Desktop (kèm Docker Compose) để khởi chạy PostgreSQL 16, Redis 7 và Apache Superset 4.0.2.
+- *(Tùy chọn)* **PostgreSQL 16.x** cài đặt cục bộ nếu không sử dụng Docker.
+
+---
+
+## 4. Hướng Dẫn Cài Đặt & Khởi Chạy Hệ Thống
+
+> **Lưu ý:** Toàn bộ các lệnh dưới đây sử dụng **PowerShell** và thực hiện từ thư mục `nhom05-65httt` (trừ khi có ghi chú chuyển thư mục riêng).
+
+### Bước 1: Tạo môi trường ảo Python & cài đặt thư viện
+
+```powershell
+cd nhom05-65httt
+
+# Tạo và kích hoạt virtual environment dùng chung cho các module
+python -m venv src\backend\.venv
+src\backend\.venv\Scripts\Activate.ps1
+
+# Cài đặt đầy đủ thư viện cho Backend, ML và Skill Gap
+python -m pip install --upgrade pip
+python -m pip install -r src\backend\requirements.txt
+python -m pip install -r src\ml\requirements.txt
+python -m pip install -r src\skill_gap\requirements.txt
+```
+
+> **Lưu ý về phiên bản `scikit-learn`:** Mô hình `src/ml/models/risk_model.joblib` được huấn luyện với `scikit-learn==1.9.1`. Nếu sử dụng phiên bản khác, cần chạy lại `train_risk_model.py` ở Bước 4.
+
+---
+
+### Bước 2: Chạy Data Pipeline (Thu thập & làm sạch dữ liệu)
+
+*(Dữ liệu đã xử lý hiện có sẵn trong `data/processed/`. Chỉ cần chạy lại bước này khi muốn tái tạo hoặc cập nhật dữ liệu mới.)*
+
+```powershell
+python src\data_pipeline\run_pipeline.py
+python src\data_pipeline\verify_data_quality.py
+```
+
+Kết quả làm sạch và báo cáo chất lượng dữ liệu (`data_quality_report.json`) được xuất vào `data/processed/`.
+
+---
+
+### Bước 3: Chạy Module Phân Tích Khoảng Trống Đào Tạo (Skill Gap)
+
+```powershell
+python src\skill_gap\run_skill_gap.py
+```
+
+Nếu muốn chạy phân tích với file đề cương chương trình đào tạo tùy chỉnh:
+
+```powershell
+python src\skill_gap\run_skill_gap.py --curriculum data\reference\curriculum\<ten_file>.csv
+```
+
+Kết quả được lưu tại `data/processed/skill_gap/`. Xem chi tiết tại [src/skill_gap/README.md](src/skill_gap/README.md).
+
+---
+
+### Bước 4: Chạy Module AI/ML Dự Báo Nguy Cơ Học Viên
+
+```powershell
+python src\ml\train_risk_model.py     # Huấn luyện, hiệu chỉnh xác suất và lưu mô hình (mặc định cutoff = ngày 90)
+python src\ml\predict_risk.py         # Chấm điểm dự báo nguy cơ (out-of-fold)
+python src\ml\explain_risk.py         # Sinh lý do cảnh báo và gợi ý can thiệp
+```
+
+- Có thể truyền `--cutoff 60` cho `train_risk_model.py` để huấn luyện mô hình cảnh báo sớm hơn.
+- Kết quả dự báo và giải thích được lưu tại `data/processed/ml/`.
+- **Quan trọng:** Sau mỗi lần chạy lại `train_risk_model.py`, `model_version` sẽ thay đổi; cần chạy lại `predict_risk.py`, `explain_risk.py` và `etl_warehouse.py` (ở Bước 5) để đồng bộ lên Data Warehouse và Superset.
+
+---
+
+### Bước 5: Khởi Động Data Warehouse (PostgreSQL) & Apache Superset (BI)
+
+#### 5.1. Khởi chạy stack BI bằng Docker Compose
+
+```powershell
+cd src\bi
+copy .env.example .env
+# (Tùy chọn) Chạy lệnh sau nếu muốn đóng gói lại file bundle dashboard
+# python build_superset_bundle.py
+
+docker compose up -d
+```
+
+Sau khi container khởi động xong:
+- **Apache Superset:** `http://localhost:8088` (Tài khoản mặc định: `admin` / `admin`)
+- **PostgreSQL 16 (từ máy host Windows):** `127.0.0.1:55432` (User: `postgres`, Password: `postgrespassword`, DB: `training_analytics`)
+
+*(Nếu chỉ muốn chạy riêng PostgreSQL không kèm Superset, có thể dùng `docker compose up -d` trong `src/database/` với cổng `5432`.)*
+
+#### 5.2. Nạp toàn bộ dữ liệu sạch vào Data Warehouse (`dw.*`)
+
+Quay lại thư mục `nhom05-65httt`, đảm bảo `src/backend/.env` đã có thông tin kết nối PostgreSQL (`DB_HOST=127.0.0.1`, `DB_PORT=55432`, `DB_NAME=training_analytics`, `DB_USER=postgres`, `DB_PASSWORD=postgrespassword`), sau đó chạy ETL:
+
+```powershell
+cd ..\..
+python src\database\etl_warehouse.py
+```
+
+Lệnh này sẽ khởi tạo lược đồ hình sao `dw.*`, nạp toàn bộ dữ liệu sạch từ `data/processed/` (bao gồm kết quả ML và Skill Gap) và cập nhật các BI Views cho 3 Dashboard trên Superset.
+
+---
+
+### Bước 6: Cấu Hình & Khởi Chạy Web Backend (Django + Wagtail)
+
+#### 6.1. Cấu hình biến môi trường
+
+```powershell
+cd src\backend
+copy .env.example .env
+```
+
+Mở `src/backend/.env` và cập nhật cấu hình phù hợp:
+- **Cơ sở dữ liệu:**
+  - Mặc định `DB_ENGINE=sqlite` để chạy nhanh ở môi trường phát triển.
+  - Để kết nối với PostgreSQL Data Warehouse ở Bước 5, cập nhật:
+    ```env
+    DB_ENGINE=postgresql
+    DB_NAME=training_analytics
+    DB_USER=postgres
+    DB_PASSWORD=postgrespassword
+    DB_HOST=127.0.0.1
+    DB_PORT=55432
+    ```
+- **Nhúng Dashboard Superset & Trợ lý AI MCP (tùy chọn):** Điền `SUPERSET_URL`, `SUPERSET_API_URL`, `SUPERSET_USERNAME`, `SUPERSET_PASSWORD`, `SUPERSET_EMBED_*_ID` và `AI_API_BASE_URL`, `AI_API_KEY`, `AI_MODEL` theo hướng dẫn chi tiết trong [src/backend/README.md](src/backend/README.md).
+
+#### 6.2. Khởi tạo cơ sở dữ liệu Django & tài khoản quản trị
+
+```powershell
+python manage.py migrate
+python manage.py shell -c "from django.contrib.auth import get_user_model; User=get_user_model(); u, _ = User.objects.get_or_create(username='admin', defaults={'email':'admin@example.com'}); u.is_staff=True; u.is_superuser=True; u.set_password('admin123'); u.save()"
+```
+
+#### 6.3. Khởi chạy Web Server
+
+```powershell
+python manage.py runserver
+```
+
+Truy cập hệ thống trên trình duyệt:
+- **Đăng nhập:** `http://127.0.0.1:8000/login/` (Tài khoản: `admin` / `admin123`)
+- **Trang chủ / Tổng quan Dashboard:** `http://127.0.0.1:8000/dashboard/`
+- **Quản lý & phân tích học tập:** `http://127.0.0.1:8000/dashboard/hoc-tap/`
+- **Chất lượng đào tạo:** `http://127.0.0.1:8000/dashboard/chat-luong/`
+- **Xu hướng ngành nghề:** `http://127.0.0.1:8000/dashboard/nganh-nghe/`
+- **Phân tích khoảng trống đào tạo (Skill Gap):** `http://127.0.0.1:8000/dashboard/skill-gap/`
+- **Dự báo nguy cơ học viên (AI/ML):** `http://127.0.0.1:8000/dashboard/du-bao-nguy-co/`
+- **Đề xuất chương trình đào tạo:** `http://127.0.0.1:8000/dashboard/de-xuat/`
+- **Wagtail Admin / Django Admin:** `http://127.0.0.1:8000/admin/` | `http://127.0.0.1:8000/django-admin/`
+
+---
+
+## 5. Kiểm Thử Hệ Thống (Testing)
+
+Từ thư mục `nhom05-65httt` (đã kích hoạt `.venv`):
+
+```powershell
+# 1. Kiểm thử Backend Django
+python src\backend\manage.py test
+
+# 2. Kiểm thử Module Skill Gap
+python -m pytest src\skill_gap\tests -v
+
+# 3. Kiểm thử Module AI/ML
+python -m pytest src\ml\tests -v -rs
+
+# 4. Kiểm thử cấu hình YAML Dashboard Superset
+python -m pytest src\bi\tests -v
+```
+
+Để chạy kiểm thử **Data Warehouse & BI Views trên PostgreSQL thật** (yêu cầu container PostgreSQL ở Bước 5 đang chạy):
+
+```powershell
+$env:TEST_PG_ADMIN_DSN = "postgresql://postgres:postgrespassword@127.0.0.1:55432/postgres"
+python -m pytest src\database\tests -v -rs
+```
+
+---
+
+## 6. Tài Liệu Chi Tiết Từng Phân Hệ
+
+- **Thu thập & xử lý dữ liệu:** [docs/BAO_CAO_THU_THAP_XU_LY_DU_LIEU_LAN_ANH.md](docs/BAO_CAO_THU_THAP_XU_LY_DU_LIEU_LAN_ANH.md)
+- **Phân tích khoảng trống đào tạo (Skill Gap):** [docs/PHAN_TICH_KHOANG_TRONG_DAO_TAO.md](docs/PHAN_TICH_KHOANG_TRONG_DAO_TAO.md) | [src/skill_gap/README.md](src/skill_gap/README.md)
+- **Đề xuất chương trình đào tạo:** [docs/DE_XUAT_CHUONG_TRINH_DAO_TAO.md](docs/DE_XUAT_CHUONG_TRINH_DAO_TAO.md)
+- **AI & Machine Learning dự báo nguy cơ:** [docs/AI_ML_DU_BAO_NGUY_CO.md](docs/AI_ML_DU_BAO_NGUY_CO.md) | [src/ml/README.md](src/ml/README.md)
+- **Data Warehouse & Business Intelligence:** [docs/DATA_WAREHOUSE_BI.md](docs/DATA_WAREHOUSE_BI.md) | [src/database/README.md](src/database/README.md) | [src/bi/README.md](src/bi/README.md)
+- **Backend Web & Tích hợp MCP:** [src/backend/README.md](src/backend/README.md)
