@@ -6,13 +6,18 @@ from urllib.request import Request, urlopen
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.db import connection
+from django.db import DatabaseError, connection
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from .models import TrainingProgramReview
+from .learning_bottlenecks import (
+    BottleneckAnalysisError,
+    analyze_learning_bottlenecks,
+)
+from .mcp_views import AIServiceError
 from .training_recommendations import build_training_recommendations
 logger = logging.getLogger(__name__)
 
@@ -262,6 +267,39 @@ def api_superset_guest_token(request, dashboard_key):
     response = JsonResponse({"token": guest_token})
     response["Cache-Control"] = "no-store"
     return response
+
+
+@login_required
+@require_POST
+def api_learning_bottlenecks(request):
+    if not settings.AI_API_KEY:
+        return JsonResponse(
+            {"error": "Cần cấu hình AI_API_KEY, AI_MODEL và AI_API_BASE_URL để phân tích phản hồi."},
+            status=503,
+        )
+
+    try:
+        result = analyze_learning_bottlenecks()
+    except AIServiceError as exc:
+        logger.warning("Learning bottleneck AI analysis failed: %s", exc)
+        return JsonResponse(
+            {"error": "Không thể hoàn tất phân tích bằng AI.", "detail": str(exc)},
+            status=502,
+        )
+    except BottleneckAnalysisError as exc:
+        logger.warning("Learning bottleneck AI response was invalid: %s", exc)
+        return JsonResponse(
+            {"error": "Mô hình AI trả về kết quả phân tích không hợp lệ.", "detail": str(exc)},
+            status=502,
+        )
+    except DatabaseError:
+        logger.exception("Unable to load learning bottleneck source data.")
+        return JsonResponse(
+            {"error": "Không thể truy vấn dữ liệu phản hồi và bài đánh giá trong kho dữ liệu."},
+            status=503,
+        )
+
+    return JsonResponse(result, json_dumps_params={"ensure_ascii": False})
 
 
 @login_required

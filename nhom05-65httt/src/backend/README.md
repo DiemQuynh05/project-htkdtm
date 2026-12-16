@@ -77,6 +77,8 @@ Trợ lý kiểm tra cột và độ chi tiết thời gian trước khi tạo b
 
 Biểu đồ cột dùng loại `echarts_timeseries_bar`, tương thích với Superset đang cấu hình. Biểu đồ được liên kết với dashboard Superset tương ứng và thêm vào bố cục; dashboard nhúng trên trang sẽ tự làm mới để hiển thị kết quả. Nếu các dashboard Superset có ID số khác mặc định `1`, `2`, `3`, cấu hình `SUPERSET_DASHBOARD_LEARNING_PK`, `SUPERSET_DASHBOARD_QUALITY_PK` và `SUPERSET_DASHBOARD_CAREERS_PK` trong `.env`.
 
+Trang **Quản lý & phân tích học tập** có mục **Điểm nghẽn chất lượng bài giảng**. Khi người dùng chạy phân tích, LLM phân loại tối đa 60 phản hồi dưới 4 sao theo chủ đề; backend lọc email, liên kết và số điện thoại trước khi gửi văn bản tới nhà cung cấp AI. Kết quả học tập được tính riêng từ bài đánh giá đã có điểm (dưới 40 là không đạt), nhóm theo học phần và loại bài, chỉ hiển thị nhóm có ít nhất 5 bài. Hai nguồn được trình bày tách biệt để không nhầm phản hồi cảm nhận với kết quả kiểm tra. Tính năng cần kết nối PostgreSQL Data Warehouse và cấu hình AI như phần dưới.
+
 Thêm thông tin nhà cung cấp LLM tương thích OpenAI Chat Completions vào `src/backend/.env` (không commit khóa API):
 
 ```text
