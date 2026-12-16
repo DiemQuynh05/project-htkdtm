@@ -89,8 +89,16 @@ SELECT
 FROM dw.fact_wef_trends w
 JOIN dw.dim_industry di ON di.industry_sk = w.industry_sk
 LEFT JOIN vn_skills vn
-    ON w.item_name ILIKE '%' || vn.skill_name || '%'
-    OR w.trend_description ILIKE '%' || vn.skill_name || '%'
+    ON w.item_name ~* (
+        '(^|[^[:alnum:]])'
+        || regexp_replace(vn.skill_name, '([.^$*+?()\[\]{}\\|])', '\\\1', 'g')
+        || '([^[:alnum:]]|$)'
+    )
+    OR w.trend_description ~* (
+        '(^|[^[:alnum:]])'
+        || regexp_replace(vn.skill_name, '([.^$*+?()\[\]{}\\|])', '\\\1', 'g')
+        || '([^[:alnum:]]|$)'
+    )
 GROUP BY
     w.trend_id, w.category, w.item_name, di.industry_name,
     w.growth_rate_pct, w.global_demand_level, w.reskilling_months, w.vietnam_relevance;

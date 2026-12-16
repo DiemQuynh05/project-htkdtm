@@ -126,3 +126,25 @@ JOIN dw.dim_student ds ON ds.student_sk = f.student_sk
 GROUP BY
     dc.code_module, dc.code_presentation, dsem.semester_label,
     f.final_result, f.risk_level, ds.age_band, ds.highest_education;
+
+-- 5. Phân tích mức độ tương tác tài nguyên học tập VLE theo học phần & loại hoạt động
+CREATE OR REPLACE VIEW dw.v_bi_vle_engagement AS
+SELECT
+    dc.code_module,
+    dc.code_presentation,
+    dsem.semester_label,
+    v.activity_type,
+    COALESCE(f.final_result, 'Unknown') AS final_result,
+    COUNT(DISTINCT v.student_sk) AS active_students,
+    SUM(v.total_clicks) AS total_clicks,
+    ROUND(AVG(v.total_clicks), 1) AS avg_clicks_per_student,
+    ROUND(AVG(v.active_days_count), 1) AS avg_active_days
+FROM dw.fact_vle_engagement v
+JOIN dw.dim_course dc ON dc.course_sk = v.course_sk
+JOIN dw.dim_semester dsem ON dsem.code_presentation = dc.code_presentation
+LEFT JOIN dw.fact_ket_qua_hoc_tap f
+    ON f.student_sk = v.student_sk
+   AND f.course_sk = v.course_sk
+GROUP BY
+    dc.code_module, dc.code_presentation, dsem.semester_label,
+    v.activity_type, COALESCE(f.final_result, 'Unknown');

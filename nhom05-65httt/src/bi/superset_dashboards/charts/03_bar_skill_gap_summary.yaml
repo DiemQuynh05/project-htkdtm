@@ -1,0 +1,19 @@
+slice_name: Phân bố khoảng trống kỹ năng theo nhóm lĩnh vực
+description: Số lượng kỹ năng theo nhóm lĩnh vực và mức độ khoảng trống đào tạo (Skill Gap).
+viz_type: echarts_timeseries_bar
+params:
+  viz_type: echarts_timeseries_bar
+  x_axis: skill_group
+  metrics:
+  - total_skills
+  groupby:
+  - gap_case
+  orientation: horizontal
+  stack: Stack
+  show_legend: true
+  rich_tooltip: true
+  y_axis_format: ',d'
+  color_scheme: supersetColors
+uuid: 33333333-3333-3333-3333-333333333006
+version: 1.0.0
+dataset_uuid: 22222222-2222-2222-2222-222222223006

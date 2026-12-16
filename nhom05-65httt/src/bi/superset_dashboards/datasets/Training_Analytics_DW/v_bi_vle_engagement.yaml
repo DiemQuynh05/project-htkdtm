@@ -1,0 +1,36 @@
+table_name: v_bi_vle_engagement
+main_dttm_col: null
+description: Phân tích mức độ tương tác tài nguyên học tập VLE theo học phần, học kỳ và loại hoạt động
+schema: dw
+filter_select_enabled: true
+uuid: 22222222-2222-2222-2222-222222221008
+metrics:
+- metric_name: sum_clicks
+  verbose_name: Tổng lượt tương tác VLE (clicks)
+  expression: SUM(total_clicks)
+- metric_name: avg_clicks_metric
+  verbose_name: Số clicks TB / học viên
+  expression: ROUND(SUM(total_clicks)::numeric / NULLIF(SUM(active_students), 0), 1)
+columns:
+- column_name: code_module
+  type: VARCHAR
+- column_name: code_presentation
+  type: VARCHAR
+- column_name: semester_label
+  type: VARCHAR
+- column_name: activity_type
+  type: VARCHAR
+  verbose_name: Loại tài nguyên VLE
+- column_name: final_result
+  type: VARCHAR
+  verbose_name: Kết quả học tập
+- column_name: active_students
+  type: BIGINT
+- column_name: total_clicks
+  type: BIGINT
+- column_name: avg_clicks_per_student
+  type: NUMERIC
+- column_name: avg_active_days
+  type: NUMERIC
+version: 1.0.0
+database_uuid: 11111111-1111-1111-1111-111111111001
