@@ -275,3 +275,18 @@ CREATE TABLE dw.fact_wef_trends (
     vietnam_relevance VARCHAR(50),
     trend_description TEXT
 );
+
+-- =============================================================================
+-- 3. BẢNG METADATA & KIỂM TOÁN ETL (AUDIT LOG)
+-- =============================================================================
+-- Không dùng DROP TABLE để giữ lịch sử các lần chạy ETL (full & incremental).
+CREATE TABLE IF NOT EXISTS dw.etl_run_log (
+    run_id BIGSERIAL PRIMARY KEY,
+    run_mode VARCHAR(20) NOT NULL,           -- full | incremental
+    started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    finished_at TIMESTAMP,
+    status VARCHAR(20) NOT NULL,             -- running | success | failed
+    total_dw_rows BIGINT DEFAULT 0,
+    table_counts JSONB,
+    notes TEXT
+);

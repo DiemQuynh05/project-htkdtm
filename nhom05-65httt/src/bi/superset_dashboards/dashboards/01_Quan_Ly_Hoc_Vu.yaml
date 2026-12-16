@@ -16,6 +16,7 @@ position:
     children:
     - ROW-KPI
     - ROW-CHARTS
+    - ROW-VLE
     - ROW-ML
     - ROW-TABLE
   ROW-KPI:
@@ -36,6 +37,13 @@ position:
     children:
     - CHART-FUNNEL
     - CHART-OUTCOMES
+  ROW-VLE:
+    type: ROW
+    id: ROW-VLE
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    children:
+    - CHART-VLE-ENGAGEMENT
   ROW-ML:
     type: ROW
     id: ROW-ML
@@ -133,6 +141,15 @@ position:
       sliceName: Thống kê kết quả học tập theo học phần
       width: 6
       height: 50
+  CHART-VLE-ENGAGEMENT:
+    type: CHART
+    id: CHART-VLE-ENGAGEMENT
+    meta:
+      chartId: 111
+      uuid: 33333333-3333-3333-3333-333333331011
+      sliceName: Mức độ tương tác tài nguyên VLE theo loại hoạt động
+      width: 12
+      height: 45
   CHART-RISK-TABLE:
     type: CHART
     id: CHART-RISK-TABLE

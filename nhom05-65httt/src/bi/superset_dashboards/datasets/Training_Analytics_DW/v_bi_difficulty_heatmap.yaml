@@ -7,7 +7,7 @@ uuid: 22222222-2222-2222-2222-222222222003
 metrics:
 - metric_name: avg_failure_rate
   verbose_name: Tỷ lệ làm sai / không đạt (%)
-  expression: AVG(failure_rate_pct)
+  expression: ROUND(SUM(fail_count) * 100.0 / NULLIF(SUM(total_submissions), 0), 2)
 columns:
 - column_name: topic_module
   type: VARCHAR
@@ -17,6 +17,8 @@ columns:
   type: BIGINT
 - column_name: avg_score
   type: NUMERIC
+- column_name: fail_count
+  type: BIGINT
 - column_name: failure_rate_pct
   type: NUMERIC
 version: 1.0.0

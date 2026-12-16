@@ -10,7 +10,7 @@ metrics:
   expression: SUM(total_job_postings)
 - metric_name: mean_salary_mid
   verbose_name: Mức lương TB (Triệu VNĐ)
-  expression: AVG(avg_salary_mid_mil)
+  expression: ROUND(SUM(CASE WHEN avg_salary_mid_mil IS NOT NULL THEN avg_salary_mid_mil * total_job_postings ELSE 0 END) / NULLIF(SUM(CASE WHEN avg_salary_mid_mil IS NOT NULL THEN total_job_postings ELSE 0 END), 0), 2)
 columns:
 - column_name: industry_name
   type: VARCHAR

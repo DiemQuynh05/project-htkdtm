@@ -7,9 +7,11 @@ tích hợp kết quả mô hình ML vào Dashboard 1 (Quản lý học vụ).
 Chạy (từ thư mục nhom05-65httt):  python -m pytest src/bi/tests -v
 """
 
+import importlib.util
 import json
 import os
 import re
+import zipfile
 
 import pytest
 import yaml
@@ -29,7 +31,13 @@ ML_CHART_UUIDS = {
     "33333333-3333-3333-3333-333333331010",  # Bar đối chiếu dự báo vs thực tế
 }
 RISK_TABLE_CHART_UUID = "33333333-3333-3333-3333-333333331005"
+VLE_CHART_UUID = "33333333-3333-3333-3333-333333331011"
+SKILL_GAP_CHART_UUIDS = {
+    "33333333-3333-3333-3333-333333333006",  # Bar phân bố khoảng trống kỹ năng
+    "33333333-3333-3333-3333-333333333007",  # Bảng xếp hạng ưu tiên Skill Gap
+}
 DASHBOARD_1 = "01_Quan_Ly_Hoc_Vu.yaml"
+DASHBOARD_3 = "03_Xu_Huong_Nganh_Nghe.yaml"
 
 
 def _load_dir(sub):
@@ -257,9 +265,26 @@ def test_ml_sql_file_does_not_drop_prediction_table():
 @pytest.mark.parametrize(
     "sql_file,view_name,dataset_file",
     [
+        # Dashboard 1: Quản lý học vụ + ML + VLE
+        ("dw_views_academic.sql", "v_bi_academic_kpi", "v_bi_academic_kpi.yaml"),
+        ("dw_views_academic.sql", "v_bi_academic_funnel", "v_bi_academic_funnel.yaml"),
         ("dw_views_academic.sql", "v_bi_high_risk_students", "v_bi_high_risk_students.yaml"),
+        ("dw_views_academic.sql", "v_bi_learning_outcomes_by_course", "v_bi_learning_outcomes_by_course.yaml"),
+        ("dw_views_academic.sql", "v_bi_vle_engagement", "v_bi_vle_engagement.yaml"),
         ("dw_ml_risk_predictions.sql", "v_bi_ml_risk_predictions", "v_bi_ml_risk_predictions.yaml"),
         ("dw_ml_risk_predictions.sql", "v_bi_ml_risk_summary", "v_bi_ml_risk_summary.yaml"),
+        # Dashboard 2: Chất lượng đào tạo
+        ("dw_views_quality.sql", "v_bi_quality_kpi", "v_bi_quality_kpi.yaml"),
+        ("dw_views_quality.sql", "v_bi_provider_comparison", "v_bi_provider_comparison.yaml"),
+        ("dw_views_quality.sql", "v_bi_difficulty_heatmap", "v_bi_difficulty_heatmap.yaml"),
+        ("dw_views_quality.sql", "v_bi_feedback_issues", "v_bi_feedback_issues.yaml"),
+        # Dashboard 3: Xu hướng ngành nghề + Skill Gap
+        ("dw_views_careers.sql", "v_bi_industry_demand", "v_bi_industry_demand.yaml"),
+        ("dw_views_careers.sql", "v_bi_job_trends_timeseries", "v_bi_job_trends_timeseries.yaml"),
+        ("dw_views_careers.sql", "v_bi_top_skills_demand", "v_bi_top_skills_demand.yaml"),
+        ("dw_views_careers.sql", "v_bi_vn_vs_global_trends", "v_bi_vn_vs_global_trends.yaml"),
+        ("dw_skill_gap.sql", "v_bi_skill_gap", "v_bi_skill_gap.yaml"),
+        ("dw_skill_gap.sql", "v_bi_skill_gap_summary", "v_bi_skill_gap_summary.yaml"),
     ],
 )
 def test_dataset_columns_exist_in_sql_view(sql_file, view_name, dataset_file):
@@ -270,13 +295,73 @@ def test_dataset_columns_exist_in_sql_view(sql_file, view_name, dataset_file):
     assert not missing, f"{dataset_file}: cột không có trong view {view_name}: {missing}"
 
 
-def test_docker_init_creates_ml_views_after_star_schema():
+def test_dashboard_1_includes_vle_engagement_chart():
+    position = DASHBOARDS[DASHBOARD_1]["position"]
+    used = {n["meta"]["uuid"] for n in position.values() if isinstance(n, dict) and n.get("type") == "CHART"}
+    assert VLE_CHART_UUID in used
+
+
+def test_dashboard_3_includes_skill_gap_charts():
+    position = DASHBOARDS[DASHBOARD_3]["position"]
+    used = {n["meta"]["uuid"] for n in position.values() if isinstance(n, dict) and n.get("type") == "CHART"}
+    assert SKILL_GAP_CHART_UUIDS <= used
+
+
+def test_docker_init_creates_all_dw_views_in_order():
+    for compose_path in (
+        os.path.join(BI_DIR, "docker-compose.yml"),
+        os.path.join(SQL_DIR, "docker-compose.yml"),
+    ):
+        with open(compose_path, encoding="utf-8") as fh:
+            compose = yaml.safe_load(fh)
+        mounts = compose["services"]["postgres"]["volumes"]
+        init = {m.split(":")[1].rsplit("/", 1)[-1]: m.split(":")[0] for m in mounts if "initdb.d" in m}
+        order = sorted(init)
+        star = next(k for k in order if init[k].endswith("dw_star_schema.sql"))
+        academic = next(k for k in order if init[k].endswith("dw_views_academic.sql"))
+        ml = next(k for k in order if init[k].endswith("dw_ml_risk_predictions.sql"))
+        skill_gap = next(k for k in order if init[k].endswith("dw_skill_gap.sql"))
+        assert order.index(star) < order.index(academic) < order.index(ml) < order.index(skill_gap)
+
+
+def test_bi_docker_compose_mounts_bundle_builder():
     with open(os.path.join(BI_DIR, "docker-compose.yml"), encoding="utf-8") as fh:
         compose = yaml.safe_load(fh)
-    mounts = compose["services"]["postgres"]["volumes"]
-    init = {m.split(":")[1].rsplit("/", 1)[-1]: m.split(":")[0] for m in mounts if "initdb.d" in m}
-    order = sorted(init)
-    star = next(k for k in order if init[k].endswith("dw_star_schema.sql"))
-    academic = next(k for k in order if init[k].endswith("dw_views_academic.sql"))
-    ml = next(k for k in order if init[k].endswith("dw_ml_risk_predictions.sql"))
-    assert order.index(star) < order.index(academic) < order.index(ml)
+    superset_mounts = compose["services"]["superset"]["volumes"]
+    assert any("build_superset_bundle.py" in m for m in superset_mounts)
+
+
+def test_init_superset_enables_embedded_dashboards_and_uses_lf():
+    init_path = os.path.join(BI_DIR, "init_superset.sh")
+    with open(init_path, "rb") as fh:
+        raw = fh.read()
+    assert b"\r\n" not in raw, "init_superset.sh phải dùng LF để chạy ổn định trong Linux container"
+    text = raw.decode("utf-8")
+    assert "EmbeddedDashboardDAO.upsert" in text
+    for slug in ("quan-ly-hoc-vu", "chat-luong-dao-tao", "xu-huong-nganh-nghe"):
+        assert slug in text
+
+
+def test_build_superset_bundle_creates_valid_zips(tmp_path):
+    spec = importlib.util.spec_from_file_location(
+        "build_superset_bundle", os.path.join(BI_DIR, "build_superset_bundle.py")
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    dash_zip, ds_zip = mod.build_bundle(assets_dir=ASSETS_DIR, output_dir=str(tmp_path))
+    assert os.path.exists(dash_zip)
+    assert os.path.exists(ds_zip)
+
+    with zipfile.ZipFile(dash_zip) as zf:
+        names = set(zf.namelist())
+        assert "training_analytics_dashboards/metadata.yaml" in names
+        assert "training_analytics_dashboards/dashboards/01_Quan_Ly_Hoc_Vu.yaml" in names
+        assert "training_analytics_dashboards/dashboards/02_Chat_Luong_Dao_Tao.yaml" in names
+        assert "training_analytics_dashboards/dashboards/03_Xu_Huong_Nganh_Nghe.yaml" in names
+
+    with zipfile.ZipFile(ds_zip) as zf:
+        names = set(zf.namelist())
+        assert "training_analytics_datasources/metadata.yaml" in names
+        assert "training_analytics_datasources/databases/Training_Analytics_DW.yaml" in names
+        assert len([n for n in names if "/datasets/" in n]) == len(DATASETS)

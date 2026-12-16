@@ -1,0 +1,58 @@
+table_name: v_bi_skill_gap
+main_dttm_col: null
+description: Bảng xếp hạng ưu tiên phân tích khoảng trống kỹ năng đào tạo (Skill Gap) giữa WEF, VietJobs và chương trình đào tạo
+schema: dw
+filter_select_enabled: true
+uuid: 22222222-2222-2222-2222-222222223005
+metrics:
+- metric_name: count
+  verbose_name: Số kỹ năng
+  expression: COUNT(*)
+- metric_name: avg_priority_score
+  verbose_name: Điểm ưu tiên TB
+  expression: ROUND(AVG(priority_score), 4)
+columns:
+- column_name: skill_name
+  type: VARCHAR
+  verbose_name: Kỹ năng
+- column_name: skill_group
+  type: VARCHAR
+  verbose_name: Nhóm lĩnh vực
+- column_name: gap_case
+  type: VARCHAR
+  verbose_name: Phân loại khoảng trống
+- column_name: recommendation
+  type: TEXT
+  verbose_name: Khuyến nghị đào tạo
+- column_name: priority_score
+  type: NUMERIC
+  verbose_name: Điểm ưu tiên
+- column_name: confidence
+  type: VARCHAR
+  verbose_name: Độ tin cậy
+- column_name: global_level
+  type: VARCHAR
+  verbose_name: Mức toàn cầu (WEF)
+- column_name: global_direction
+  type: VARCHAR
+- column_name: vn_frequency
+  type: INTEGER
+  verbose_name: Số tin tuyển dụng VN
+- column_name: vn_share
+  type: NUMERIC
+- column_name: vn_level
+  type: VARCHAR
+- column_name: vn_trend
+  type: VARCHAR
+- column_name: coverage_status
+  type: VARCHAR
+  verbose_name: Độ phủ CTĐT
+- column_name: n_courses
+  type: INTEGER
+  verbose_name: Số học phần hiện có
+- column_name: scope_note
+  type: TEXT
+- column_name: confidence_reasons
+  type: TEXT
+version: 1.0.0
+database_uuid: 11111111-1111-1111-1111-111111111001

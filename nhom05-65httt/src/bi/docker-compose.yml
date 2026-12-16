@@ -19,6 +19,7 @@ services:
       - ../database/dw_views_quality.sql:/docker-entrypoint-initdb.d/06_views_quality.sql
       - ../database/dw_views_careers.sql:/docker-entrypoint-initdb.d/07_views_careers.sql
       - ../database/dw_ml_risk_predictions.sql:/docker-entrypoint-initdb.d/08_ml_risk_views.sql
+      - ../database/dw_skill_gap.sql:/docker-entrypoint-initdb.d/09_skill_gap.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-training_analytics}"]
       interval: 5s
@@ -30,7 +31,7 @@ services:
     container_name: htkdtm_bi_redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "${REDIS_HOST_PORT:-56379}:6379"
 
   superset:
     image: apache/superset:4.0.2
@@ -48,12 +49,14 @@ services:
       SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER:-admin}
       SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
       SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-2351160512@e.tlu.edu.vn}
+      SUPERSET_EMBED_ALLOWED_DOMAINS: ${SUPERSET_EMBED_ALLOWED_DOMAINS:-http://127.0.0.1:8000,http://localhost:8000}
     ports:
       - "8088:8088"
     volumes:
       - superset_home:/app/superset_home
       - ./superset_config.py:/app/pythonpath/superset_config.py
       - ./init_superset.sh:/app/init_superset.sh
+      - ./build_superset_bundle.py:/app/build_superset_bundle.py
       - ./superset_dashboards:/app/bi_assets
     command: ["/bin/bash", "/app/init_superset.sh"]
 

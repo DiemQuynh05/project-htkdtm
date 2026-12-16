@@ -1,5 +1,5 @@
 dashboard_title: 'Dashboard 3: Xu hướng ngành nghề'
-description: Phân tích top ngành nghề tuyển dụng, xu hướng theo thời gian, top kỹ năng yêu cầu, mức lương theo ngành và đối chiếu nhu cầu Việt Nam với xu hướng quốc tế WEF.
+description: Phân tích top ngành nghề tuyển dụng, xu hướng theo thời gian, top kỹ năng yêu cầu, mức lương theo ngành, đối chiếu nhu cầu Việt Nam với quốc tế (WEF) và khoảng trống đào tạo (Skill Gap).
 css: ''
 slug: xu-huong-nganh-nghe
 uuid: 44444444-4444-4444-4444-444444443001
@@ -17,6 +17,7 @@ position:
     - ROW-1
     - ROW-2
     - ROW-3
+    - ROW-4
   ROW-1:
     type: ROW
     id: ROW-1
@@ -40,6 +41,14 @@ position:
       background: BACKGROUND_TRANSPARENT
     children:
     - CHART-VN-GLOBAL
+  ROW-4:
+    type: ROW
+    id: ROW-4
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    children:
+    - CHART-SKILL-GAP-BAR
+    - CHART-SKILL-GAP-TABLE
   CHART-INDUSTRY:
     type: CHART
     id: CHART-INDUSTRY
@@ -84,6 +93,24 @@ position:
       uuid: 33333333-3333-3333-3333-333333333005
       sliceName: So sánh nhu cầu kỹ năng Việt Nam (VietJobs) và Quốc tế (WEF)
       width: 12
+      height: 55
+  CHART-SKILL-GAP-BAR:
+    type: CHART
+    id: CHART-SKILL-GAP-BAR
+    meta:
+      chartId: 306
+      uuid: 33333333-3333-3333-3333-333333333006
+      sliceName: Phân bố khoảng trống kỹ năng theo nhóm lĩnh vực
+      width: 5
+      height: 55
+  CHART-SKILL-GAP-TABLE:
+    type: CHART
+    id: CHART-SKILL-GAP-TABLE
+    meta:
+      chartId: 307
+      uuid: 33333333-3333-3333-3333-333333333007
+      sliceName: Xếp hạng ưu tiên khoảng trống kỹ năng đào tạo (Skill Gap)
+      width: 7
       height: 55
 metadata:
   color_scheme: supersetColors

@@ -7,7 +7,7 @@ uuid: 22222222-2222-2222-2222-222222222002
 metrics:
 - metric_name: avg_rating_metric
   verbose_name: Điểm đánh giá TB
-  expression: AVG(avg_rating)
+  expression: ROUND(SUM(avg_rating * total_reviews) / NULLIF(SUM(total_reviews), 0), 2)
 - metric_name: sum_reviews
   verbose_name: Tổng phản hồi
   expression: SUM(total_reviews)

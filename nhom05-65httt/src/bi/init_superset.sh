@@ -15,6 +15,11 @@ superset fab create-admin \
 echo "[*] Khoi tao roles & permissions..."
 superset init
 
+if [ -f "/app/build_superset_bundle.py" ] && [ -d "/app/bi_assets" ]; then
+    echo "[*] Tu dong dong goi Superset Dashboard-as-Code bundle tu YAML..."
+    BI_ASSETS_DIR="/app/bi_assets" python /app/build_superset_bundle.py
+fi
+
 if [ -f "/app/bi_assets/training_analytics_datasources.zip" ]; then
     echo "[*] Import database va datasets BI..."
     superset import-datasources -p /app/bi_assets/training_analytics_datasources.zip -u "${SUPERSET_ADMIN_USER:-admin}"
@@ -31,6 +36,7 @@ superset init
 echo "[*] Cau hinh role EmbeddedViewer chi doc cho guest token..."
 python - <<'PY'
 import json
+import os
 
 from superset.app import create_app
 from superset.extensions import db
@@ -57,6 +63,8 @@ required_permissions = [
 app = create_app()
 with app.app_context():
     from superset.connectors.sqla.models import SqlaTable
+    from superset.daos.dashboard import EmbeddedDashboardDAO
+    from superset.models.dashboard import Dashboard
     from superset.models.slice import Slice
 
     security_manager = app.appbuilder.sm
@@ -97,6 +105,28 @@ with app.app_context():
         permissions.append(permission)
     role.permissions = permissions
     db.session.commit()
+
+    # Tu dong bat Embedded Dashboard (giu nguyen UUID neu da ton tai) va in gia tri cho backend/.env
+    raw_domains = os.getenv(
+        "SUPERSET_EMBED_ALLOWED_DOMAINS",
+        "http://127.0.0.1:8000,http://localhost:8000",
+    )
+    allowed_domains = [d.strip() for d in raw_domains.split(",") if d.strip()]
+    slug_env_map = [
+        ("quan-ly-hoc-vu", "SUPERSET_EMBED_LEARNING_ID", "SUPERSET_DASHBOARD_LEARNING_PK"),
+        ("chat-luong-dao-tao", "SUPERSET_EMBED_QUALITY_ID", "SUPERSET_DASHBOARD_QUALITY_PK"),
+        ("xu-huong-nganh-nghe", "SUPERSET_EMBED_CAREERS_ID", "SUPERSET_DASHBOARD_CAREERS_PK"),
+    ]
+    print("[*] Cau hinh Embedded Dashboards (copy vao src/backend/.env neu chua co):")
+    for slug, embed_env, pk_env in slug_env_map:
+        dash = db.session.query(Dashboard).filter(Dashboard.slug == slug).first()
+        if dash is None:
+            continue
+        dash.published = True
+        embedded = EmbeddedDashboardDAO.upsert(dash, allowed_domains)
+        db.session.commit()
+        print(f"    {embed_env}={embedded.uuid}")
+        print(f"    {pk_env}={dash.id}")
 PY
 
 echo "[*] Khoi dong Apache Superset server tai cong 8088..."
