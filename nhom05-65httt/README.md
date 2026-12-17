@@ -10,12 +10,12 @@
 - **Lớp học phần:** Hệ thống kinh doanh thông minh – 65HTTT
 - **Giảng viên hướng dẫn:** ThS. Đỗ Oanh Cường
 
-| STT | Họ và Tên | Mã Sinh Viên | Vai Trò | Nhiệm Vụ Phân Công |
-| :-: | :--- | :-: | :--- | :--- |
-| 1 | Nguyễn Thị Diễm Quỳnh | 2351160544 | Nhóm trưởng | NLP & phân tích xu hướng nghề nghiệp |
-| 2 | Đinh Thị Lan Anh | 2351160500 | Thành viên | Thu thập & xử lý dữ liệu |
-| 3 | Nguyễn Quang Đức | 2351160512 | Thành viên | Data Warehouse & BI |
-| 4 | Nguyễn Anh Quân | 2351160541 | Thành viên | AI & Machine Learning |
+| STT | Họ và Tên              | Mã Sinh Viên | Vai Trò       | Nhiệm Vụ Phân Công                                                                                                                                                                                                                                                                     |
+| :-: | :------------------------ | :------------: | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1  | Nguyễn Thị Diễm Quỳnh |   2351160544   | Nhóm trưởng | Xây dựng giao diện frontend, phân tích đánh giá khóa học, trích xuất kỹ năng từ tin tuyển dụng, phân tích điễm nghẽn dựa trên LLM, đề xuất chương trình đào tạo, Xây  dựng trợ lý phân tích dựa trên MCP.NLP & phân tích xu hướng nghề nghi |
+|  2  | Đinh Thị Lan Anh        |   2351160500   | Thành viên   | Thu thập dữ liệu từ các nguồn Coursera, VietJobs, OULAD và WEF; thực hiện tiền xử lý dữ liệu bao gồm làm sạch, chuẩn hóa và loại bỏ dữ liệu trùng lặp; thiết kế và xây dựng cơ sở dữ liệu trên PostgreSQL.                                             |
+|  3  | Nguyễn Quang Đức       |   2351160512   | Thành viên   | Kết nối Apache Superset với hệ thống dữ liệu; xây dựng hệ thống trực quan hóa dữ liệu và thiết kế 3 dashboard phục vụ phân tích, bao gồm: Quản lý học vụ, Chất lượng đào tạo và Xu hướng ngành nghề.                                                 |
+|  4  | Nguyễn Anh Quân         |   2351160541   | Thành viên   | Phân tích khoảng cách kỹ năng (Skill Gap); xây dựng và huấn luyện mô hình Machine Learning dự đoán nguy cơ học viên không hoàn thành khóa học; đánh giá hiệu quả mô hình và phối hợp tích hợp các chức năng AI vào hệ thống.                     |
 
 Chi tiết phân công xem tại [danhsachnhom.md](danhsachnhom.md).
 
@@ -133,6 +133,7 @@ docker compose up -d
 ```
 
 Sau khi container khởi động xong:
+
 - **Apache Superset:** `http://localhost:8088` (Tài khoản mặc định: `admin` / `admin`)
 - **PostgreSQL 16 (từ máy host Windows):** `127.0.0.1:55432` (User: `postgres`, Password: `postgrespassword`, DB: `training_analytics`)
 
@@ -161,6 +162,7 @@ copy .env.example .env
 ```
 
 Mở `src/backend/.env` và cập nhật cấu hình phù hợp:
+
 - **Cơ sở dữ liệu:**
   - Mặc định `DB_ENGINE=sqlite` để chạy nhanh ở môi trường phát triển.
   - Để kết nối với PostgreSQL Data Warehouse ở Bước 5, cập nhật:
@@ -188,6 +190,7 @@ python manage.py runserver
 ```
 
 Truy cập hệ thống trên trình duyệt:
+
 - **Đăng nhập:** `http://127.0.0.1:8000/login/` (Tài khoản: `admin` / `admin123`)
 - **Trang chủ / Tổng quan Dashboard:** `http://127.0.0.1:8000/dashboard/`
 - **Quản lý & phân tích học tập:** `http://127.0.0.1:8000/dashboard/hoc-tap/`
